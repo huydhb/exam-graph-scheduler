@@ -3,10 +3,10 @@ import { useCallback, useEffect, useState } from 'react';
 import PageHeader from '../../components/layout/PageHeader';
 import { useActiveDataset } from '../../components/layout/ActiveDatasetContext';
 import Alert from '../../components/ui/Alert';
-import { Button } from '../../components/ui/Button';
-import Panel from '../../components/ui/Panel';
+import { Button, ButtonLink } from '../../components/ui/Button';
 import Tabs from '../../components/ui/Tabs';
 import { runBenchmark } from './api';
+import RandomOrdersTab from './RandomOrdersTab';
 import ResultsTab from './ResultsTab';
 import type { BenchmarkResponse } from './types';
 
@@ -40,7 +40,9 @@ export default function BenchmarkPage() {
 
   return <>
     <PageHeader title="So sánh thuật toán" description={description}
-      actions={<Button variant="primary" onClick={run} disabled={busy}><Play size={14} aria-hidden="true" />{busy ? 'Đang chạy…' : 'Chạy so sánh'}</Button>} />
+      actions={tab === 'orders'
+        ? <ButtonLink to="/datasets">Chọn bộ dữ liệu</ButtonLink>
+        : <Button variant="primary" onClick={run} disabled={busy}><Play size={14} aria-hidden="true" />{busy ? 'Đang chạy…' : 'Chạy so sánh'}</Button>} />
     <Tabs label="Nội dung so sánh" tabs={tabs} value={tab} onChange={setTab} />
     <div id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden={tab !== 'results'}>
       {error && <Alert tone="danger">{error}</Alert>}
@@ -48,7 +50,7 @@ export default function BenchmarkPage() {
       {data && <ResultsTab data={data} />}
     </div>
     <div id="panel-orders" role="tabpanel" aria-labelledby="tab-orders" hidden={tab !== 'orders'}>
-      <Panel title="Thứ tự ngẫu nhiên"><p className="text-sm text-ink-muted">Biểu đồ phân bố số ca qua nhiều thứ tự sẽ được bổ sung ở bước tiếp theo.</p></Panel>
+      <RandomOrdersTab />
     </div>
   </>;
 }
