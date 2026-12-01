@@ -18,7 +18,7 @@ flowchart LR
         direction TB
         subgraph D["Chuẩn bị"]
             UC01(["UC01 Nhập dữ liệu từ file"])
-            UC02(["UC02 Tạo bài toán mẫu / ngẫu nhiên"])
+            UC02(["UC02 Chọn bộ dữ liệu"])
             UC03(["UC03 Thiết lập kỳ thi"])
         end
         subgraph X["Xếp lịch & Phân tích"]
@@ -62,7 +62,7 @@ flowchart LR
 | Mã | Tên | Tác nhân | Chức năng | Mô tả ngắn |
 | :---: | :--- | :--- | :---: | :--- |
 | UC01 | Nhập dữ liệu từ file | CBKT | F01 | Tải Excel/CSV, xem trước, sửa lỗi, chọn làm dữ liệu hiện hành |
-| UC02 | Tạo bài toán | CBKT | F10 | Chọn bộ dữ liệu mẫu hoặc sinh ngẫu nhiên |
+| UC02 | Tạo bài toán | CBKT | F10 | Chọn 1 trong 4 bộ dữ liệu cố định |
 | UC03 | Thiết lập kỳ thi | CBKT | F11 | Ca, giờ, K, phòng, khóa ca |
 | UC04 | Xem đồ thị xung đột | CBKT | F02, F03, F06 | Xem đỉnh, cạnh, bậc, các cụm môn |
 | UC05 | Chạy thuật toán tô màu | CBKT | F04 | Chọn Welsh–Powell hoặc DSATUR, nhận lịch theo ca |

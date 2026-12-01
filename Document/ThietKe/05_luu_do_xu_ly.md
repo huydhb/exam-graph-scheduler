@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart TD
-    S(["Bắt đầu"]) --> A["Đưa dữ liệu vào<br/>Nhập file (F01) hoặc chọn/sinh bộ mẫu (F10)"]
+    S(["Bắt đầu"]) --> A["Đưa dữ liệu vào<br/>Nhập file (F01) hoặc chọn bộ dữ liệu (F10)"]
     A --> B["Thiết lập kỳ thi (F11)<br/>ca, giờ, K, phòng, khóa ca"]
     B --> C["Xem đồ thị xung đột (F02, F03, F06)"]
     C --> D{"Cách xếp lịch?"}
@@ -26,14 +26,12 @@ flowchart TD
 flowchart TD
     S(["Trang Dữ liệu"]) --> Q{"Nguồn dữ liệu?"}
     Q -->|"Tải file"| U["Chọn .xlsx / .csv"]
-    Q -->|"Bộ mẫu"| M["Chọn Nhỏ / Vừa / Lớn / Bẫy"]
-    Q -->|"Sinh ngẫu nhiên"| R["Nhập số môn, số SV, mức xung đột, seed"]
+    Q -->|"Bộ dữ liệu"| M["Chọn Nhỏ / Vừa / Lớn / Bẫy"]
     U --> V["Kiểm tra cấu trúc, từng dòng<br/>chuẩn hóa mã môn, bỏ dòng trùng"]
     V --> E{"Có lỗi nghiêm trọng?"}
     E -->|"Có"| X["Hiện lỗi theo dòng<br/>yêu cầu sửa file"] --> U
     E -->|"Không"| P["Xem trước + cảnh báo"]
     M --> P
-    R --> G["Sinh dữ liệu bằng random.Random(seed)"] --> P
     P --> OK["Chọn làm bộ dữ liệu hiện hành"]
 ```
 
