@@ -24,7 +24,9 @@ const tabs = [
 export default function TimetablePage() {
   const timetable = useTimetable();
   const { settings, schedule, notice, heavy, exported } = timetable;
-  const [tab, setTab] = useState('overview');
+  // Quét mã QR sẽ mở thẳng tab Lịch cá nhân với MSSV trong đường dẫn.
+  const initialMssv = new URLSearchParams(window.location.search).get('mssv') ?? '';
+  const [tab, setTab] = useState(initialMssv ? 'student' : 'overview');
   const [weekIndex, setWeekIndex] = useState(0);
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -80,7 +82,7 @@ export default function TimetablePage() {
     <div id="panel-rooms" role="tabpanel" aria-labelledby="tab-rooms" hidden={tab !== 'rooms'}>
       <RoomsTab timetable={timetable} nameOf={id => timetable.subjectNames.get(id) ?? id} />
     </div>
-    <div id="panel-student" role="tabpanel" aria-labelledby="tab-student" hidden={tab !== 'student'}><StudentLookup /></div>
+    <div id="panel-student" role="tabpanel" aria-labelledby="tab-student" hidden={tab !== 'student'}><StudentLookup initialMssv={initialMssv} /></div>
     <ExportToast info={exported} onDismiss={timetable.dismissExport} />
   </>;
 }
