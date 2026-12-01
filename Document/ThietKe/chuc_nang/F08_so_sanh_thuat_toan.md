@@ -17,8 +17,8 @@
 | :--- | :--- |
 | Số ca thuật toán dùng | Từ kết quả F04 |
 | Thời gian chạy (ms) | `time.perf_counter()`, **chạy riêng không ghi nhật ký**, lặp 5 lần lấy trung vị; tách hẳn khỏi thời gian animation |
-| Số phòng sử dụng | Từ kết quả F05 |
-| Số SV thi > 2 môn/ngày | Từ lịch sau khi quy đổi ca → ngày (F11) |
+| Số phòng sử dụng | Từ kết quả F05: tách **số phòng dùng đồng thời lớn nhất trong 1 ca** (`peak_rooms`) và tổng lượt gán phòng (`total_allocations`) |
+| Số SV thi > N môn/ngày | Từ lịch sau khi quy đổi ca → ngày, theo `max_exams_per_day` ở F11 (mặc định 2) |
 | Thông tin bộ dữ liệu | Số môn, số SV, số cạnh, mật độ |
 | Cận dưới $\omega(G)$ | Từ F13, để biết thuật toán nào đã tối ưu |
 
@@ -35,11 +35,11 @@
 
 ```json
 {
-  "dataset": { "id": "counterexample", "vertices": 8, "edges": 12, "density": 0.4286 },
+  "dataset": { "id": "counterexample", "vertices": 8, "students": 80, "edges": 12, "density": 0.4286 },
   "lower_bound": 2,
   "results": [
-    { "algorithm": "welsh_powell", "colors_used": 4, "time_ms": 0.03, "rooms_used": 8, "is_valid": true },
-    { "algorithm": "dsatur",       "colors_used": 2, "time_ms": 0.05, "rooms_used": 8, "is_valid": true }
+    { "algorithm": "welsh_powell", "colors_used": 4, "execution_time_ms": 0.03, "peak_rooms": 2, "total_allocations": 8, "heavy_students": 0, "is_valid": true },
+    { "algorithm": "dsatur",       "colors_used": 2, "execution_time_ms": 0.05, "peak_rooms": 4, "total_allocations": 8, "heavy_students": 0, "is_valid": true }
   ]
 }
 ```

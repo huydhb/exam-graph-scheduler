@@ -19,8 +19,8 @@ File `.xlsx` gồm 2 sheet (hoặc 2 file `.csv` riêng, mã hóa UTF-8):
 
 | Cột | Bắt buộc | Ví dụ | Ghi chú |
 | :--- | :---: | :--- | :--- |
-| `mssv` | Có | `51.01.104.066` | Giữ nguyên dạng chuỗi |
-| `ho_ten` | Không | `Hoàng Minh Nhật` | |
+| `mssv` | Có | `SV0001` | Giữ nguyên dạng chuỗi |
+| `ho_ten` | Không | `Nguyễn Văn An` | |
 | `ma_mon` | Có | `ctdl` → chuẩn hóa `CTDL` | Chữ hoa, bỏ khoảng trắng |
 | `ten_mon` | Không | `Cấu trúc dữ liệu` | Lấy tên đầu tiên gặp cho mỗi mã |
 
@@ -70,13 +70,13 @@ flowchart TD
 
 ## 5. Dữ liệu & API
 
-`POST /api/datasets/import` (multipart, trường `file`):
+`POST /api/datasets/import` (multipart/form-data: `file` bắt buộc là `.xlsx` gồm 2 sheet `dang_ky` + `phong`, hoặc `.csv` cho `dang_ky`; `rooms_file` tùy chọn khi tải `.csv` riêng cho `phong` — nếu bỏ trống thì giữ danh sách phòng hiện có trong F11):
 
 ```json
 {
   "dataset_id": "upload-20261201-01",
   "summary": { "students": 312, "subjects": 10, "enrollments": 1240, "rooms": 8 },
-  "preview": [ { "row": 2, "mssv": "51.01.104.066", "ma_mon": "CTDL", "ten_mon": "Cấu trúc dữ liệu" } ],
+  "preview": [ { "row": 2, "mssv": "SV0001", "ma_mon": "CTDL", "ten_mon": "Cấu trúc dữ liệu" } ],
   "errors": [ { "row": 15, "column": "suc_chua", "message": "Sức chứa phải là số nguyên dương" } ],
   "warnings": [ { "message": "Đã bỏ 3 dòng trùng (mssv, ma_mon)" } ],
   "can_use": false

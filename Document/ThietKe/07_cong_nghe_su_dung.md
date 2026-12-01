@@ -23,7 +23,7 @@ flowchart LR
 | | React Router | 7 | Điều hướng 8 trang |
 | | Cytoscape.js | 3 | Vẽ đồ thị xung đột (F06, F07, F13) |
 | | Lucide | 0.577 | Icon |
-| | Recharts | *cần thêm* | Biểu đồ so sánh (F08, F14) |
+| | Recharts | *cần thêm* (`^3.0.0`, tương thích React 19) | Biểu đồ so sánh (F08, F14) |
 | | `qrcode.react` | *cần thêm* | Mã QR (F15) |
 | Backend | Python | 3.12+ | Thuật toán |
 | | FastAPI + Uvicorn | FastAPI 0.115+ | REST API, tài liệu `/docs` tự sinh, kiểm tra dữ liệu bằng Pydantic |
@@ -89,7 +89,7 @@ Sau khi cài lần đầu, dùng `Release/run_app.bat` để mở cả hai.
 
 | Thư viện | Chỗ thêm | Người thêm | Cho chức năng |
 | :--- | :--- | :--- | :--- |
-| `recharts` | `Source/frontend/package.json` | Nhật | F08, F14 |
+| `recharts` (`^3.0.0`) | `Source/frontend/package.json` | Nhật | F08, F14 |
 | `qrcode.react` | `Source/frontend/package.json` | Nhật | F15 |
 | `openpyxl` | `Source/backend/requirements.txt` | Hiếu | F01, F09 |
 | `python-multipart` | `Source/backend/requirements.txt` | Hiếu | Nhận file tải lên (F01) |

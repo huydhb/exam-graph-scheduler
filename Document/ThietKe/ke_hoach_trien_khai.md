@@ -118,7 +118,7 @@ exam-graph-scheduler/
 | 3 | Cách gọi số màu | "Số ca thuật toán dùng" (cận trên của $\chi(G)$), không gọi là sắc số. |
 | 4 | Phá hòa Welsh–Powell | Bậc giảm dần; bằng bậc thì theo **thứ tự xuất hiện trong dữ liệu đầu vào**. |
 | 5 | Phá hòa DSATUR | $d_{sat}$ lớn nhất → bậc trong **đồ thị ban đầu** lớn nhất → thứ tự đầu vào. *(Đề xuất, Quân xác nhận.)* |
-| 6 | Phòng thi | Một môn **được chia nhiều phòng** trong cùng ca; **mỗi sinh viên chỉ có một phòng**. Một phòng chứa **một môn mỗi ca**. *(Câu sau là đề xuất, Quân xác nhận; nếu cho nhiều môn chung phòng thì sửa F05 và Thẻ 03.)* |
+| 6 | Phòng thi | Một môn **được chia nhiều phòng** trong cùng ca; **mỗi sinh viên chỉ có một phòng**. Một phòng chứa **một môn mỗi ca**. *(Câu sau là đề xuất, Quân xác nhận; nếu cho nhiều môn chung phòng thì sửa lại ở [F05](chuc_nang/F05_phan_phong.md) và [04_thiet_ke_du_lieu.md](04_thiet_ke_du_lieu.md#L181).)* |
 | 7 | Xếp được trong K ca | Trả 3 mức: **Được** (có lịch mẫu), **Không** (có clique lớn hơn K hoặc đã thử hết), **Chưa kết luận**. Không tự kết luận vô nghiệm khi heuristic thất bại. |
 | 8 | Bộ dữ liệu Bẫy | Đồ thị Crown 8 đỉnh, **thứ tự đầu vào xen kẽ A1, B1, A2, B2…** để Welsh–Powell dùng 4 ca, DSATUR dùng 2 ca. |
 | 9 | Số liệu thực nghiệm | Chỉ lấy từ thuật toán thật; `mocks/` chỉ để minh họa giao diện, không đưa vào báo cáo. |
@@ -130,18 +130,20 @@ exam-graph-scheduler/
 
 ## 6. API DỰ KIẾN
 
-Schema dùng chung cần chốt trước: `Dataset`, `ExamConfig`, `Graph`, `AlgorithmRun`, `SimulationStep`, `Schedule`, `ValidationResult`. Tên trường giữ theo hợp đồng JSON ở Thẻ 05 (`SubjectNode`, `ConflictEdge`, `StepLog`: `step`, `algorithm`, `active_node`, `dsat_value`, `assigned_color`, `explanation`).
+Schema dùng chung cần chốt trước: `Dataset`, `ExamConfig`, `Graph`, `AlgorithmRun`, `SimulationStep`, `Schedule`, `ValidationResult`. Tên trường tuân theo hợp đồng JSON ở [04_thiet_ke_du_lieu.md](04_thiet_ke_du_lieu.md#L220-L229) (`SubjectNode` dùng `room_ids`, `ConflictEdge`, `StepLog`: `step`, `algorithm`, `active_node`, `is_fixed`, `dsat_value`, `dsat_snapshot`, `assigned_color`, `explanation`).
 
 | Nhóm | Endpoint (dự kiến) | Chức năng | Trạng thái |
 | :--- | :--- | :---: | :--- |
 | Hệ thống | `GET /api/health` | — | **Đã có** |
-| Dữ liệu | `POST /api/datasets/import` · `GET /api/datasets/samples` · `POST /api/datasets/generate` | F01, F10 | Chưa |
+| Dữ liệu | `POST /api/datasets/import` · `POST /api/datasets/{dataset_id}/activate` · `GET /api/datasets/samples` · `POST /api/datasets/generate` | F01, F10 | Chưa |
 | Thiết lập | `GET/PUT /api/config` | F11 | Chưa |
 | Đồ thị | `GET /api/graph` (kèm bậc, mật độ, thành phần liên thông) | F02, F03 | Chưa |
 | Thuật toán | `POST /api/runs` (`algorithm` = `welsh_powell` \| `dsatur`) → kết quả + `steps` | F04, F07 | Chưa |
-| Tự xếp lịch | `POST /api/validate` · `POST /api/hint` · `POST /api/feasibility` | F12 | Chưa |
+| Tự xếp lịch | `POST /api/validate` · `POST /api/hint` · `POST /api/feasibility` · `POST /api/practice/auto-complete` · `POST /api/practice/save` | F12 | Chưa |
 | Phân tích | `GET /api/lower-bound` · `GET /api/random-orders?n=100&seed=42` · `GET /api/benchmark` | F13, F14, F08 | Chưa |
 | Lịch thi | `GET /api/schedule` · `POST /api/schedule/move` · `GET /api/students/{mssv}/schedule` · `GET /api/export/excel` | F05, F09, F15 | Chưa |
+
+*(Các endpoint đọc/chạy đều hỗ trợ query param tùy chọn `?dataset_id=...` / `?run_id=...`; khi bỏ trống sẽ lấy trạng thái hiện hành trong `app_state`.)*
 
 ---
 
@@ -204,7 +206,7 @@ Khóa ca cố định (F11), cảnh báo thiếu phòng (F05), chỉnh sửa th�
 * **Ý tưởng:** Tìm nhóm môn đôi một trùng sinh viên lớn nhất (clique, kích thước $\omega(G)$). Các môn trong nhóm buộc phải ở các ca khác nhau.
 * **Cơ sở:** $\omega(G) \le \chi(G) \le k$. Nếu $\omega(G) = k$ → lịch **đã tối ưu**; nếu $\omega(G) < k$ → "chưa chứng minh được là tối ưu".
 * **Cài đặt:** Bron–Kerbosch có chốt (pivot) bằng `set`; giới hạn số bước cho bộ Lớn, vượt giới hạn thì trả clique lớn nhất tìm được (vẫn là cận dưới hợp lệ).
-* **API:** `GET /api/lower-bound` → `{ "clique": [...], "lower_bound": 4, "welsh_powell_colors": 5, "dsatur_colors": 4, "is_proven_optimal": true, "explanation": "..." }`.
+* **API:** `GET /api/lower-bound` → `{ "clique": [...], "lower_bound": 4, "welsh_powell_colors": 5, "dsatur_colors": 4, "welsh_powell_optimal": false, "dsatur_optimal": true, "explanation": "..." }`.
 * **Giao diện:** viền nổi các đỉnh trong clique + thẻ "Cần ít nhất 4 ca vì 4 môn này đôi một trùng sinh viên".
 * **Hoàn thành khi:** đúng trên bộ Nhỏ (kiểm tra tay) và bộ Bẫy (clique = 2, DSATUR = 2 → tối ưu; Welsh–Powell = 4 → chưa tối ưu).
 
@@ -217,7 +219,7 @@ Khóa ca cố định (F11), cảnh báo thiếu phòng (F05), chỉnh sửa th�
 
 ### F15 – Xuất lịch cá nhân `.ics` + QR (Nhật)
 * **Ý tưởng:** Nhập MSSV → xem lịch → "Thêm vào lịch" tải file `.ics`; kèm QR dẫn tới trang tra cứu của MSSV đó.
-* **Cài đặt:** sinh nội dung iCalendar ở frontend (mỗi môn một `VEVENT`: tên môn, phòng, giờ bắt đầu/kết thúc theo giờ Việt Nam); QR bằng thư viện nhỏ.
+* **Cài đặt:** sinh nội dung iCalendar ở frontend (mỗi môn một `VEVENT`: tên môn, phòng, giờ bắt đầu/kết thúc quy đổi từ giờ Việt Nam `UTC+7` sang UTC `Z`); QR bằng thư viện nhỏ.
 * **Phụ thuộc:** API `GET /api/students/{mssv}/schedule` và cấu hình giờ từng ca (F11).
 * **Lưu ý:** QR chỉ quét được khi trỏ tới **link đã deploy**, không dùng được với `localhost`.
 * **Hoàn thành khi:** file `.ics` nhập vào Google Calendar đúng ngày giờ; QR quét bằng điện thoại mở đúng trang.
@@ -233,4 +235,3 @@ Khóa ca cố định (F11), cảnh báo thiếu phòng (F05), chỉnh sửa th�
 5. **Rà soát trước hạn:** chậm nhất 3 ngày trước buổi thuyết trình, rà chính tả, thuật ngữ, đánh số hình/bảng, số liệu khớp giữa bảng và lời văn, văn phong khoa học.
 
 ---
-

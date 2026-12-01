@@ -14,7 +14,8 @@ Chứng minh bằng hình ảnh rằng **thứ tự chọn đỉnh quyết đị
 ## 2. Thuật toán
 
 ```text
-Đầu vào: đồ thị G, số lần n (mặc định 100), seed
+Đầu vào: đồ thị G, số lần n (mặc định 100; giới hạn 1 <= n <= 1000), seed
+# Đánh giá trên đồ thị xung đột thuần (không áp khóa ca) để cô lập ảnh hưởng của thứ tự chọn đỉnh
 rng = random.Random(seed)
 dem = dict()                              # số ca -> số lần
 Lặp n lần:
@@ -23,7 +24,7 @@ Lặp n lần:
     Với v theo thu_tu:
         mau_ke = { color[u] : u kề v, u đã tô }
         color[v] = số nhỏ nhất không thuộc mau_ke
-    k = max(color) + 1 ; dem[k] += 1
+    k = (max(color.values()) + 1) if color else 0 ; dem[k] += 1
 Trả về dem, min, max, trung bình, kèm số ca của Welsh–Powell và DSATUR
 ```
 

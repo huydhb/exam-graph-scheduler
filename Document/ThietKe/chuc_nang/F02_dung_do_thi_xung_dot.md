@@ -28,16 +28,16 @@ Chuyển danh sách đăng ký thi thành **đồ thị vô hướng có trọng
 ## 3. Thuật toán dựng đồ thị
 
 ```text
-Đầu vào: danh sách (mssv, ma_mon)
+Đầu vào: tập môn V và danh sách (mssv, ma_mon)
 1. mon_cua_sv = dict: mssv -> set các môn          (bỏ trùng tự nhiên)
-2. si_so = dict: ma_mon -> số SV
-3. ke = dict: ma_mon -> dict(ma_mon_ke -> số SV chung)
+2. si_so = dict: ma_mon -> số SV (mặc định 0 cho mọi môn trong V)
+3. ke = { v: {} với mọi v thuộc V }                (khởi tạo đủ đỉnh, giữ đỉnh cô lập)
 4. Với mỗi sinh viên s:
        L = danh sách môn của s (sắp xếp)
        Với mọi cặp (u, v) trong L, u < v:
            ke[u][v] += 1 ; ke[v][u] += 1
 5. deg(v) = len(ke[v])
-6. Mật độ = 2|E| / (|V|·(|V|−1))
+6. Mật độ = 2|E| / (|V|·(|V|−1)) nếu |V| >= 2, ngược lại bằng 0.0
 ```
 
 - **Độ phức tạp:** $O\left(\sum_s c_s^2\right)$ với $c_s$ là số môn của sinh viên $s$ — thường nhỏ (4–8 môn/SV) nên rất nhanh.
@@ -64,7 +64,7 @@ flowchart TD
 
 ```json
 {
-  "nodes": [ { "id": "CTDL", "name": "Cấu trúc dữ liệu", "student_count": 98, "degree": 5, "color_id": null, "room_id": null } ],
+  "nodes": [ { "id": "CTDL", "name": "Cấu trúc dữ liệu", "student_count": 98, "degree": 5, "color_id": null, "room_ids": [] } ],
   "edges": [ { "source": "CTDL", "target": "LTDT", "weight": 17 } ],
   "metrics": { "vertices": 10, "edges": 18, "density": 0.4, "max_degree": 5, "isolated": [] },
   "components": [ ["CTDL", "LTDT", "..."] ]

@@ -22,14 +22,15 @@ Sau khi tô màu, mỗi ca có một nhóm môn thi cùng lúc. F05 xếp các m
 ```text
 Với mỗi ca c:
     M = các môn của ca c, sắp theo sĩ số GIẢM dần        (Decreasing)
-    P = các phòng còn trống, sắp theo sức chứa TĂNG dần
+    P = các phòng đang bật (active = 1) còn trống, sắp theo sức chứa TĂNG dần
     Với mỗi môn m trong M:
         Tìm phòng đầu tiên p trong P có suc_chua(p) >= si_so(m)   (First-Fit)
         Nếu có: gán m -> p, bỏ p khỏi P
         Nếu không (môn quá đông):
             Lấy lần lượt các phòng LỚN nhất còn trống cho tới khi đủ chỗ
-            Nếu hết phòng mà chưa đủ: ghi cảnh báo "Ca c thiếu X chỗ"
-    Chia sinh viên của môn bị tách phòng theo thứ tự MSSV
+            Nếu hết phòng mà chưa đủ: vẫn xếp tối đa theo ghế còn lại,
+                ghi cảnh báo "Ca c thiếu X chỗ (môn m)" và ghi nhận phần thiếu (shortage)
+    Chia sinh viên theo thứ tự MSSV vào các phòng đã gán; SV chưa có ghế (nếu thiếu phòng) để room_id = null và bộ kiểm chứng (file 06) đánh dấu thiếu chỗ
 ```
 
 - Vì phòng xét theo thứ tự tăng dần, phòng đầu tiên đủ chỗ chính là **phòng nhỏ nhất vừa đủ** → ít lãng phí ghế.
@@ -66,8 +67,8 @@ Kết quả nằm trong `GET /api/schedule`:
   "slots": [
     { "color_id": 0, "date": "2026-12-14", "start": "07:30", "end": "09:30",
       "allocations": [
-        { "subject_id": "MATH101", "room_id": "A2-201", "students": 60 },
-        { "subject_id": "MATH101", "room_id": "A2-202", "students": 45 }
+        { "subject_id": "MATH101", "room_id": "A2-201", "student_count": 60 },
+        { "subject_id": "MATH101", "room_id": "A2-202", "student_count": 45 }
       ] }
   ],
   "warnings": [ { "color_id": 3, "message": "Ca 4 thiếu 25 chỗ ngồi" } ]

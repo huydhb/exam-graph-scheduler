@@ -15,7 +15,7 @@ Cho người xem thấy thuật toán chạy **từng bước**: đang xét môn
 
 - Frontend **chỉ phát lại** mảng `steps` do backend trả về; không tự chạy lại thuật toán.
 - Trạng thái tại bước $i$ = áp dụng lần lượt `steps[0..i]` lên đồ thị chưa tô (nhờ vậy nút Quay lại luôn đúng).
-- Số liệu trong bảng ($d_{sat}$, màu) lấy từ nhật ký thật → luôn khớp với đồ thị.
+- Hàng $d_{sat}$ trong bảng trạng thái đọc trực tiếp từ `step.dsat_snapshot` (các môn đã tô trước hoặc tại bước này hiển thị `–`), không tính lại ở trình duyệt; riêng bước khóa ca (`is_fixed = true`) gắn nhãn *"Khóa cố định"* ở cột môn đang xét để giữ bước 0 chưa tô và tổng số bước đúng $|V|$.
 
 ## 3. Thành phần giao diện
 

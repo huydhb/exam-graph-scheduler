@@ -18,15 +18,17 @@ Gán cho mỗi môn một ca thi (màu) sao cho **hai môn có chung sinh viên 
 **Ý tưởng:** tô môn "khó" (bậc cao) trước; mỗi vòng tạo một ca mới và nhét vào đó càng nhiều môn không xung đột càng tốt.
 
 ```text
-1. Sắp xếp đỉnh theo bậc giảm dần (bằng bậc: giữ thứ tự đầu vào)
-2. c = 0
-3. Trong khi còn đỉnh chưa tô:
-       lop_c = set rỗng
+1. Khởi tạo color = {} ; với mỗi môn bị khóa (từ F11) theo thứ tự đầu vào:
+       gán color[v] = fixed_assignments[v] ; ghi log (is_fixed=True)
+2. Sắp xếp các đỉnh theo bậc giảm dần (bằng bậc: giữ thứ tự đầu vào)
+3. c = 0
+4. Trong khi còn đỉnh chưa tô:
+       lop_c = { u : color.get(u) == c }          # gồm cả môn đã khóa ở ca c (nếu có)
        Với mỗi đỉnh v chưa tô, theo thứ tự đã sắp:
            Nếu v không kề đỉnh nào trong lop_c:
-               color[v] = c ; thêm v vào lop_c ; ghi log
+               color[v] = c ; thêm v vào lop_c ; ghi log (is_fixed=False)
        c = c + 1
-4. Số ca dùng = c
+5. Số ca thuật toán dùng: colors_used = len(set(color.values())) (bằng 0 nếu đồ thị rỗng)
 ```
 
 **Độ phức tạp:** sắp xếp $O(|V|\log|V|)$; mỗi vòng duyệt đỉnh và kiểm tra kề $O(|V| + |E|)$ → tổng $O(k(|V| + |E|))$ với $k$ là số ca.
@@ -38,16 +40,21 @@ Gán cho mỗi môn một ca thi (màu) sao cho **hai môn có chung sinh viên 
 **Ý tưởng:** luôn tô trước môn **ít lựa chọn ca nhất** (bị các môn kề "chiếm" nhiều ca khác nhau nhất), để tránh về sau bị kẹt phải mở ca mới.
 
 ```text
-1. Mọi đỉnh chưa tô; d_sat(v) = 0
-2. Trong khi còn đỉnh chưa tô:
+1. Khởi tạo color = {}, mau_ke[v] = set(), d_sat(v) = 0 cho mọi đỉnh v
+2. Với mỗi môn v bị khóa (từ F11) theo thứ tự đầu vào:
+       Chụp dsat_snapshot = { w: d_sat(w) với mọi w chưa tô }
+       color[v] = fixed_assignments[v]
+       Ghi log (v, d_sat(v), color[v], is_fixed=True, dsat_snapshot, lý do khóa ca)
+       Với mỗi u kề v chưa tô: thêm color[v] vào mau_ke[u] ; d_sat(u) = len(mau_ke[u])
+3. Trong khi còn đỉnh chưa tô:
        Chọn v chưa tô có d_sat(v) lớn nhất
            bằng nhau -> bậc trong đồ thị ban đầu lớn nhất
            vẫn bằng  -> đỉnh xuất hiện trước trong dữ liệu đầu vào
-       mau_ke = { color[u] : u kề v, u đã tô }
-       color[v] = số nhỏ nhất (0, 1, 2, ...) không thuộc mau_ke
-       Ghi log (v, d_sat(v), color[v], lý do)
-       Với mỗi u kề v chưa tô: cập nhật d_sat(u)
-3. Số ca dùng = max(color) + 1
+       Chụp dsat_snapshot = { w: d_sat(w) với mọi w chưa tô }
+       color[v] = số nhỏ nhất (0, 1, 2, ...) không thuộc mau_ke[v]
+       Ghi log (v, d_sat(v), color[v], is_fixed=False, dsat_snapshot, lý do)
+       Với mỗi u kề v chưa tô: thêm color[v] vào mau_ke[u] ; d_sat(u) = len(mau_ke[u])
+4. Số ca thuật toán dùng: colors_used = len(set(color.values())) (bằng 0 nếu đồ thị rỗng)
 ```
 
 **Độ phức tạp:** cài đặt đơn giản (duyệt tìm max mỗi bước) $O(|V|^2 + |E|)$; đủ nhanh cho 150 môn. Để cập nhật $d_{sat}$ đúng, mỗi đỉnh giữ một `set` các màu kề.
@@ -75,7 +82,10 @@ Cạnh: A–B, A–C, B–C, C–D. Bậc: A=2, B=2, C=3, D=1.
 
 ## 5. Khóa ca cố định (từ F11)
 
-Các môn bị khóa được **tô trước** với ca đã chọn (tiền tô màu), sau đó thuật toán tô các môn còn lại như bình thường, coi môn bị khóa như đỉnh đã tô. Nếu hai môn bị khóa cùng ca mà có cạnh nối → báo lỗi cấu hình, không chạy.
+- Trước khi chạy, kiểm tra cấu hình khóa ca: nếu hai môn bị khóa cùng ca mà có cạnh nối → báo lỗi cấu hình (HTTP 400), không chạy.
+- Các môn bị khóa được **tiền tô tuần tự** theo thứ tự đầu vào và ghi thành các bước đầu tiên trong `steps` với `"is_fixed": true`, đồng thời cập nhật tập màu kề (`mau_ke`) và `d_sat` cho các đỉnh láng giềng chưa tô. Nhờ vậy, bước 0 của mô phỏng luôn là đồ thị chưa tô và tổng số bước luôn bằng đúng $|V|$.
+- Trong Welsh–Powell, mỗi vòng mở ca `c` đều khởi tạo `lop_c` gồm sẵn các môn đã khóa ở ca `c` để tránh gán trùng môn kề.
+- Dùng `colors_used = len(set(color.values()))` thay cho `max(color) + 1` hay `c`: khi không khóa ca kết quả trùng nhau, còn khi người dùng khóa một môn vào ca cao hơn số ca của phần còn lại (ví dụ Ca 5 trong khi các môn khác chỉ dùng Ca 1–2) thì `colors_used` đếm đúng số ca thực sự có môn thi (không đếm ca trống ở giữa).
 
 ## 6. Dữ liệu & API
 
@@ -85,20 +95,24 @@ Các môn bị khóa được **tô trước** với ca đã chọn (tiền tô 
 {
   "run_id": "run-07",
   "algorithm": "dsatur",
-  "nodes": [ { "id": "C", "name": "...", "student_count": 3, "degree": 3, "color_id": 0, "room_id": null } ],
+  "nodes": [ { "id": "C", "name": "...", "student_count": 3, "degree": 3, "color_id": 0, "room_ids": [] } ],
   "edges": [ { "source": "A", "target": "C", "weight": 1 } ],
   "steps": [
-    { "step": 1, "algorithm": "dsatur", "active_node": "C", "dsat_value": 0, "assigned_color": 0,
+    { "step": 1, "algorithm": "dsatur", "active_node": "C", "is_fixed": false,
+      "dsat_value": 0, "dsat_snapshot": { "A": 0, "B": 0, "C": 0, "D": 0 }, "assigned_color": 0,
       "explanation": "Mọi môn có d_sat = 0, chọn C vì bậc lớn nhất (3). Gán Ca 1." },
-    { "step": 3, "algorithm": "dsatur", "active_node": "B", "dsat_value": 2, "assigned_color": 2,
+    { "step": 3, "algorithm": "dsatur", "active_node": "B", "is_fixed": false,
+      "dsat_value": 2, "dsat_snapshot": { "B": 2, "D": 1 }, "assigned_color": 2,
       "explanation": "B có d_sat = 2 lớn nhất vì kề Ca 1 (C) và Ca 2 (A). Ca 1, Ca 2 đã bị chiếm nên gán Ca 3." }
   ],
   "metrics": { "colors_used": 3, "execution_time_ms": 0.21, "total_conflicts": 0, "is_valid": true }
 }
 ```
 
+- Với thuật toán `"welsh_powell"`, trường `dsat_value` và `dsat_snapshot` mang giá trị `null`. Với bước tiền tô khóa ca, `"is_fixed": true` và `explanation` ghi rõ *"Môn bị khóa cố định vào Ca (c + 1) theo thiết lập kỳ thi."*
+
 - Trường `explanation` luôn nêu: **vì sao chọn môn này** và **vì sao không dùng được các ca nhỏ hơn**.
-- `colors_used` là "số ca thuật toán dùng" (không đặt tên `chromatic_number` cho trường mới; nếu giữ tên cũ ở Thẻ 05 thì ghi chú rõ ý nghĩa).
+- `colors_used` là "số ca thuật toán dùng" (không đặt tên `chromatic_number` cho các schema mới trong `04_thiet_ke_du_lieu.md`).
 
 ## 7. Tiêu chí hoàn thành
 

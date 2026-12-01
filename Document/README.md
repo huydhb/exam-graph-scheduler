@@ -3,7 +3,7 @@
 - `BaoCao/`: báo cáo của nhóm.
 - `Slide/`: slide thuyết trình.
 - `HuongDan/`: hướng dẫn sử dụng.
-- `ThietKe/`: kế hoạch triển khai, design system, mockup và lưu đồ.
+- `ThietKe/`: bộ tài liệu thiết kế, đặc tả 15 chức năng, kế hoạch triển khai, design system và mockup (xem [`ThietKe/README.md`](ThietKe/README.md)).
 - `TaiLieuThamKhao/`: tài liệu cần kèm theo bản nộp.
 - `Video/`: vị trí dành cho thông tin video; lưu video dung lượng lớn trên Drive và ghi link dưới đây.
 

@@ -49,12 +49,13 @@ Gọi BK({}, V, {})
   "is_exact": true,
   "welsh_powell_colors": 5,
   "dsatur_colors": 4,
-  "is_proven_optimal": true,
+  "welsh_powell_optimal": false,
+  "dsatur_optimal": true,
   "explanation": "Cần ít nhất 4 ca vì 4 môn này đôi một trùng sinh viên. DSATUR dùng 4 ca nên đã tối ưu."
 }
 ```
 
-`is_exact = false` khi dừng do giới hạn số bước.
+`is_exact = false` khi dừng do giới hạn số bước. Lưu ý F13 tính $\omega(G)$ trên đồ thị xung đột $G$ (không tính ràng buộc khóa ca cố định từ F11).
 
 ## 5. Giao diện
 

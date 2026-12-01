@@ -49,7 +49,7 @@ Làm theo thứ tự: **F10/F01 → F02 → F04 → F05 → F09**, các chức n
 | Quy ước | Nội dung |
 | :--- | :--- |
 | **Màu / ca** | `color_id` đánh số từ **0** trong dữ liệu; giao diện hiển thị **"Ca (color_id + 1)"**. Môn chưa tô có `color_id = null`. |
-| **Tên trường JSON** | `snake_case`, theo hợp đồng ở Thẻ 05: `SubjectNode` (`id`, `name`, `student_count`, `degree`, `color_id`, `room_id`), `ConflictEdge` (`source`, `target`, `weight`), `StepLog` (`step`, `algorithm`, `active_node`, `dsat_value`, `assigned_color`, `explanation`). |
+| **Tên trường JSON** | `snake_case`, theo hợp đồng ở [`04_thiet_ke_du_lieu.md`](../04_thiet_ke_du_lieu.md#L220-L229): `SubjectNode` (`id`, `name`, `student_count`, `degree`, `color_id`, `room_ids`), `ConflictEdge` (`source`, `target`, `weight`), `StepLog` (`step`, `algorithm`, `active_node`, `is_fixed`, `dsat_value`, `dsat_snapshot`, `assigned_color`, `explanation`). |
 | **Mã môn** | Chuỗi chữ hoa, không khoảng trắng (ví dụ `CTDL`, `MATH101`). |
 | **Số ca** | Gọi là **"số ca thuật toán dùng"**, không gọi là sắc số $\chi(G)$ (xem F13). |
 | **Thư viện** | Backend chỉ dùng `list`, `dict`, `set`, `collections.deque`, `random`, `time`. Không dùng `networkx`, `igraph`. |

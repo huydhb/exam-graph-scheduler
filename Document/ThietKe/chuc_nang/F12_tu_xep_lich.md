@@ -35,13 +35,18 @@ Bản demo HTML chạy thử (tính bằng JavaScript) đã có, dùng làm mẫ
 
 ## 4. Xếp được trong K ca không? (3 mức)
 
+Cần tính cả **khóa ca cố định** (`fixed_assignments` từ F11). Cờ `respect_current` quyết định phạm vi: `false` (mặc định) kiểm tra toàn bộ đề bài kèm khóa ca có xếp được trong $K$ ca (`color_id` $\in \{0, \dots, K-1\}$) không; `true` kiểm tra lịch người dùng đang xếp dở `assignment` có mở rộng tiếp được trong $K$ ca không.
+
 ```text
-1. Chạy DSATUR trên toàn đồ thị -> k_ds
-   Nếu k_ds <= K: ĐƯỢC  (trả lịch mẫu làm bằng chứng)
-2. Tìm clique lớn nhất (F13) -> Q
-   Nếu |Q| > K: KHÔNG ĐƯỢC  (các môn trong Q đôi một trùng nhau, cần |Q| ca khác nhau)
-3. Nếu số môn nhỏ (<= ~30): quay lui thử mọi cách tô K màu, có giới hạn số bước
-       Tìm được -> ĐƯỢC ; thử hết không được -> KHÔNG ĐƯỢC
+0. Tiền tô màu từ fixed_assignments (và assignment nếu respect_current = true)
+   Nếu có hai môn kề nhau cùng ca hoặc có color_id >= K: KHÔNG ĐƯỢC
+1. Chạy DSATUR trên các môn còn lại từ trạng thái tiền tô -> k_ds (với mọi color_id < K)
+   Nếu toàn bộ đạt color_id < K: ĐƯỢC  (trả lịch mẫu làm bằng chứng)
+2. Nếu không ràng buộc thêm bởi lịch dở dang (respect_current = false):
+       Tìm clique lớn nhất (F13) -> Q
+       Nếu |Q| > K: KHÔNG ĐƯỢC  (các môn trong Q đôi một trùng nhau, cần |Q| ca khác nhau)
+3. Nếu số môn chưa tô <= 30: quay lui thử mọi cách tô với K màu {0, ..., K-1} (giới hạn 200.000 bước)
+       Tìm được -> ĐƯỢC ; vét cạn hết (chưa chạm giới hạn bước) mà không được -> KHÔNG ĐƯỢC
 4. Còn lại: CHƯA KẾT LUẬN ĐƯỢC
 ```
 
@@ -49,19 +54,21 @@ Bản demo HTML chạy thử (tính bằng JavaScript) đã có, dùng làm mẫ
 
 ## 5. Gợi ý bước tiếp theo (Hint)
 
+Mọi ca hợp lệ đều có `color_id` $\in \{0, \dots, K-1\}$ (hiển thị **Ca 1 … Ca K**). **Không** đề xuất di chuyển hoặc đổi chỗ các môn đang bị khóa cố định (`fixed_assignments` từ F11).
+
 ```text
 1. Nếu đang có xung đột:
        Lấy cặp xung đột nhiều SV nhất (u, v)
-       Thử chuyển u hoặc v sang ca nhỏ nhất (<= K) không trùng môn kề
+       Thử chuyển u hoặc v (không bị khóa ca) sang ca nhỏ nhất (color_id < K) không trùng môn kề
        -> "Chuyển X từ Ca a sang Ca b"
        Không chuyển được -> "Gỡ X về danh sách chờ hoặc tăng K"
 2. Nếu hết môn chưa xếp: "Đã xếp xong, dùng n ca"
 3. Ngược lại (đúng một bước DSATUR trên lịch đang xếp):
        Chọn môn chưa xếp có d_sat lớn nhất (bằng nhau: bậc lớn hơn, rồi thứ tự đầu vào)
-       Ca đề xuất = ca nhỏ nhất <= K không bị môn kề chiếm
+       Ca đề xuất = ca nhỏ nhất (color_id < K) không bị môn kề chiếm
        Nếu không còn ca nào:
-           Tìm ca s chỉ có MỘT môn kề Y chặn, và Y chuyển được sang ca khác
-           -> "Chuyển Y sang Ca t, rồi xếp X vào Ca s"
+           Tìm ca s < K chỉ có MỘT môn kề Y (không bị khóa ca) chặn, và Y chuyển được sang ca khác t < K
+           -> actions: [chuyển Y -> t, xếp X -> s] ("Chuyển Y sang Ca t, rồi xếp X vào Ca s")
            Không có -> "Cần mở thêm Ca K+1"
 ```
 
@@ -73,9 +80,20 @@ Khung gợi ý kèm bảng các môn chưa xếp: $d_{sat}$, bậc, môn đượ
 
 Lịch đang xếp gửi lên dạng `{ "assignment": { "CTDL": 0, "LTDT": 1 }, "k": 5 }` (môn chưa xếp không có trong `assignment`).
 
-- `POST /api/validate` → `{ "conflicts": [ { "a": "CTDL", "b": "LTDT", "students": 17 } ], "unassigned": ["VAN"], "heavy_students": 4 }`
-- `POST /api/feasibility` → `{ "result": "yes" | "no" | "unknown", "reason": "...", "clique": [...], "sample_assignment": { ... } }`
-- `POST /api/hint` → `{ "type": "assign" | "fix_conflict" | "swap" | "need_new_slot" | "done", "subject_id": "CTDL", "to_color": 3, "other_subject": null, "explanation": "...", "candidates": [ { "subject_id": "CTDL", "dsat": 3, "degree": 5 } ] }`
+- `POST /api/validate` → `{ "conflicts": [ { "a": "CTDL", "b": "LTDT", "student_count": 17 } ], "unassigned": ["VAN"], "heavy_students": 4 }`
+- `POST /api/feasibility` (body thêm `"respect_current": false`) → `{ "result": "yes" | "no" | "unknown", "reason": "...", "clique": [...], "sample_assignment": { ... } }`
+- `POST /api/hint` →
+  ```json
+  {
+    "type": "assign" | "fix_conflict" | "swap" | "need_new_slot" | "done",
+    "actions": [ { "subject_id": "CTDL", "from_color": null, "to_color": 3 } ],
+    "explanation": "...",
+    "candidates": [ { "subject_id": "CTDL", "dsat": 3, "degree": 5 } ]
+  }
+  ```
+  *(Với `swap`, `actions` chứa 2 phần tử theo đúng thứ tự thực hiện: đổi chỗ môn chặn trước, xếp môn mới sau; nút **Áp dụng gợi ý** chỉ cần chạy lần lượt mảng `actions`. Với `need_new_slot` hoặc `done`, `actions` là `[]`.)*
+- `POST /api/practice/auto-complete` — body `{ "assignment": { ... } }` → chạy DSATUR điền tiếp các môn chưa xếp (giữ nguyên `assignment` và `fixed_assignments`; trả HTTP 400 nếu lịch đang xếp có xung đột).
+- `POST /api/practice/save` — body `{ "assignment": { ... } }` → kiểm chứng hợp lệ, lưu vào `algorithm_runs` với `algorithm = "manual"`, chạy phân phòng F05 và đặt làm lịch hiện hành.
 
 ## 7. Tiêu chí hoàn thành
 

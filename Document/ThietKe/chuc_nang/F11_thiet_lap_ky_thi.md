@@ -15,11 +15,11 @@ Khai báo các ràng buộc thực tế của kỳ thi: thi bao nhiêu ca mỗi 
 
 | Nhóm | Trường | Ràng buộc kiểm tra |
 | :--- | :--- | :--- |
-| Lịch | Ngày bắt đầu, ngày nghỉ (mặc định Chủ nhật) | Ngày hợp lệ |
+| Lịch | Ngày bắt đầu, ngày nghỉ (mặc định Chủ nhật) | Ngày hợp lệ; `len(days_off) < 7` (phải còn ít nhất 1 ngày thi mỗi tuần) |
 | Ca | Số ca/ngày; giờ bắt đầu – kết thúc từng ca | Các ca **không chồng giờ**, giờ kết thúc > giờ bắt đầu |
 | Giới hạn | Số ca tối đa **K** | K ≥ 1 |
 | Phòng | Danh sách phòng: mã, sức chứa, tòa nhà; bật/tắt từng phòng | Sức chứa nguyên dương, mã không trùng |
-| Khóa ca | Danh sách (môn, ca) bắt buộc | Hai môn khóa cùng ca không được có sinh viên chung; ca ≤ K |
+| Khóa ca | Danh sách (môn, ca) bắt buộc | Hai môn khóa cùng ca không được có sinh viên chung; `0 <= color_id < K` (tức Ca 1..K) |
 | Ràng buộc mềm | Cảnh báo khi SV thi > N môn/ngày (mặc định 2) | N ≥ 1 |
 
 Giá trị mặc định: 3 ca/ngày, 07:30–09:30, 09:45–11:45, 13:30–15:30.

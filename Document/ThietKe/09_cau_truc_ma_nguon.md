@@ -116,4 +116,4 @@ exam-graph-scheduler/
 
 ## 3. Đối chiếu với tài liệu cũ
 
-Thẻ 06 trong Google Docs đặc tả đang ghi cấu trúc cũ (`backend/algorithms/`, `backend/data_io/`). **Repo và file này là chuẩn**; khi cập nhật Google Docs, sửa Thẻ 06 theo cây thư mục ở mục 1.
+Bản nháp đặc tả ban đầu trên Google Docs đang ghi cấu trúc cũ (`backend/algorithms/`, `backend/data_io/`). **Repo và file này là chuẩn**; khi cập nhật Google Docs, sửa phần cấu trúc mã nguồn theo cây thư mục ở mục 1.

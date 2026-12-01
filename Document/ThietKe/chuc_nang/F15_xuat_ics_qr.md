@@ -16,13 +16,13 @@ Sinh viên nhập MSSV, xem lịch thi của mình và bấm **Thêm vào lịch
 1. Nhập MSSV → gọi `GET /api/students/{mssv}/schedule`.
 2. Hiện danh sách môn: ngày, giờ, phòng.
 3. Bấm **Thêm vào lịch (.ics)** → trình duyệt tải file `lich-thi-<mssv>.ics`.
-4. Bấm **Mã QR** → hiện QR trỏ tới `<link deploy>/timetable?mssv=<mssv>`.
+4. Bấm **Mã QR** → hiện QR trỏ tới `<link deploy>/timetable?mssv=<mssv>&run_id=<run_id>` (hoặc kèm `dataset_id` khi xem trước).
 
 **Ngoại lệ:** MSSV không có → "Không tìm thấy sinh viên". Lịch chưa xếp → "Chưa có lịch thi".
 
 ## 3. Định dạng file `.ics`
 
-Sinh hoàn toàn ở frontend. Mỗi dòng kết thúc bằng `\r\n`. Giờ đổi sang **UTC** (giờ Việt Nam − 7) và thêm hậu tố `Z` để mọi ứng dụng lịch hiểu đúng mà không cần khai báo múi giờ.
+Sinh hoàn toàn ở frontend. Mỗi dòng kết thúc bằng `\r\n`. Giờ đổi sang **UTC** (tính bằng phép trừ 7 giờ trên đối tượng ngày–giờ thực tế từ giờ Việt Nam `UTC+7` để tự lùi ngày nếu có ca sớm trước 07:00) và thêm hậu tố `Z` để mọi ứng dụng lịch hiểu đúng mà không cần khai báo múi giờ.
 
 ```text
 BEGIN:VCALENDAR
@@ -30,13 +30,13 @@ VERSION:2.0
 PRODID:-//ExamGraph//Lich thi//VI
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
-UID:CTDL-51.01.104.066@examgraph
+UID:CTDL-SV0001@examgraph
 DTSTAMP:20261201T010000Z
 DTSTART:20261214T003000Z
 DTEND:20261214T023000Z
 SUMMARY:Thi Cấu trúc dữ liệu (CTDL)
 LOCATION:Phòng A2-201
-DESCRIPTION:Ca 1 - MSSV 51.01.104.066
+DESCRIPTION:Ca 1 - MSSV SV0001
 END:VEVENT
 END:VCALENDAR
 ```
@@ -47,12 +47,12 @@ Ký tự `,` `;` `\` trong nội dung phải thêm dấu `\` phía trước.
 
 ## 4. Dữ liệu & API
 
-`GET /api/students/{mssv}/schedule`:
+`GET /api/students/{mssv}/schedule` (hỗ trợ `?run_id=...` để tra cứu đúng lần chạy gắn trong mã QR trên bản deploy; mặc định lấy `active_run_id`):
 
 ```json
 {
-  "mssv": "51.01.104.066",
-  "full_name": "Hoàng Minh Nhật",
+  "mssv": "SV0001",
+  "full_name": "Nguyễn Văn An",
   "exams": [
     { "subject_id": "CTDL", "subject_name": "Cấu trúc dữ liệu", "color_id": 0,
       "date": "2026-12-14", "start": "07:30", "end": "09:30", "room_id": "A2-201" }
@@ -60,7 +60,7 @@ Ký tự `,` `;` `\` trong nội dung phải thêm dấu `\` phía trước.
 }
 ```
 
-Ngày giờ do backend quy đổi từ ca theo cấu hình F11.
+Ngày giờ do backend quy đổi từ ca theo cấu hình F11; `room_id` có thể là `null` nếu ca thi hiện đang thiếu phòng.
 
 ## 5. Giao diện
 

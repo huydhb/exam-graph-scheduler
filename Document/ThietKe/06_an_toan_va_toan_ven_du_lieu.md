@@ -37,6 +37,7 @@ Các ràng buộc trên đều có **unit test** (Zero-Conflict, Completeness, R
 | Request API | Mọi body khai báo bằng Pydantic; sai kiểu → lỗi 422 có mô tả tiếng Việt |
 | Thiết lập (F11) | Ca không chồng giờ, K ≥ 1, khóa ca không mâu thuẫn |
 | Sinh ngẫu nhiên (F10) | Giới hạn số môn ≤ 300, số SV ≤ 10.000 để tránh treo máy |
+| Thứ tự ngẫu nhiên (F14) | Giới hạn `1 <= n <= 1.000` qua FastAPI/Pydantic để tránh nghẽn CPU trên bản deploy |
 
 ## 4. Chống chèn công thức khi xuất Excel/CSV
 

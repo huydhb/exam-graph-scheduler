@@ -14,7 +14,7 @@ Hiển thị lịch thi hoàn chỉnh theo **Ngày × Ca × Phòng**, cho phép 
 ## 2. Quy đổi ca → ngày giờ
 
 Với cấu hình F11 (ví dụ 3 ca/ngày, bỏ Chủ nhật): Ca 1–3 → ngày thi thứ nhất, Ca 4–6 → ngày thứ hai, …
-`ngay = ngay_bat_dau + (color_id // so_ca_moi_ngay)` (bỏ qua ngày nghỉ), `khung_gio = gio_ca[color_id % so_ca_moi_ngay]`.
+Tính `so_ngay_thi = color_id // so_ca_moi_ngay`, sau đó tiến từng ngày từ `start_date` và chỉ đếm những ngày không thuộc `days_off` (không cộng ngày lịch thô rồi mới nhảy ngày nghỉ); `khung_gio = gio_ca[color_id % so_ca_moi_ngay]`.
 
 ## 3. Chức năng trên trang
 
@@ -22,7 +22,7 @@ Với cấu hình F11 (ví dụ 3 ca/ngày, bỏ Chủ nhật): Ca 1–3 → ng�
 | :--- | :--- |
 | Lưới lịch | Cột = ngày, hàng = ca (có giờ); mỗi ô liệt kê môn, phòng, số SV; màu ô theo ca |
 | Kéo đổi ca | Kéo một môn sang ô ca khác → gọi kiểm tra; nếu trùng: viền đỏ, hiện **danh sách MSSV bị trùng**, tô đỏ cạnh trên đồ thị (F06); người dùng chọn Giữ / Hoàn tác |
-| Cảnh báo thi dồn | Đánh dấu vàng các SV thi > 2 môn/ngày hoặc 2 ca liền nhau (ràng buộc mềm) |
+| Cảnh báo thi dồn | Đánh dấu vàng các SV thi > N môn/ngày (theo `max_exams_per_day` ở F11, mặc định 2); cảnh báo phụ hiển thị trên lưới khi SV thi 2 ca liền nhau |
 | Cảnh báo phòng | Hiện cảnh báo thiếu phòng/chỗ từ F05 |
 | Tra cứu MSSV | Nhập MSSV → chỉ hiện các môn của SV đó, kèm phòng; nút **Thêm vào lịch (.ics)** (F15) |
 | Xuất Excel | Sheet `lich_thi` (ngày, ca, giờ, môn, phòng, số SV) và sheet `danh_sach_phong` (từng phòng: MSSV, họ tên) |
@@ -44,7 +44,7 @@ flowchart TD
 ## 5. Dữ liệu & API
 
 - `GET /api/schedule` — lịch đầy đủ (định dạng ở F05).
-- `POST /api/schedule/move` — body `{ "subject_id": "CTDL", "to_color": 2, "dry_run": true }` → `{ "ok": false, "conflicts": [ { "with": "LTDT", "students": ["51.01.104.066", "..."] } ] }`.
+- `POST /api/schedule/move` — body `{ "subject_id": "CTDL", "to_color": 2, "dry_run": true, "force": false }` → `{ "ok": false, "conflicts": [ { "with": "LTDT", "student_ids": ["SV0001", "..."] } ] }`. Khi `dry_run = true` chỉ kiểm tra thử; người dùng chọn **Giữ** bất chấp xung đột thì gửi `dry_run = false, force = true`. Môn đang bị khóa ca (`fixed_assignments` ở F11) trả HTTP 400 và không cho kéo đổi ca.
 - `GET /api/students/{mssv}/schedule` — lịch cá nhân (dùng chung với F15).
 - `GET /api/export/excel` — tải file `.xlsx`.
 

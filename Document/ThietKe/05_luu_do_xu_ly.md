@@ -67,7 +67,7 @@ flowchart TD
     C -->|"Không"| A
     A -->|"Gợi ý"| H1{"Đang có xung đột?"}
     H1 -->|"Có"| H2["Đề xuất chuyển 1 môn của cặp trùng nhiều SV nhất<br/>sang ca nhỏ nhất còn hợp lệ"]
-    H1 -->|"Không"| H3["Chọn môn chưa xếp có d_sat lớn nhất<br/>đề xuất ca nhỏ nhất ≤ K còn trống"]
+    H1 -->|"Không"| H3["Chọn môn chưa xếp có d_sat lớn nhất<br/>đề xuất ca nhỏ nhất trong Ca 1..K (color_id < K) còn trống"]
     H3 --> H4{"Còn ca trống?"}
     H4 -->|"Không"| H5["Đề xuất đổi chỗ 1 môn chặn<br/>hoặc mở thêm ca"]
     H2 --> A
