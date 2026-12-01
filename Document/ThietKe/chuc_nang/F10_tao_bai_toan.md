@@ -4,7 +4,7 @@
 | :--- | :--- |
 | **Trang** | Dữ liệu (`/datasets`); nút "Dữ liệu minh họa" ở trang Đồ thị |
 | **Phụ trách** | Hiếu (`backend/scripts`, `Source/datasets`), Nhật (giao diện chọn bộ, form sinh ngẫu nhiên) |
-| **Ưu tiên** | Cao — tương ứng "tạo trò chơi" trong gợi ý Sudoku |
+| **Ưu tiên** | Cao — cho người dùng có bài toán để thử ngay, không cần chuẩn bị file |
 | **Liên quan** | F01 (cùng định dạng), F02, F08 |
 
 ## 1. Mục tiêu

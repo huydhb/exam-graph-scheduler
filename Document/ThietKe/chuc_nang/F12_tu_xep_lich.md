@@ -4,21 +4,15 @@
 | :--- | :--- |
 | **Trang** | Tự xếp lịch (`/practice`) |
 | **Phụ trách** | Nhật (giao diện kéo thả, hiển thị kết quả — `features/practice`), Quân (thuật toán kiểm tra, gợi ý, khả thi — `algorithms/validators.py`, `algorithms/hint.py`) |
-| **Ưu tiên** | Cao — đáp ứng trực tiếp gợi ý Sudoku của giảng viên |
+| **Ưu tiên** | Cao — giúp người dùng hiểu bài toán qua tự tay xếp, có kiểm tra và gợi ý |
 | **Liên quan** | F02, F04 (DSATUR), F09 (dùng chung bộ kiểm tra), F11 (giới hạn K), F13 (clique) |
 
 ## 1. Mục tiêu
 
-Người dùng **tự xếp** từng môn vào ca như chơi Sudoku. Hệ thống:
-1. **Kiểm tra** lịch đang xếp có hợp lệ không.
+Người dùng **tự xếp** từng môn vào ca. Hệ thống:
+1. **Kiểm tra** lịch đang xếp có hợp lệ không (trùng sinh viên trong cùng ca).
 2. Trả lời **có xếp được trong K ca không**.
-3. **Gợi ý bước tiếp theo** và giải thích vì sao.
-
-| Sudoku | ExamGraph |
-| :--- | :--- |
-| Kiểm tra bàn chơi | Kiểm tra trùng sinh viên trong cùng ca |
-| Màn chơi giải được không | Xếp được trong K ca không |
-| Gợi ý bước tiếp theo | Nên xếp môn nào, vào ca nào, vì sao |
+3. **Gợi ý bước tiếp theo** (nên xếp môn nào, vào ca nào) và giải thích vì sao.
 
 Bản demo HTML chạy thử (tính bằng JavaScript) đã có, dùng làm mẫu giao diện và logic.
 

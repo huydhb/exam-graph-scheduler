@@ -20,7 +20,7 @@
 2. **Sản phẩm Web:**
    * Trực quan hóa đồ thị xung đột môn học.
    * **Mô phỏng từng bước** có đổi màu, bảng Bậc / $d_{sat}$ / Màu và lời giải thích tiếng Việt.
-   * **Tự xếp lịch** có Kiểm tra, Gợi ý và kiểm tra xếp được trong K ca (tương ứng gợi ý Sudoku của giảng viên).
+   * **Tự xếp lịch** có Kiểm tra, Gợi ý và kiểm tra xếp được trong K ca.
    * So sánh hai thuật toán (Benchmark) và phần "Vì sao không chọn cách khác".
    * Thời khóa biểu thi dạng lưới, tra cứu MSSV, xuất Excel và xuất lịch cá nhân `.ics`.
 3. **Báo cáo & Bảo vệ:** Báo cáo Word đúng mẫu HCMUE, video demo có link/QR ở đầu các chương, và **cả 5 thành viên** trả lời được Q&A về code thuật toán.
@@ -65,8 +65,6 @@
 | **F13** | "Vì sao không thể ít ca hơn?" | Tìm clique lớn nhất, tô nổi trên đồ thị; so sánh $\omega(G)$ với số ca thuật toán dùng | Đồ thị |
 | **F14** | Thử nhiều thứ tự ngẫu nhiên | ~100 thứ tự đỉnh ngẫu nhiên → biểu đồ phân bố số ca, đặt Welsh–Powell và DSATUR lên cùng biểu đồ | So sánh |
 | **F15** | Xuất lịch cá nhân `.ics` + QR | Theo MSSV, tải file `.ics` mở bằng Google Calendar/Outlook/điện thoại; QR trỏ tới trang tra cứu trên link đã deploy | Lịch thi |
-
-**Ánh xạ với gợi ý Sudoku của giảng viên:** Tạo trò chơi → **F10**; Kiểm tra trò chơi → **F12 (Kiểm tra)** + F09; Màn chơi giải được không → **F12 (xếp được trong K ca)** + F13; Gợi ý bước tiếp theo → **F12 (Gợi ý)** + F07.
 
 ---
 

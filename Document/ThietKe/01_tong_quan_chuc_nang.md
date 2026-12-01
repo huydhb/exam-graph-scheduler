@@ -24,7 +24,7 @@ Mỗi kỳ thi, phòng khảo thí phải xếp hàng chục đến hàng trăm 
 | 2 | Dữ liệu | Đưa bài toán vào hệ thống | F01, F10 |
 | 3 | Thiết lập | Khai báo ca, giờ, phòng, giới hạn K, khóa ca | F11 |
 | 4 | Đồ thị & Mô phỏng | Xem mô hình đồ thị và thuật toán chạy từng bước | F02, F03, F04, F06, F07, F13 |
-| 5 | Tự xếp lịch | Tự xếp như chơi Sudoku, có kiểm tra và gợi ý | F12 |
+| 5 | Tự xếp lịch | Tự kéo thả môn vào ca, có kiểm tra và gợi ý | F12 |
 | 6 | So sánh | Đánh giá hai thuật toán bằng số liệu | F08, F14 |
 | 7 | Lịch thi | Lịch hoàn chỉnh có phòng, chỉnh tay, tra cứu, xuất file | F05, F09, F15 |
 | 8 | Hướng dẫn | Cách dùng ứng dụng | — |
@@ -66,10 +66,6 @@ Chi tiết từng chức năng: thư mục [`chuc_nang/`](chuc_nang/README.md).
 | Hình ảnh minh họa rõ ràng | Đồ thị tô màu theo ca, bảng $d_{sat}$ từng bước, biểu đồ so sánh |
 | Tham khảo ứng dụng thực tế, thêm chức năng thực tế | Khóa ca, cảnh báo thiếu phòng, cảnh báo thi dồn, chỉnh tay có kiểm tra, tra cứu MSSV, xuất Excel và `.ics` |
 | Phản biện "vì sao không chọn trường hợp khác" | F08 (mục "Vì sao không chọn cách khác"), F14, F13, bộ dữ liệu Bẫy |
-| Tạo trò chơi (gợi ý Sudoku) | F10 |
-| Kiểm tra trò chơi | F12 – Kiểm tra; F09 – kiểm tra khi đổi ca |
-| Màn chơi giải được không | F12 – Xếp được trong K ca (Được / Không / Chưa kết luận), F13 |
-| Gợi ý bước tiếp theo | F12 – Gợi ý (một bước DSATUR trên lịch đang xếp), F07 |
 
 ## 6. Ngoài phạm vi
 
