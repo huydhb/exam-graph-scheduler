@@ -56,6 +56,6 @@ cd Source/backend
 
 Tài liệu công cụ: [Vite](https://vite.dev/guide/), [Tailwind Vite plugin](https://tailwindcss.com/docs/installation/using-vite), [FastAPI](https://fastapi.tiangolo.com/tutorial/first-steps/).
 
-Kế hoạch nhóm nằm trong `Document/ThietKe/ke-hoach-trien-khai.md`. Các tài liệu tham khảo gốc được giữ ở thư mục cha, ngoài repo; khi chuẩn bị nộp, gom tài liệu cần thiết vào `Document/TaiLieuThamKhao/`.
+Kế hoạch nhóm nằm trong [`Document/ThietKe/ke_hoach_trien_khai.md`](Document/ThietKe/ke_hoach_trien_khai.md). Tài liệu thiết kế (tổng quan, kiến trúc, thuật toán, dữ liệu, lưu đồ, phân công) và đặc tả 15 chức năng F01–F15 xem mục lục tại [`Document/ThietKe/README.md`](Document/ThietKe/README.md). Các tài liệu tham khảo gốc được giữ ở thư mục cha, ngoài repo; khi chuẩn bị nộp, gom tài liệu cần thiết vào `Document/TaiLieuThamKhao/`.
 
 Repo quản lý source, tài liệu của nhóm và script trong `Release/`. Video và tài liệu tham khảo nặng lưu ngoài repo, ghi link trong `Document/README.md`. Bản build hoặc gói nộp ZIP sẽ đính kèm GitHub Releases theo tag; không commit `node_modules`, `.venv`, `dist` hay database runtime.
