@@ -53,6 +53,28 @@ export function examDate(startDate: string, daysOff: Weekday[], dayIndex: number
   return null;
 }
 
+function parseIso(iso: string): Date {
+  const [year, month, day] = iso.split('-').map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function toIso(date: Date): string {
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** Tên thứ viết hoa từng chữ: 2026-12-07 → "Thứ Hai". */
+export function weekdayName(iso: string): string {
+  const id = jsDayToWeekday[parseIso(iso).getDay()];
+  return (weekdays.find(day => day.id === id)?.long ?? '').replace(/(^|\s)\p{L}/gu, letter => letter.toUpperCase());
+}
+
+/** Ngày thứ Hai của tuần chứa `iso` (tuần bắt đầu từ thứ Hai). */
+export function mondayOf(iso: string): string {
+  const date = parseIso(iso);
+  date.setDate(date.getDate() - ((date.getDay() + 6) % 7));
+  return toIso(date);
+}
+
 /** 2026-12-07 → 07/12/2026 */
 export function formatDate(iso: string | null): string {
   const match = iso ? /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso) : null;

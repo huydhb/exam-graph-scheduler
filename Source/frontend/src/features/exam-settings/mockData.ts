@@ -3,7 +3,7 @@ import type { ExamSettings, SubjectOption } from './types';
 /** Giá trị mẫu cho tới khi `GET /api/config` sẵn sàng, khớp màn Thiết lập trên Figma. */
 export const mockSettings: ExamSettings = {
   start_date: '2026-12-07',
-  days_off: ['sunday'],
+  days_off: ['saturday', 'sunday'],
   slots_per_day: 3,
   slot_times: [
     { start: '07:30', end: '09:30' },

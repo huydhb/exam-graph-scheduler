@@ -56,7 +56,7 @@ export default function HoursPanel({ settings, validation, onChange }: {
     {validation.slotErrors.length > 0 && <div className="mt-3"><Alert tone="danger">{validation.slotErrors.map(message => <p key={message}>{message}</p>)}</Alert></div>}
     <div className="mt-4 grid gap-4 sm:grid-cols-2">
       <FormField label="Ngày bắt đầu kỳ thi">{id => <TextInput id={id} type="date" value={settings.start_date} onChange={event => onChange({ ...settings, start_date: event.target.value })} />}</FormField>
-      <FormField label="Cảnh báo khi sinh viên thi quá (môn/ngày)">{id => <TextInput id={id} type="number" min={1} value={Number.isNaN(settings.max_exams_per_day) ? '' : settings.max_exams_per_day}
+      <FormField label="Cảnh báo khi sinh viên thi từ (môn/ngày)">{id => <TextInput id={id} type="number" min={1} value={Number.isNaN(settings.max_exams_per_day) ? '' : settings.max_exams_per_day}
         onChange={event => onChange({ ...settings, max_exams_per_day: event.target.valueAsNumber })} />}</FormField>
     </div>
     <fieldset className="mt-4">
