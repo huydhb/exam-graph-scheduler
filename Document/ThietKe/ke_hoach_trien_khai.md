@@ -59,7 +59,7 @@
 | **F07** | Mô phỏng từng bước | Phát / Dừng / Tiếp theo / Quay lại / tốc độ / thanh chọn bước; bảng Bậc–$d_{sat}$–Màu; khung "Bước hiện tại" + giải thích | Đồ thị |
 | **F08** | So sánh thuật toán | Biểu đồ số ca, thời gian chạy (ms, tách khỏi thời gian animation), số phòng, mật độ; mục "Vì sao không chọn cách khác" | So sánh |
 | **F09** | Thời khóa biểu thi | Lưới Ngày × Ca × Phòng; kéo đổi ca có kiểm tra trùng tức thì; tra cứu MSSV; xuất Excel; cảnh báo SV thi dồn | Lịch thi |
-| **F10** | Tạo bài toán | Nạp 4 bộ dữ liệu minh họa; sinh dữ liệu ngẫu nhiên theo số môn / số SV / mật độ | Dữ liệu |
+| **F10** | Tạo bài toán | Chọn và nạp 1 trong 4 bộ dữ liệu cố định (Nhỏ, Vừa, Lớn, Bẫy) | Dữ liệu |
 | **F11** | Thiết lập kỳ thi | Số ca/ngày, giờ từng ca (không chồng giờ), số ca tối đa K, danh sách phòng + sức chứa, khóa môn vào ca cố định | Thiết lập |
 | **F12** | Tự xếp lịch: Kiểm tra & Gợi ý | Kéo thả môn vào ca; báo đỏ khi trùng; **Kiểm tra** (hợp lệ + xếp được trong K ca: Được / Không / Chưa kết luận); **Gợi ý** bước tiếp theo theo $d_{sat}$; Hoàn tác | Tự xếp lịch |
 | **F13** | "Vì sao không thể ít ca hơn?" | Tìm clique lớn nhất, tô nổi trên đồ thị; so sánh $\omega(G)$ với số ca thuật toán dùng | Đồ thị |
@@ -135,7 +135,7 @@ Schema dùng chung cần chốt trước: `Dataset`, `ExamConfig`, `Graph`, `Alg
 | Nhóm | Endpoint (dự kiến) | Chức năng | Trạng thái |
 | :--- | :--- | :---: | :--- |
 | Hệ thống | `GET /api/health` | — | **Đã có** |
-| Dữ liệu | `POST /api/datasets/import` · `POST /api/datasets/{dataset_id}/activate` · `GET /api/datasets/samples` · `POST /api/datasets/generate` | F01, F10 | Chưa |
+| Dữ liệu | `POST /api/datasets/import` · `POST /api/datasets/{dataset_id}/activate` · `GET /api/datasets/samples` | F01, F10 | Chưa |
 | Thiết lập | `GET/PUT /api/config` | F11 | Chưa |
 | Đồ thị | `GET /api/graph` (kèm bậc, mật độ, thành phần liên thông) | F02, F03 | Chưa |
 | Thuật toán | `POST /api/runs` (`algorithm` = `welsh_powell` \| `dsatur`) → kết quả + `steps` | F04, F07 | Chưa |

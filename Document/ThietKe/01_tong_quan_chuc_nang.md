@@ -33,7 +33,7 @@ Mỗi kỳ thi, phòng khảo thí phải xếp hàng chục đến hàng trăm 
 
 ### 4.1. Đưa dữ liệu vào
 - **F01 – Nhập dữ liệu Excel/CSV:** tải file đăng ký thi và danh sách phòng, xem trước, báo lỗi theo dòng, tự bỏ dòng trùng.
-- **F10 – Tạo bài toán:** chọn 1 trong 4 bộ dữ liệu (Nhỏ, Vừa, Lớn, Bẫy) hoặc sinh ngẫu nhiên theo số môn, số sinh viên, mức xung đột.
+- **F10 – Tạo bài toán:** chọn 1 trong 4 bộ dữ liệu cố định (Nhỏ, Vừa, Lớn, Bẫy) để có bài toán thử ngay.
 - **F11 – Thiết lập kỳ thi:** số ca/ngày, giờ từng ca, số ca tối đa K, phòng và sức chứa, khóa môn vào ca cố định.
 
 ### 4.2. Mô hình & Thuật toán
