@@ -1,8 +1,8 @@
-import { ChevronLeft, ChevronRight, Download, Search } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, Play, Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import PageHeader from '../../components/layout/PageHeader';
 import Alert from '../../components/ui/Alert';
-import { Button } from '../../components/ui/Button';
+import { Button, ButtonLink } from '../../components/ui/Button';
 import Panel from '../../components/ui/Panel';
 import StatusBadge from '../../components/ui/StatusBadge';
 import Tabs from '../../components/ui/Tabs';
@@ -10,6 +10,7 @@ import ExportToast from './ExportToast';
 import { buildWeeks } from './grid';
 import HeavyStudentsPanel from './HeavyStudentsPanel';
 import MoveBanner from './MoveBanner';
+import RoomsTab from './RoomsTab';
 import ScheduleGrid from './ScheduleGrid';
 import StudentLookup from './StudentLookup';
 import { useTimetable } from './useTimetable';
@@ -35,14 +36,20 @@ export default function TimetablePage() {
   const week = weeks[Math.min(weekIndex, Math.max(weeks.length - 1, 0))];
 
   const subjectCount = new Set(schedule?.slots.flatMap(slot => slot.allocations.map(item => item.subject_id))).size;
+  const hasShortage = schedule?.slots.some(slot => slot.allocations.some(item => item.room_id === null)) ?? false;
+  const activeRooms = settings?.rooms.filter(room => room.active !== false).length ?? 0;
   const description = tab === 'student' ? 'Xem các môn, phòng và giờ thi của từng sinh viên.'
+    : tab === 'rooms' ? (hasShortage ? `Xem cảnh báo khi kỳ thi chỉ có ${activeRooms} phòng khả dụng.` : 'Kiểm tra sức chứa và cách tách môn đông sinh viên.')
     : exported ? 'Xuất thời khóa biểu kỳ thi sang Excel.'
     : notice.kind === 'conflict' ? 'Kiểm tra xung đột ngay khi kéo môn vào ô ca mới.'
     : notice.kind === 'moved' && heavy.length > 0 ? 'Xem cảnh báo khi đổi sang giờ khác trong cùng ngày.'
     : 'Xem thời khóa biểu theo ngày, ca và phòng thi.';
 
   return <>
-    <PageHeader title="Lịch thi" description={description} actions={<>
+    <PageHeader title="Lịch thi" description={description} actions={tab === 'rooms' ? <>
+      {hasShortage && <ButtonLink to="/settings">Cập nhật thiết lập</ButtonLink>}
+      <Button variant="primary" onClick={timetable.autoAllocateRooms} disabled={timetable.busy || !schedule}><Play size={14} aria-hidden="true" />Phân phòng tự động</Button>
+    </> : <>
       <Button onClick={() => setTab('student')}><Search size={15} aria-hidden="true" />Tra cứu MSSV</Button>
       <Button variant="primary" onClick={timetable.exportExcel} disabled={timetable.busy || !schedule}><Download size={15} aria-hidden="true" />Xuất Excel</Button>
     </>} />
@@ -71,7 +78,7 @@ export default function TimetablePage() {
     </div>
 
     <div id="panel-rooms" role="tabpanel" aria-labelledby="tab-rooms" hidden={tab !== 'rooms'}>
-      <Panel title="Phân phòng"><p className="text-sm text-ink-muted">Bảng phân phòng theo từng ca sẽ được bổ sung ở bước tiếp theo.</p></Panel>
+      <RoomsTab timetable={timetable} nameOf={id => timetable.subjectNames.get(id) ?? id} />
     </div>
     <div id="panel-student" role="tabpanel" aria-labelledby="tab-student" hidden={tab !== 'student'}><StudentLookup /></div>
     <ExportToast info={exported} onDismiss={timetable.dismissExport} />

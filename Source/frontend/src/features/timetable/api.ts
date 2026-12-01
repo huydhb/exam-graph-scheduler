@@ -1,5 +1,5 @@
 import { requestJson, USE_MOCK } from '../../services/apiMode';
-import { mockExport, mockMove, mockSchedule, mockStudentSchedule } from './mockApi';
+import { mockAllocateRooms, mockExport, mockMove, mockSchedule, mockStudentSchedule } from './mockApi';
 import type { ExportInfo, MoveRequest, MoveResult, Schedule, StudentSchedule } from './types';
 
 export async function fetchSchedule(): Promise<Schedule> {
@@ -15,6 +15,12 @@ export async function moveSubject(request: MoveRequest): Promise<MoveResult> {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(request),
   });
+}
+
+/** Chạy lại phân phòng First-Fit Decreasing (F05) với danh sách phòng hiện tại. Endpoint này đang đề xuất, backend cần bổ sung. */
+export async function allocateRooms(): Promise<Schedule> {
+  if (USE_MOCK) return mockAllocateRooms();
+  return requestJson<Schedule>('/api/schedule/allocate-rooms', { method: 'POST' });
 }
 
 export async function fetchStudentSchedule(mssv: string): Promise<StudentSchedule> {
