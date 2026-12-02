@@ -80,9 +80,9 @@ export default function ExamSettingsPage() {
     <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
       <div className="grid gap-5">
         <HoursPanel settings={draft} validation={validation} onChange={change} />
-        <LocksPanel settings={draft} subjects={subjects} validation={validation} onChange={change} />
+        <LocksPanel savedCount={saved?.fixed_assignments.length ?? 0} settings={draft} subjects={subjects} validation={validation} onChange={change} />
       </div>
-      <RoomsPanel settings={draft} validation={validation} onChange={change} />
+      <RoomsPanel savedCount={saved?.rooms.length ?? 0} settings={draft} validation={validation} onChange={change} />
     </div>
   </>;
 }

@@ -72,7 +72,6 @@ export default function StudentLookup({ initialMssv = '' }: { initialMssv?: stri
       <Button onClick={() => setDialogOpen(true)}><QrCode size={15} aria-hidden="true" />Mã QR</Button>
       <Button variant="primary" onClick={() => setDialogOpen(true)}><CalendarPlus size={15} aria-hidden="true" />Thêm vào lịch</Button>
     </div>}>
-      {result.full_name && <p className="-mt-2 mb-4 text-[13px] text-ink-muted">{result.full_name}</p>}
       <DataTable caption={`Lịch thi của sinh viên ${result.mssv}`} columns={columns} rows={result.exams} getRowKey={row => row.subject_id} />
     </Panel>}
     {result && <PersonalCalendarDialog schedule={result} slotsPerDay={slotsPerDay} open={dialogOpen} onClose={() => setDialogOpen(false)} />}

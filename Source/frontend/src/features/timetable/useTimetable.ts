@@ -9,11 +9,8 @@ import type { Conflict, ExportInfo, HeavyStudent, Schedule, ScheduleAllocation }
 export type Notice =
   | { kind: 'idle' }
   | { kind: 'conflict'; subject_id: string; to_color: number; conflicts: Conflict[] }
-  | { kind: 'moved'; subject_id: string; to_color: number; forced: boolean }
+  | { kind: 'moved'; subject_id: string; to_color: number }
   | { kind: 'error'; message: string };
-
-/** Cặp môn đã được người dùng chọn "Vẫn giữ" dù trùng sinh viên. */
-export interface KeptConflict { subject_id: string; with: string; students: number }
 
 /** Dữ liệu và thao tác của tab "Lịch toàn kỳ": tải lịch, kéo đổi ca có kiểm tra trùng, xuất Excel. */
 export function useTimetable() {
@@ -25,7 +22,6 @@ export function useTimetable() {
   const [notice, setNotice] = useState<Notice>({ kind: 'idle' });
   const [attempt, setAttempt] = useState<MoveAttempt | null>(null);
   const [heavy, setHeavy] = useState<HeavyStudent[]>([]);
-  const [kept, setKept] = useState<KeptConflict[]>([]);
   const [exported, setExported] = useState<ExportInfo | null>(null);
 
   useEffect(() => {
@@ -75,37 +71,12 @@ export function useTimetable() {
       const applied = await moveSubject({ subject_id: subjectId, to_color: toColor, dry_run: false, force: false });
       setSchedule(await fetchSchedule());
       setHeavy(applied.heavy_students ?? []);
-      setKept(list => list.filter(item => item.subject_id !== subjectId && item.with !== subjectId));
-      setNotice({ kind: 'moved', subject_id: subjectId, to_color: toColor, forced: false });
+      setNotice({ kind: 'moved', subject_id: subjectId, to_color: toColor });
     } catch (reason) {
       setNotice({ kind: 'error', message: reason instanceof Error ? reason.message : 'Không thể đổi ca.' });
     } finally {
       setBusy(false);
     }
-  }
-
-  /** Nút "Vẫn giữ": đổi ca bất chấp xung đột và ghi nhớ để còn cảnh báo. */
-  async function keepAnyway() {
-    if (notice.kind !== 'conflict') return;
-    setBusy(true);
-    try {
-      const applied = await moveSubject({ subject_id: notice.subject_id, to_color: notice.to_color, dry_run: false, force: true });
-      setSchedule(await fetchSchedule());
-      setHeavy(applied.heavy_students ?? []);
-      setKept(list => [...list, ...notice.conflicts.map(conflict => ({ subject_id: notice.subject_id, with: conflict.with, students: conflict.student_ids.length }))]);
-      setNotice({ kind: 'moved', subject_id: notice.subject_id, to_color: notice.to_color, forced: true });
-      setAttempt(null);
-    } catch (reason) {
-      setNotice({ kind: 'error', message: reason instanceof Error ? reason.message : 'Không thể giữ lịch.' });
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  /** Nút "Hoàn tác": bỏ lần thử, môn vẫn ở ca cũ. */
-  function undo() {
-    setAttempt(null);
-    setNotice({ kind: 'idle' });
   }
 
   async function autoAllocateRooms() {
@@ -134,8 +105,8 @@ export function useTimetable() {
   }
 
   return {
-    settings, schedule, subjectNames, allocationsByColor, loadError, busy, notice, attempt, heavy, kept, exported,
-    currentColor, slotText, move, keepAnyway, undo, autoAllocateRooms, exportExcel, dismissExport: () => setExported(null),
+    settings, schedule, subjectNames, allocationsByColor, loadError, busy, notice, attempt, heavy, exported,
+    currentColor, slotText, move, autoAllocateRooms, exportExcel, dismissExport: () => setExported(null),
   };
 }
 

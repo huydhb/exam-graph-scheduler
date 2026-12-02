@@ -45,16 +45,12 @@ function errorMessage(result: ImportResult): string {
 export default function ImportPreview({ result, busy, confirmed, onConfirm }: {
   result: ImportResult; busy: boolean; confirmed: boolean; onConfirm: () => void;
 }) {
-  const { summary } = result;
   return <Panel title="Xem trước dữ liệu"
     actions={<Button variant="primary" disabled={!result.can_use || busy || confirmed} onClick={onConfirm}>
       {confirmed ? 'Đã nhập' : 'Xác nhận nhập'}
     </Button>}>
     {result.preview.length > 0 && <DataTable caption="Xem trước các dòng đăng ký thi" columns={columnsWithResult(result)} rows={result.preview} getRowKey={row => String(row.row)} />}
     <div className="mt-4 grid gap-3">
-      {result.can_use && <p className="text-[13px] text-ink-subtle">
-        Dữ liệu hợp lệ: {summary.students.toLocaleString('vi-VN')} sinh viên · {summary.subjects} môn · {summary.enrollments.toLocaleString('vi-VN')} lượt đăng ký.
-      </p>}
       {result.warnings.length > 0 && <Alert tone="info">{result.warnings.map(warning => warning.message).join(' ')}</Alert>}
       {!result.can_use && <Alert tone="danger">{errorMessage(result)}</Alert>}
       {confirmed && <Alert tone="success">Đã dùng dữ liệu vừa nhập làm bộ dữ liệu hiện hành.</Alert>}

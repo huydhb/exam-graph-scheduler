@@ -1,36 +1,8 @@
 import { Minus, Plus } from 'lucide-react';
-import { useState } from 'react';
 import PageHeader from '../../components/layout/PageHeader';
-import { Button, ButtonLink } from '../../components/ui/Button';
+import { ButtonLink } from '../../components/ui/Button';
 import Panel from '../../components/ui/Panel';
-import { checkHealth } from '../../services/api';
 import { faqItems, guideSteps } from './content';
-
-/** Kiểm tra kết nối máy chủ, chỉ phục vụ nhóm phát triển nên đặt ở cuối trang. */
-function ConnectionCheck() {
-  const [status, setStatus] = useState('Chưa kiểm tra kết nối.');
-  const [checking, setChecking] = useState(false);
-
-  async function onCheck() {
-    setChecking(true);
-    try {
-      const health = await checkHealth();
-      setStatus(`${health.service} ${health.version}: kết nối thành công.`);
-    } catch {
-      setStatus('Chưa kết nối được. Hãy khởi động backend tại cổng 8000.');
-    } finally {
-      setChecking(false);
-    }
-  }
-
-  return <details className="rounded-panel border border-line bg-white px-5 py-3">
-    <summary className="cursor-pointer text-[13px] font-semibold text-ink-muted">Dành cho nhóm phát triển: kiểm tra kết nối máy chủ</summary>
-    <div className="mt-3 flex flex-wrap items-center gap-3">
-      <Button compact onClick={onCheck} disabled={checking}>{checking ? 'Đang kiểm tra…' : 'Kiểm tra API'}</Button>
-      <p role="status" className="text-[13px] text-ink-muted">{status}</p>
-    </div>
-  </details>;
-}
 
 export default function HelpPage() {
   return <>
@@ -59,6 +31,5 @@ export default function HelpPage() {
         </details>)}
       </Panel>
     </div>
-    <div className="mt-5"><ConnectionCheck /></div>
   </>;
 }

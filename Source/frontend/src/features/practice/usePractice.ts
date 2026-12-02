@@ -146,17 +146,9 @@ export function usePractice() {
     }
   }
 
-  /** Nút "Áp dụng gợi ý": chạy lần lượt các `actions`. */
-  function applyHint() {
-    if (panel.kind !== 'hint' || panel.hint.actions.length === 0) return;
-    const next = { ...assignment };
-    for (const action of panel.hint.actions) next[action.subject_id] = action.to_color;
-    void commit(next, panel.hint.actions[panel.hint.actions.length - 1].subject_id);
-  }
-
   return {
     graph, loadError, k, assignment, unassigned, byId, conflictIds, validation, panel, lastPlaced, busy,
-    canUndo: history.length > 0, closePanel: () => setPanel(HELP), place, undo, reset, changeK, check, hint, applyHint,
+    canUndo: history.length > 0, closePanel: () => setPanel(HELP), place, undo, reset, changeK, check, hint,
   };
 }
 

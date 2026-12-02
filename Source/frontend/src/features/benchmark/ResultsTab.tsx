@@ -26,13 +26,14 @@ export default function ResultsTab({ data }: { data: BenchmarkResponse }) {
   if (!dsatur || !welshPowell) return <Alert tone="danger">Kết quả so sánh thiếu một trong hai thuật toán.</Alert>;
 
   const isTrap = data.dataset.id === 'counterexample';
-  const rows: MetricRow[] = [
-    { label: 'Số ca', dsatur: String(dsatur.colors_used), welshPowell: String(welshPowell.colors_used) },
-    { label: 'Cận dưới từ clique', dsatur: String(data.lower_bound ?? '—'), welshPowell: String(data.lower_bound ?? '—') },
-    { label: 'Thời gian chạy', dsatur: `${number(dsatur.execution_time_ms)} ms`, welshPowell: `${number(welshPowell.execution_time_ms)} ms` },
-    { label: 'Lượt sử dụng phòng', dsatur: String(dsatur.total_allocations), welshPowell: String(welshPowell.total_allocations) },
-    { label: 'Mật độ đồ thị', dsatur: `${number(data.dataset.density * 100, 1)}%`, welshPowell: `${number(data.dataset.density * 100, 1)}%` },
-  ];
+  const both = (label: string, value: (item: typeof welshPowell) => string): MetricRow => ({ label, dsatur: value(dsatur!), welshPowell: value(welshPowell!) });
+  const colorsRow = both('Số ca', item => String(item!.colors_used));
+  const timeRow = both('Thời gian chạy', item => `${number(item!.execution_time_ms)} ms`);
+  const densityRow = both('Mật độ đồ thị', () => `${number(data.dataset.density * 100, 1)}%`);
+  // Bộ Bẫy hiện cận dưới để thấy thuật toán nào tối ưu; các bộ khác hiện lượt dùng phòng.
+  const rows: MetricRow[] = isTrap
+    ? [colorsRow, both('Cận dưới từ clique', () => String(data.lower_bound ?? '—')), timeRow, densityRow]
+    : [colorsRow, timeRow, both('Lượt sử dụng phòng', item => String(item!.total_allocations)), densityRow];
   const columns: Column<MetricRow>[] = [
     { key: 'label', header: 'Chỉ số', cell: row => row.label },
     { key: 'dsatur', header: 'DSATUR', cell: row => row.dsatur },
