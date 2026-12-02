@@ -4,7 +4,7 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
-DatasetSource = Literal["sample", "upload", "generated"]
+DatasetSource = Literal["sample", "upload"]
 
 
 class Dataset(BaseModel):
@@ -58,13 +58,3 @@ class SampleDataset(BaseModel):
     subjects: int
     students: int
     edges: int
-
-
-class GenerateRequest(BaseModel):
-    """Body POST /api/datasets/generate (F10)."""
-
-    subjects: int = Field(gt=0)
-    students: int = Field(gt=0)
-    per_student: tuple[int, int] = (3, 5)
-    conflict_level: Literal["low", "medium", "high"] = "medium"
-    seed: int = 42

@@ -15,7 +15,6 @@ from app.schemas.config import ExamConfig, FixedAssignment, Room, SlotTime
 from app.schemas.dataset import (
     Dataset,
     DatasetSummary,
-    GenerateRequest,
     ImportIssue,
     ImportResult,
     PreviewRow,
@@ -50,7 +49,7 @@ __all__ = [
     "AlgorithmRun", "AssignmentRequest", "AutoCompleteResult", "Benchmark",
     "BenchmarkDataset", "BenchmarkResult", "ConflictEdge", "ConflictPair", "Dataset",
     "DatasetSummary", "ExamConfig", "FeasibilityRequest", "FeasibilityResult",
-    "FixedAssignment", "GenerateRequest", "GraphMetrics", "GraphResponse", "Hint",
+    "FixedAssignment", "GraphMetrics", "GraphResponse", "Hint",
     "HintAction", "HintCandidate", "ImportIssue", "ImportResult", "LowerBound",
     "MoveConflict", "MoveRequest", "MoveResponse", "PreviewRow", "RandomOrders", "Room",
     "RoomAllocation", "RunMetrics", "RunRequest", "SampleDataset", "Schedule",

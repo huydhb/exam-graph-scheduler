@@ -58,7 +58,7 @@ export interface AlgorithmRun {
 export interface RunRequest { algorithm: 'welsh_powell' | 'dsatur'; dataset_id?: string | null }
 
 // ── Dữ liệu và nhập file (F01, F10) ────────────────────────────────
-export type DatasetSource = 'sample' | 'upload' | 'generated';
+export type DatasetSource = 'sample' | 'upload';
 export interface Dataset { dataset_id: string; name: string; source: DatasetSource; seed: number | null; created_at: string }
 export interface DatasetSummary { students: number; subjects: number; enrollments: number; rooms: number }
 export interface PreviewRow { row: number; mssv: string; ma_mon: string; ten_mon?: string | null }
@@ -72,13 +72,6 @@ export interface ImportResult {
   can_use: boolean;
 }
 export interface SampleDataset { dataset_id: string; name: string; subjects: number; students: number; edges: number }
-export interface GenerateRequest {
-  subjects: number;
-  students: number;
-  per_student: [number, number];
-  conflict_level: 'low' | 'medium' | 'high';
-  seed: number;
-}
 
 // ── Thiết lập kỳ thi (F11) ─────────────────────────────────────────
 export interface SlotTime { start: string; end: string } // HH:MM, giờ Việt Nam

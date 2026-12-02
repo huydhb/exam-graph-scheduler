@@ -5,7 +5,7 @@
 CREATE TABLE IF NOT EXISTS datasets (
     dataset_id TEXT PRIMARY KEY,
     name       TEXT NOT NULL,
-    source     TEXT NOT NULL CHECK (source IN ('sample', 'upload', 'generated')),
+    source     TEXT NOT NULL CHECK (source IN ('sample', 'upload')),
     seed       INTEGER,
     created_at TEXT NOT NULL
 );
