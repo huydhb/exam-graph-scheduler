@@ -178,7 +178,7 @@ erDiagram
 
 ### 3.8. `run_assignments`, `room_allocations`, `student_seats` — kết quả lịch
 - `run_assignments(run_id, dataset_id, subject_id, color_id)`: môn nào ở ca nào; PK ghép `(run_id, subject_id)`, FK ghép `(dataset_id, subject_id) → subjects(dataset_id, subject_id)`.
-- `room_allocations(allocation_id, run_id, dataset_id, subject_id, color_id, room_id, student_count)`: môn được chia vào phòng nào, bao nhiêu SV; FK ghép tới `subjects(dataset_id, subject_id)` và `rooms(dataset_id, room_id)`. Ràng buộc `UNIQUE(run_id, color_id, room_id)` — một phòng một môn mỗi ca *(theo đề xuất ở F05, bỏ ràng buộc này nếu nhóm cho nhiều môn chung phòng)*.
+- `room_allocations(allocation_id, run_id, dataset_id, subject_id, color_id, room_id, student_count)`: môn được chia vào phòng nào, bao nhiêu SV; FK ghép tới `subjects(dataset_id, subject_id)` và `rooms(dataset_id, room_id)`. Ràng buộc `UNIQUE(run_id, color_id, room_id)` — một phòng một môn mỗi ca (quy định đã chốt ở F05).
 - `student_seats(allocation_id, dataset_id, mssv)`: sinh viên ngồi phòng nào; PK ghép `(allocation_id, mssv)`, FK ghép `(dataset_id, mssv) → students(dataset_id, mssv)`. Hàm kiểm chứng (file 06) bảo đảm mỗi sinh viên có **đúng một** chỗ cho mỗi môn trong một lần chạy.
 
 ### 3.9. `app_state` — trạng thái hiện hành và bản deploy đa người dùng

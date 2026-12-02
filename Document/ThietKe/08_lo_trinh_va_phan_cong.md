@@ -29,7 +29,7 @@ Ký hiệu trạng thái: `XONG` · `ĐANG LÀM` · `CHƯA`
 
 | Thành viên | Việc | Chức năng | Trạng thái |
 | :--- | :--- | :---: | :---: |
-| Quân | Chốt schema và tên trường API (file 04); xác nhận cách phá hòa DSATUR và quy định phòng | — | `CHƯA` |
+| Quân | Chốt schema và tên trường API (file 04); xác nhận cách phá hòa DSATUR và quy định phòng (đã xác nhận 02/12/2026; schema đang chờ review ở PR `feat/quan-schema`) | — | `ĐANG LÀM` |
 | Hiếu | Chốt mẫu file Excel; viết script sinh 4 bộ dữ liệu | F01, F10 | `CHƯA` |
 | Nhật | Thêm trang Tự xếp lịch vào menu; dựng khung 8 trang; file màu ca dùng chung | — | `CHƯA` |
 | Huy | Đồ thị đọc dữ liệu từ API thay cho dữ liệu minh họa | F06 | `CHƯA` |
@@ -96,8 +96,8 @@ Ký hiệu trạng thái: `XONG` · `ĐANG LÀM` · `CHƯA`
 
 ## 4. Cách làm việc
 
-- **Nhánh Git:** `main` (bản ổn định), `dev` (tích hợp), `feat/<ten>-<chuc-nang>` (ví dụ `feat/nhat-tu-xep-lich`).
-- **Quy trình:** pull `dev` → code trong thư mục của mình (file 09) → chạy thử, chạy test → push nhánh → Pull Request vào `dev` → Quân review rồi merge.
+- **Nhánh Git:** `main` (bản chung, được bảo vệ) và `feat/<ten>-<chuc-nang>` (ví dụ `feat/nhat-tu-xep-lich`); không dùng nhánh `dev`.
+- **Quy trình:** cập nhật `main` → tạo nhánh riêng → code trong thư mục của mình (file 09) → chạy thử, chạy test → push nhánh → Pull Request vào `main` → người khác review và approve → Squash and merge. Chi tiết xem `QUY_TRINH_LAM_VIEC_GIT.md`.
 - **Commit:** nhỏ, mỗi commit một việc; tiền tố `feat:`, `fix:`, `test:`, `docs:`, `refactor:`.
 - **Họp nhanh** 2 lần/tuần (10 phút): đã làm gì, sắp làm gì, đang vướng gì. Cập nhật cột trạng thái trong file này sau mỗi buổi.
 - **Dùng AI:** ghi lại công cụ và phạm vi đã dùng để đưa vào Tài liệu tham khảo; người push phải giải thích được code.

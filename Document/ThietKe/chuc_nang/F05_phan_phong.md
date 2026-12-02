@@ -15,7 +15,7 @@ Sau khi tô màu, mỗi ca có một nhóm môn thi cùng lúc. F05 xếp các m
 
 - Một môn **được chia ra nhiều phòng** trong cùng ca nếu đông hơn phòng lớn nhất.
 - **Mỗi sinh viên chỉ ngồi một phòng.**
-- **Mỗi phòng chứa một môn trong một ca** *(đề xuất — Quân xác nhận; nếu nhóm cho nhiều môn chung phòng thì thay bằng Bin Packing đầy đủ và sửa lại mục 3)*.
+- **Mỗi phòng chứa một môn trong một ca**, không ghép nhiều môn chung phòng (Quân xác nhận ngày 02/12/2026).
 
 ## 3. Thuật toán (First-Fit Decreasing theo môn)
 

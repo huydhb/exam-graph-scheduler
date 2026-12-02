@@ -105,7 +105,7 @@ exam-graph-scheduler/
 └── Release/               ← Hiếu (run_app.bat, start-dev.ps1, web-link.txt)
 ```
 
-**Quy tắc Git:** nhánh `main` (bản ổn định) và `dev` (tích hợp); mỗi người làm trên `feat/<ten>-<chuc-nang>`; pull `dev` trước khi làm, chạy thử rồi mới push, mở Pull Request vào `dev` để Quân review. Không commit `node_modules`, `.venv`, `dist`, database runtime, video.
+**Quy tắc Git:** chỉ có nhánh `main` (được bảo vệ, chỉ nhận thay đổi qua Pull Request và cần ít nhất 1 approve của người khác); mỗi người làm trên nhánh riêng `feat/<ten>-<chuc-nang>`; cập nhật `main` trước khi làm, chạy thử rồi mới push, mở Pull Request vào `main`. Chi tiết xem `QUY_TRINH_LAM_VIEC_GIT.md`. Không commit `node_modules`, `.venv`, `dist`, database runtime, video.
 
 ---
 
@@ -117,8 +117,8 @@ exam-graph-scheduler/
 | 2 | Mô phỏng | Backend chạy thuật toán và **trả nhật ký từng bước**; frontend chỉ phát lại, không tự tính lại. |
 | 3 | Cách gọi số màu | "Số ca thuật toán dùng" (cận trên của $\chi(G)$), không gọi là sắc số. |
 | 4 | Phá hòa Welsh–Powell | Bậc giảm dần; bằng bậc thì theo **thứ tự xuất hiện trong dữ liệu đầu vào**. |
-| 5 | Phá hòa DSATUR | $d_{sat}$ lớn nhất → bậc trong **đồ thị ban đầu** lớn nhất → thứ tự đầu vào. *(Đề xuất, Quân xác nhận.)* |
-| 6 | Phòng thi | Một môn **được chia nhiều phòng** trong cùng ca; **mỗi sinh viên chỉ có một phòng**. Một phòng chứa **một môn mỗi ca**. *(Câu sau là đề xuất, Quân xác nhận; nếu cho nhiều môn chung phòng thì sửa lại ở [F05](chuc_nang/F05_phan_phong.md) và [04_thiet_ke_du_lieu.md](04_thiet_ke_du_lieu.md#L181).)* |
+| 5 | Phá hòa DSATUR | $d_{sat}$ lớn nhất → bậc trong **đồ thị ban đầu** lớn nhất → thứ tự đầu vào. *(Quân đã xác nhận ngày 02/12/2026.)* |
+| 6 | Phòng thi | Một môn **được chia nhiều phòng** trong cùng ca; **mỗi sinh viên chỉ có một phòng**. Một phòng chứa **một môn mỗi ca**, không ghép nhiều môn chung phòng. *(Quân đã xác nhận ngày 02/12/2026; chi tiết ở [F05](chuc_nang/F05_phan_phong.md).)* |
 | 7 | Xếp được trong K ca | Trả 3 mức: **Được** (có lịch mẫu), **Không** (có clique lớn hơn K hoặc đã thử hết), **Chưa kết luận**. Không tự kết luận vô nghiệm khi heuristic thất bại. |
 | 8 | Bộ dữ liệu Bẫy | Đồ thị Crown 8 đỉnh, **thứ tự đầu vào xen kẽ A1, B1, A2, B2…** để Welsh–Powell dùng 4 ca, DSATUR dùng 2 ca. |
 | 9 | Số liệu thực nghiệm | Chỉ lấy từ thuật toán thật; `mocks/` chỉ để minh họa giao diện, không đưa vào báo cáo. |
