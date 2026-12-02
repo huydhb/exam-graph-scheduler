@@ -21,7 +21,7 @@ class StepLog(BaseModel):
     active_node: str
     is_fixed: bool = False  # True: bước khóa ca cố định (F11), không do thuật toán chọn
     dsat_value: int | None = None  # d_sat của đỉnh đang xét (None với Welsh–Powell)
-    dsat_snapshot: dict[str, int] = Field(default_factory=dict)  # d_sat các đỉnh chưa tô
+    dsat_snapshot: dict[str, int] | None = None  # d_sat các đỉnh chưa tô; None với Welsh–Powell
     assigned_color: int
     explanation: str  # tiếng Việt
 

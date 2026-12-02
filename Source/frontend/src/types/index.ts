@@ -37,7 +37,7 @@ export interface StepLog {
   active_node: string;
   is_fixed: boolean; // true: bước khóa ca cố định (F11)
   dsat_value: number | null; // null với Welsh–Powell
-  dsat_snapshot: Record<string, number>; // d_sat các đỉnh chưa tô
+  dsat_snapshot: Record<string, number> | null; // d_sat các đỉnh chưa tô; null với Welsh–Powell
   assigned_color: number;
   explanation: string;
 }

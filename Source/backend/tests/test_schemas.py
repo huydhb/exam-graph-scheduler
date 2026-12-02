@@ -57,6 +57,7 @@ class SchemaContractTests(unittest.TestCase):
                         "total_conflicts": 0, "is_valid": True},
         })
         self.assertIsNone(run.steps[0].dsat_value)
+        self.assertIsNone(run.steps[0].dsat_snapshot)
         self.assertFalse(run.steps[0].is_fixed)
 
     def test_schedule_f05_allows_null_room_for_shortage(self):
