@@ -98,6 +98,38 @@ export async function mockMove(request: MoveRequest): Promise<MoveResult> {
   return { ok: true, conflicts, heavy_students: heavyStudents(settings) };
 }
 
+/**
+ * Giả lập bước phân phòng First-Fit Decreasing (F05) bằng danh sách phòng ở trang Thiết lập:
+ * môn đông xếp trước; phòng nhỏ nhất vừa đủ; môn quá đông thì lấy các phòng lớn nhất; hết phòng thì để `room_id = null`.
+ */
+export async function mockAllocateRooms(): Promise<Schedule> {
+  const settings = await fetchSettings();
+  const rooms = settings.rooms.filter(room => room.active !== false && room.capacity > 0);
+  for (const color of Object.keys(state).map(Number)) {
+    const totals = new Map<string, number>();
+    for (const item of state[color]) totals.set(item.subject_id, (totals.get(item.subject_id) ?? 0) + item.student_count);
+    const free = [...rooms].sort((a, b) => a.capacity - b.capacity);
+    const next: ScheduleAllocation[] = [];
+    for (const [subjectId, students] of [...totals].sort((a, b) => b[1] - a[1])) {
+      const fit = free.findIndex(room => room.capacity >= students);
+      if (fit >= 0) {
+        next.push({ subject_id: subjectId, room_id: free.splice(fit, 1)[0].room_id, student_count: students });
+        continue;
+      }
+      let remaining = students;
+      while (remaining > 0 && free.length > 0) {
+        const room = free.pop()!;
+        const take = Math.min(room.capacity, remaining);
+        next.push({ subject_id: subjectId, room_id: room.room_id, student_count: take });
+        remaining -= take;
+      }
+      if (remaining > 0) next.push({ subject_id: subjectId, room_id: null, student_count: remaining });
+    }
+    state[color] = next;
+  }
+  return mockSchedule();
+}
+
 export async function mockStudentSchedule(id: string): Promise<StudentSchedule> {
   const subjectIds = enrollments[id];
   if (!subjectIds) throw new Error('Không tìm thấy sinh viên.');

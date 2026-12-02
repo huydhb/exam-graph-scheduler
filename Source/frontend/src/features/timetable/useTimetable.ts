@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchSettings, fetchSubjects } from '../exam-settings/api';
 import { examDate } from '../exam-settings/calendar';
 import type { ExamSettings, SubjectOption } from '../exam-settings/types';
-import { exportSchedule, fetchSchedule, moveSubject } from './api';
+import { allocateRooms, exportSchedule, fetchSchedule, moveSubject } from './api';
 import type { MoveAttempt } from './ScheduleGrid';
 import type { Conflict, ExportInfo, HeavyStudent, Schedule, ScheduleAllocation } from './types';
 
@@ -108,6 +108,18 @@ export function useTimetable() {
     setNotice({ kind: 'idle' });
   }
 
+  async function autoAllocateRooms() {
+    setBusy(true);
+    try {
+      setSchedule(await allocateRooms());
+      setNotice({ kind: 'idle' });
+    } catch (reason) {
+      setNotice({ kind: 'error', message: reason instanceof Error ? reason.message : 'Không thể phân phòng.' });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function exportExcel() {
     setBusy(true);
     try {
@@ -121,7 +133,7 @@ export function useTimetable() {
 
   return {
     settings, schedule, subjectNames, allocationsByColor, loadError, busy, notice, attempt, heavy, kept, exported,
-    currentColor, slotText, move, keepAnyway, undo, exportExcel, dismissExport: () => setExported(null),
+    currentColor, slotText, move, keepAnyway, undo, autoAllocateRooms, exportExcel, dismissExport: () => setExported(null),
   };
 }
 
