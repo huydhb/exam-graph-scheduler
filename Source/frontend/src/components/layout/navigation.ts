@@ -8,12 +8,12 @@ export interface NavItem { path: string; label: string; icon: LucideIcon }
 /** 7 trang làm việc chính, theo đúng thứ tự trên thanh điều hướng của Figma. */
 export const mainNavigation: NavItem[] = [
   { path: '/', label: 'Tổng quan', icon: House },
+  { path: '/timetable', label: 'Lịch thi', icon: CalendarDays },
   { path: '/datasets', label: 'Dữ liệu', icon: Database },
   { path: '/settings', label: 'Thiết lập', icon: Settings2 },
   { path: '/graph', label: 'Đồ thị & Mô phỏng', icon: Network },
   { path: '/practice', label: 'Tự xếp lịch', icon: LayoutGrid },
   { path: '/benchmark', label: 'So sánh', icon: ChartNoAxesColumn },
-  { path: '/timetable', label: 'Lịch thi', icon: CalendarDays },
 ];
 
 /** Trang thứ 8, nằm ở cuối thanh điều hướng. */
