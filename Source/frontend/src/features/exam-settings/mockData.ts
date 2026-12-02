@@ -32,3 +32,7 @@ export const mockSubjects: SubjectOption[] = [
   { subject_id: 'M09', subject_name: 'Mạng máy tính' },
   { subject_id: 'M10', subject_name: 'Hệ điều hành' },
 ];
+
+/** Các cặp môn có sinh viên chung của bộ Nhỏ (khớp đồ thị mẫu ở trang Tự xếp lịch). */
+export const mockConflictPairs: [string, string][] = 'M01-M04 M04-M06 M01-M03 M07-M08 M08-M09 M03-M06 M02-M04 M03-M05 M04-M10 M09-M10 M02-M07 M07-M10 M01-M02 M05-M06 M08-M10 M06-M10 M02-M08 M02-M06'
+  .split(' ').map(pair => pair.split('-') as [string, string]);

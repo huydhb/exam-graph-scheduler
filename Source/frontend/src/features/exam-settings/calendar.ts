@@ -26,10 +26,15 @@ export function fromMinutes(total: number): string {
   return `${pad(Math.floor(clamped / 60))}:${pad(clamped % 60)}`;
 }
 
-/** Ca mặc định khi thêm ca mới: 07:30–09:30 cho ca đầu, các ca sau nối tiếp sau 15 phút nghỉ, dài 2 giờ. */
-export function defaultSlot(previous?: SlotTime): SlotTime {
+/** Giờ mặc định của ba ca đầu theo đặc tả F11. */
+const presetSlots: SlotTime[] = [{ start: '07:30', end: '09:30' }, { start: '09:45', end: '11:45' }, { start: '13:30', end: '15:30' }];
+
+/** Ca mặc định khi thêm ca thứ `index`: dùng giờ F11 nếu không chồng ca trước, nếu không thì nối sau 15 phút, dài 2 giờ. */
+export function defaultSlot(previous?: SlotTime, index = 0): SlotTime {
   const previousEnd = previous ? toMinutes(previous.end) : null;
-  if (previousEnd === null) return { start: '07:30', end: '09:30' };
+  const preset = presetSlots[index];
+  if (preset && (previousEnd === null || (toMinutes(preset.start) ?? 0) >= previousEnd)) return { ...preset };
+  if (previousEnd === null) return { ...presetSlots[0] };
   return { start: fromMinutes(previousEnd + 15), end: fromMinutes(previousEnd + 15 + 120) };
 }
 

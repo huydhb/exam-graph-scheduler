@@ -3,10 +3,11 @@ import { useEffect, useMemo, useState } from 'react';
 import PageHeader from '../../components/layout/PageHeader';
 import Alert from '../../components/ui/Alert';
 import { Button } from '../../components/ui/Button';
-import { fetchSettings, fetchSubjects, saveSettings } from './api';
+import { fetchConflictPairs, fetchSettings, fetchSubjects, saveSettings } from './api';
 import HoursPanel from './HoursPanel';
 import LocksPanel from './LocksPanel';
 import RoomsPanel from './RoomsPanel';
+import WarningsPanel from './WarningsPanel';
 import type { ExamSettings, SubjectOption } from './types';
 import { validateSettings } from './validation';
 
@@ -14,32 +15,46 @@ export default function ExamSettingsPage() {
   const [saved, setSaved] = useState<ExamSettings | null>(null);
   const [draft, setDraft] = useState<ExamSettings | null>(null);
   const [subjects, setSubjects] = useState<SubjectOption[]>([]);
+  const [pairs, setPairs] = useState<[string, string][]>([]);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    Promise.all([fetchSettings(), fetchSubjects()])
-      .then(([settings, subjectList]) => {
+    Promise.all([fetchSettings(), fetchSubjects(), fetchConflictPairs()])
+      .then(([settings, subjectList, conflictPairs]) => {
         if (cancelled) return;
         setSaved(settings);
         setDraft(settings);
         setSubjects(subjectList);
+        setPairs(conflictPairs);
       })
       .catch(reason => { if (!cancelled) setLoadError(reason instanceof Error ? reason.message : 'Không tải được thiết lập kỳ thi.'); });
     return () => { cancelled = true; };
   }, []);
 
   const dirty = useMemo(() => draft !== null && JSON.stringify(draft) !== JSON.stringify(saved), [draft, saved]);
-  const validation = useMemo(() => (draft ? validateSettings(draft) : null), [draft]);
+  const validation = useMemo(() => (draft ? validateSettings(draft, pairs) : null), [draft, pairs]);
 
   // Nhắc khi đóng hoặc tải lại tab lúc còn thay đổi chưa lưu.
   useEffect(() => {
     if (!dirty) return;
     const warn = (event: BeforeUnloadEvent) => { event.preventDefault(); };
+    // Hỏi lại khi bấm sang trang khác trong ứng dụng (BrowserRouter không có useBlocker).
+    const confirmLeave = (event: MouseEvent) => {
+      const link = (event.target as Element).closest('a[href]');
+      if (link && !window.confirm('Thiết lập chưa được lưu. Rời trang và bỏ thay đổi?')) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+    };
     window.addEventListener('beforeunload', warn);
-    return () => window.removeEventListener('beforeunload', warn);
+    document.addEventListener('click', confirmLeave, true);
+    return () => {
+      window.removeEventListener('beforeunload', warn);
+      document.removeEventListener('click', confirmLeave, true);
+    };
   }, [dirty]);
 
   function change(next: ExamSettings) {
@@ -77,12 +92,15 @@ export default function ExamSettingsPage() {
       <Check size={16} aria-hidden="true" />{saving ? 'Đang lưu…' : 'Lưu thiết lập'}
     </Button>)}
     {message && <div className="mb-5"><Alert tone={message.tone}>{message.text}</Alert></div>}
-    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_380px]">
+    <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_440px]">
       <div className="grid gap-5">
         <HoursPanel settings={draft} validation={validation} onChange={change} />
-        <LocksPanel savedCount={saved?.fixed_assignments.length ?? 0} settings={draft} subjects={subjects} validation={validation} onChange={change} />
+        <LocksPanel settings={draft} subjects={subjects} validation={validation} onChange={change} />
       </div>
-      <RoomsPanel savedCount={saved?.rooms.length ?? 0} settings={draft} validation={validation} onChange={change} />
+      <div className="grid gap-5">
+        <RoomsPanel settings={draft} validation={validation} onChange={change} />
+        <WarningsPanel settings={draft} onChange={change} />
+      </div>
     </div>
   </>;
 }

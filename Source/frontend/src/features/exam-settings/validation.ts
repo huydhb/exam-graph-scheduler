@@ -51,7 +51,7 @@ export function validateSlots(slots: SlotTime[]): { statuses: SlotStatus[]; erro
   return { statuses, errors };
 }
 
-export function validateSettings(settings: ExamSettings): SettingsValidation {
+export function validateSettings(settings: ExamSettings, conflictPairs: [string, string][] = []): SettingsValidation {
   const { statuses: slotStatuses, errors: slotErrors } = validateSlots(settings.slot_times);
   const generalErrors: string[] = [];
 
@@ -87,6 +87,14 @@ export function validateSettings(settings: ExamSettings): SettingsValidation {
     else if (lock.color_id < 0 || lock.color_id >= settings.max_slots) issue = `Môn ${lock.subject_id} nằm ngoài Ca 1 đến Ca ${settings.max_slots}.`;
     if (lock.subject_id !== '') seenSubjects.add(lock.subject_id);
     return issue;
+  });
+
+  // F11: hai môn khóa cùng một ca không được có sinh viên chung.
+  settings.fixed_assignments.forEach((lock, index) => {
+    if (lockIssues[index] !== null) return;
+    const other = settings.fixed_assignments.slice(0, index).find(item => item.color_id === lock.color_id
+      && conflictPairs.some(([a, b]) => (a === lock.subject_id && b === item.subject_id) || (b === lock.subject_id && a === item.subject_id)));
+    if (other) lockIssues[index] = `${other.subject_id} và ${lock.subject_id} có sinh viên chung nên không thể khóa cùng một ca.`;
   });
 
   const isValid = slotErrors.length === 0 && generalErrors.length === 0

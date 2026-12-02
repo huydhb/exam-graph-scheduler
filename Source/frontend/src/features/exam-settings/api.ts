@@ -1,5 +1,5 @@
 import { requestJson, USE_MOCK } from '../../services/apiMode';
-import { mockSettings, mockSubjects } from './mockData';
+import { mockConflictPairs, mockSettings, mockSubjects } from './mockData';
 import type { ExamSettings, SubjectOption } from './types';
 
 // Bản lưu tạm trong bộ nhớ khi chạy với dữ liệu mẫu, để tải lại trang trong phiên vẫn thấy giá trị đã lưu.
@@ -18,6 +18,13 @@ export async function saveSettings(settings: ExamSettings): Promise<ExamSettings
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(settings),
   });
+}
+
+/** Các cặp môn có sinh viên chung, để kiểm tra khóa hai môn vào cùng ca. */
+export async function fetchConflictPairs(): Promise<[string, string][]> {
+  if (USE_MOCK) return mockConflictPairs;
+  const graph = await requestJson<{ edges: { source: string; target: string }[] }>('/api/graph');
+  return graph.edges.map(edge => [edge.source, edge.target]);
 }
 
 export async function fetchSubjects(): Promise<SubjectOption[]> {
