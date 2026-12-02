@@ -102,3 +102,12 @@ export function mockFeasibility(graph: GraphData, assignment: Assignment, k: num
   }
   return { result: 'unknown', reason: `Thuật toán tham lam chưa tìm được lịch trong ${k} ca và chưa chứng minh được là không thể.`, clique: [], sample_assignment: null };
 }
+
+/** Bộ Lớn (150 môn): minh họa trường hợp bộ kiểm tra hết thời gian, mới xác lập được cận dưới bằng clique 9 môn. */
+export function mockLargeFeasibility(k: number): FeasibilityResult {
+  const clique = Array.from({ length: 9 }, (_, i) => `L${String(i + 1).padStart(3, '0')}`);
+  if (k < clique.length) {
+    return { result: 'no', reason: `Đã tìm được ${clique.length} môn đôi một trùng sinh viên, nên cần ít nhất ${clique.length} ca.`, clique, sample_assignment: null };
+  }
+  return { result: 'unknown', reason: 'Đã hết thời gian tìm kiếm trước khi tìm được lịch hợp lệ hoặc chứng minh vô nghiệm. Clique 9 môn mới xác lập cận dưới.', clique, sample_assignment: null };
+}

@@ -1,21 +1,24 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useActiveDataset } from '../../components/layout/ActiveDatasetContext';
 import { fetchSettings } from '../exam-settings/api';
 import { checkFeasibility, fetchGraph, requestHint, validateAssignment } from './api';
 import type { Assignment, GraphData, HintResult, ValidationResult } from './types';
 
 export const MIN_K = 2;
-export const MAX_K = 8;
+export const MAX_K = 20;
 
 /** Nội dung ô "Trợ giúp xếp lịch" / "Kết quả kiểm tra" dưới bảng xếp ca. */
 export type Panel =
   | { kind: 'help' }
   | { kind: 'result'; tone: 'success' | 'danger' | 'warning'; title: string; text: string }
-  | { kind: 'hint'; hint: HintResult };
+  | { kind: 'hint'; hint: HintResult }
+  | { kind: 'unknown'; reason: string; lowerBound: number | null };
 
 const HELP: Panel = { kind: 'help' };
 
 /** Trạng thái và thao tác của trang Tự xếp lịch: thả môn vào ca, hoàn tác, kiểm tra, gợi ý. */
 export function usePractice() {
+  const { dataset } = useActiveDataset();
   const [graph, setGraph] = useState<GraphData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [k, setK] = useState(3);
@@ -117,13 +120,13 @@ export function usePractice() {
         setPanel({ kind: 'result', tone: 'success', title: `Được · Xếp được trong ${used} ca`, text: `Đã xếp đủ ${nodes.length} môn. Số cạnh xung đột cùng ca bằng 0.` });
         return;
       }
-      const feasibility = await checkFeasibility(assignment, k, Object.keys(assignment).length > 0);
+      const feasibility = await checkFeasibility(assignment, k, Object.keys(assignment).length > 0, dataset.id);
       if (feasibility.result === 'yes') {
         setPanel({ kind: 'result', tone: 'success', title: `Được · Xếp được trong ${k} ca`, text: `Còn ${result.unassigned.length} môn chưa xếp. ${feasibility.reason}` });
       } else if (feasibility.result === 'no') {
         setPanel({ kind: 'result', tone: 'danger', title: `Không · Không thể xếp trong ${k} ca`, text: feasibility.reason });
       } else {
-        setPanel({ kind: 'result', tone: 'warning', title: 'Chưa kết luận', text: feasibility.reason });
+        setPanel({ kind: 'unknown', reason: feasibility.reason, lowerBound: feasibility.clique.length || null });
       }
     } catch (reason) {
       setPanel({ kind: 'result', tone: 'danger', title: 'Không kiểm tra được', text: reason instanceof Error ? reason.message : 'Lỗi không xác định.' });
@@ -153,7 +156,7 @@ export function usePractice() {
 
   return {
     graph, loadError, k, assignment, unassigned, byId, conflictIds, validation, panel, lastPlaced, busy,
-    canUndo: history.length > 0, place, undo, reset, changeK, check, hint, applyHint,
+    canUndo: history.length > 0, closePanel: () => setPanel(HELP), place, undo, reset, changeK, check, hint, applyHint,
   };
 }
 

@@ -7,22 +7,25 @@ import Panel from '../../components/ui/Panel';
 import ResultPanel from './ResultPanel';
 import SlotBoard from './SlotBoard';
 import UnassignedList from './UnassignedList';
+import UnknownView from './UnknownView';
 import { MAX_K, MIN_K, usePractice } from './usePractice';
 
 export default function PracticePage() {
   const practice = usePractice();
   const { panel, k } = practice;
 
-  const description = panel.kind === 'hint' ? 'Xem môn nên xét tiếp theo và ca có thể gán.'
+  const description = panel.kind === 'unknown' ? 'Xem trạng thái khi bộ kiểm tra dừng trước khi hoàn tất.'
+    : panel.kind === 'hint' ? 'Xem môn nên xét tiếp theo và ca có thể gán.'
     : panel.kind === 'result' && panel.tone === 'danger' && panel.title.startsWith('Xung đột') ? 'Hệ thống đánh dấu xung đột ngay khi thả môn vào ca.'
     : panel.kind === 'result' ? `Kiểm tra bộ dữ liệu với giới hạn K = ${k}.`
     : 'Kéo thả môn vào từng ca để thử giải bài toán xếp lịch.';
 
   return <>
-    <PageHeader title="Tự xếp lịch" description={description} actions={<Button onClick={practice.reset}>Xếp lại</Button>} />
+    <PageHeader title="Tự xếp lịch" description={description} actions={panel.kind === 'unknown' ? undefined : <Button onClick={practice.reset}>Xếp lại</Button>} />
     {practice.loadError && <Alert tone="danger">{practice.loadError}</Alert>}
     {!practice.graph && !practice.loadError && <p role="status" className="text-sm text-ink-muted">Đang tải đồ thị…</p>}
-    {practice.graph && <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
+    {practice.graph && panel.kind === 'unknown' && <UnknownView practice={practice} reason={panel.reason} lowerBound={panel.lowerBound} />}
+    {practice.graph && panel.kind !== 'unknown' && <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,360px)_minmax(0,1fr)]">
       <UnassignedList practice={practice} />
       <div className="grid gap-5">
         <Panel title="Bảng xếp ca">

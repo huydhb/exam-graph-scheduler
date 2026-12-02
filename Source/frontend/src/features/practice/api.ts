@@ -1,6 +1,6 @@
 import { requestJson, USE_MOCK } from '../../services/apiMode';
 import { mockGraph } from './mockData';
-import { mockFeasibility, mockHint, mockValidate } from './mockPractice';
+import { mockFeasibility, mockHint, mockLargeFeasibility, mockValidate } from './mockPractice';
 import type { Assignment, FeasibilityResult, GraphData, HintResult, ValidationResult } from './types';
 
 const post = <T>(url: string, body: unknown) => requestJson<T>(url, {
@@ -20,8 +20,9 @@ export async function validateAssignment(assignment: Assignment, k: number): Pro
 }
 
 /** "Xếp được trong K ca không?": `yes`, `no` hoặc `unknown`. */
-export async function checkFeasibility(assignment: Assignment, k: number, respectCurrent = false): Promise<FeasibilityResult> {
-  if (USE_MOCK) return mockFeasibility(mockGraph, assignment, k, respectCurrent);
+export async function checkFeasibility(assignment: Assignment, k: number, respectCurrent = false, datasetId = 'small'): Promise<FeasibilityResult> {
+  // `datasetId` chỉ dùng cho dữ liệu mẫu; backend tự biết bộ dữ liệu hiện hành.
+  if (USE_MOCK) return datasetId === 'large' ? mockLargeFeasibility(k) : mockFeasibility(mockGraph, assignment, k, respectCurrent);
   return post<FeasibilityResult>('/api/feasibility', { assignment, k, respect_current: respectCurrent });
 }
 
