@@ -13,7 +13,8 @@ export interface AlgorithmResult {
 /** Khớp `GET /api/benchmark` (F08). */
 export interface BenchmarkResponse {
   dataset: { id: string; vertices: number; students: number; edges: number; density: number };
-  lower_bound: number;
+  /** Có thể `null` khi backend chưa tính được cận dưới. */
+  lower_bound: number | null;
   results: AlgorithmResult[];
 }
 

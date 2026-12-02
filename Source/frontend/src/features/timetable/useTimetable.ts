@@ -123,7 +123,9 @@ export function useTimetable() {
   async function exportExcel() {
     setBusy(true);
     try {
-      setExported(await exportSchedule());
+      const info = await exportSchedule();
+      // Backend có thể không trả số môn; khi đó đếm từ lịch đang hiển thị.
+      setExported({ ...info, subjects: info.subjects || new Set(schedule?.slots.flatMap(slot => slot.allocations.map(item => item.subject_id))).size });
     } catch (reason) {
       setNotice({ kind: 'error', message: reason instanceof Error ? reason.message : 'Không thể xuất lịch thi.' });
     } finally {

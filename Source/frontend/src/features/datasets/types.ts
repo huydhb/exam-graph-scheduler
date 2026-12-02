@@ -6,13 +6,14 @@ export interface PreviewRow {
   mssv: string;
   ma_mon: string;
   ten_mon: string;
-  /** Backend cần trả thêm trường này cho mỗi dòng xem trước. */
-  result: RowResult;
+  /** Schema hiện tại của backend chưa có trường này; khi thiếu, giao diện tự suy ra từ `errors`. */
+  result?: RowResult;
 }
 
 export interface ImportError {
   /** Tệp bị lỗi: đăng ký thi hay danh sách phòng. */
-  file: 'registration' | 'rooms';
+  /** Có thể thiếu nếu backend chưa trả; khi đó suy ra từ cột bị lỗi. */
+  file?: 'registration' | 'rooms';
   /** Không có `row` nghĩa là lỗi cả tệp (ví dụ thiếu cột). */
   row?: number;
   column?: string;
@@ -34,6 +35,6 @@ export interface SampleDataset {
   subjects: number;
   students: number;
   edges: number;
-  rooms: number;
-  description: string;
+  rooms?: number;
+  description?: string;
 }

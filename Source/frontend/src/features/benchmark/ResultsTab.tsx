@@ -28,7 +28,7 @@ export default function ResultsTab({ data }: { data: BenchmarkResponse }) {
   const isTrap = data.dataset.id === 'counterexample';
   const rows: MetricRow[] = [
     { label: 'Số ca', dsatur: String(dsatur.colors_used), welshPowell: String(welshPowell.colors_used) },
-    { label: 'Cận dưới từ clique', dsatur: String(data.lower_bound), welshPowell: String(data.lower_bound) },
+    { label: 'Cận dưới từ clique', dsatur: String(data.lower_bound ?? '—'), welshPowell: String(data.lower_bound ?? '—') },
     { label: 'Thời gian chạy', dsatur: `${number(dsatur.execution_time_ms)} ms`, welshPowell: `${number(welshPowell.execution_time_ms)} ms` },
     { label: 'Lượt sử dụng phòng', dsatur: String(dsatur.total_allocations), welshPowell: String(welshPowell.total_allocations) },
     { label: 'Mật độ đồ thị', dsatur: `${number(data.dataset.density * 100, 1)}%`, welshPowell: `${number(data.dataset.density * 100, 1)}%` },

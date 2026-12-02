@@ -3,6 +3,7 @@ import FileDropzone from '../../components/ui/FileDropzone';
 import Panel from '../../components/ui/Panel';
 import ActiveDatasetPanel from './ActiveDatasetPanel';
 import ImportPreview from './ImportPreview';
+import { fileOf } from './rows';
 import type { ImportFlow } from './useImportFlow';
 
 const ACCEPT = '.xlsx,.csv';
@@ -10,7 +11,7 @@ const ACCEPT = '.xlsx,.csv';
 /** Tab "Nhập tệp": hai vùng tải tệp, rồi bảng xem trước hoặc thông tin bộ đang dùng. */
 export default function ImportTab({ flow }: { flow: ImportFlow }) {
   const { registration, rooms, result, busy, error, confirmed } = flow;
-  const fileError = (file: 'registration' | 'rooms') => result?.errors.find(item => item.file === file && item.row === undefined)?.message;
+  const fileError = (file: 'registration' | 'rooms') => result?.errors.find(item => fileOf(item) === file && item.row == null)?.message;
   const registrationError = fileError('registration');
   const roomsError = fileError('rooms');
 

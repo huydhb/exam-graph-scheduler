@@ -34,7 +34,7 @@ export default function SampleTab() {
     setMessage(null);
     try {
       await activateDataset(selected.dataset_id);
-      setDataset({ id: selected.dataset_id, name: selected.name, subjects: selected.subjects, students: selected.students, rooms: selected.rooms });
+      setDataset({ id: selected.dataset_id, name: selected.name, subjects: selected.subjects, students: selected.students, rooms: selected.rooms ?? dataset.rooms });
       setMessage({ tone: 'success', text: `Đã nạp ${selected.name} làm bộ dữ liệu hiện hành.` });
     } catch (reason) {
       setMessage({ tone: 'danger', text: reason instanceof Error ? reason.message : 'Không thể nạp bộ dữ liệu.' });
@@ -54,7 +54,7 @@ export default function SampleTab() {
             onClick={() => { setSelectedId(sample.dataset_id); setMessage(null); }}
             className={`rounded-lg border p-4 text-left transition-colors ${checked ? 'border-primary bg-primary-soft' : 'border-line bg-white hover:bg-canvas'}`}>
             <strong className="block text-sm font-semibold text-ink">{sample.name}</strong>
-            <span className="mt-1 block text-[13px] text-ink-muted">{sample.description}</span>
+            <span className="mt-1 block text-[13px] text-ink-muted">{sample.description ?? `${sample.subjects} môn · ${sample.students.toLocaleString('vi-VN')} sinh viên · ${sample.edges.toLocaleString('vi-VN')} cạnh`}</span>
           </button>;
         })}
       </div>
