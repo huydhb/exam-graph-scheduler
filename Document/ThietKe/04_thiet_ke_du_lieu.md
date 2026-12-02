@@ -121,8 +121,8 @@ erDiagram
 | :--- | :--- | :--- | :--- |
 | `dataset_id` | TEXT | PK | `small`, `medium`, `large`, `counterexample` (bộ Bẫy) hoặc mã bộ tải lên |
 | `name` | TEXT | NOT NULL | Tên hiển thị |
-| `source` | TEXT | `sample` \| `upload` \| `generated` | Nguồn |
-| `seed` | INTEGER | NULL | Seed khi sinh ngẫu nhiên (F10) |
+| `source` | TEXT | `sample` \| `upload` | Nguồn: bộ dữ liệu cố định (F10) hoặc file tải lên (F01) |
+| `seed` | INTEGER | NULL | Seed script đã dùng để dựng bộ cố định (F10); NULL với bộ tải lên |
 | `created_at` | TEXT | ISO 8601 | Thời điểm tạo |
 
 ### 3.2. `subjects` — môn thi (đỉnh)

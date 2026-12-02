@@ -15,7 +15,7 @@ Thư mục này mô tả chi tiết 15 chức năng của ứng dụng ExamGraph
 | F07 | Mô phỏng từng bước | Đồ thị & Mô phỏng | Huy + Quân | [F07_mo_phong_tung_buoc.md](F07_mo_phong_tung_buoc.md) |
 | F08 | So sánh thuật toán | So sánh | Quân + Nhật | [F08_so_sanh_thuat_toan.md](F08_so_sanh_thuat_toan.md) |
 | F09 | Thời khóa biểu thi | Lịch thi | Nhật + Quân + Hiếu | [F09_thoi_khoa_bieu.md](F09_thoi_khoa_bieu.md) |
-| F10 | Tạo bài toán (dữ liệu mẫu, sinh ngẫu nhiên) | Dữ liệu | Hiếu + Nhật | [F10_tao_bai_toan.md](F10_tao_bai_toan.md) |
+| F10 | Tạo bài toán (chọn bộ dữ liệu) | Dữ liệu | Hiếu + Nhật | [F10_tao_bai_toan.md](F10_tao_bai_toan.md) |
 | F11 | Thiết lập kỳ thi | Thiết lập | Nhật + Quân | [F11_thiet_lap_ky_thi.md](F11_thiet_lap_ky_thi.md) |
 | F12 | Tự xếp lịch: Kiểm tra & Gợi ý | Tự xếp lịch | Nhật + Quân | [F12_tu_xep_lich.md](F12_tu_xep_lich.md) |
 | F13 | "Vì sao không thể ít ca hơn?" | Đồ thị & Mô phỏng | Quân + Huy | [F13_can_duoi_clique.md](F13_can_duoi_clique.md) |
