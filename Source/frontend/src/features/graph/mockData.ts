@@ -110,7 +110,7 @@ function createClusteredMock(
   clusterSizes: number[],
   slotCount: number,
   seedInit: number,
-  extraEdgesPerCluster: number[],
+  targetEdgesPerCluster: number[],
   prefix: string,
 ): GraphResponse {
   let seed = seedInit;
@@ -126,6 +126,7 @@ function createClusteredMock(
 
   clusterSizes.forEach((size, clusterIdx) => {
     const ids: string[] = [];
+    const colorAt = (idx: number) => (size === 1 ? 0 : (idx + clusterIdx) % slotCount);
     for (let i = 0; i < size; i += 1) {
       const id = `${prefix}${String(counter).padStart(prefix === 'S' ? 3 : 2, '0')}`;
       counter += 1;
@@ -134,13 +135,12 @@ function createClusteredMock(
         id,
         name: size === 1 ? 'Giáo dục thể chất (độc lập)' : `Học phần ${id}`,
         student_count: 45 + Math.floor(nextRand() * 95),
-        color_id: size === 1 ? 0 : (i + clusterIdx) % slotCount,
+        color_id: colorAt(i),
       });
     }
     components.push(ids);
     if (size < 2) return;
 
-    const colorAt = (idx: number) => (size === 1 ? 0 : (idx + clusterIdx) % slotCount);
     const seen = new Set<string>();
     const addEdge = (aIdx: number, bIdx: number) => {
       if (aIdx === bIdx || colorAt(aIdx) === colorAt(bIdx)) return;
@@ -155,26 +155,42 @@ function createClusteredMock(
     // Cây khung bảo đảm cụm liên thông đúng theo kích thước đã khai báo.
     for (let i = 1; i < size; i += 1) {
       let parent = Math.floor(nextRand() * i);
-      if ((i + clusterIdx) % slotCount === (parent + clusterIdx) % slotCount) {
-        parent = (i - 1) >= 0 ? i - 1 : 0;
+      if (colorAt(i) === colorAt(parent)) {
+        parent = i - 1;
       }
       addEdge(parent, i);
     }
 
-    const extra = extraEdgesPerCluster[clusterIdx] ?? 0;
-    for (let k = 0; k < extra; k += 1) {
-      addEdge(Math.floor(nextRand() * size), Math.floor(nextRand() * size));
+    const targetEdges = targetEdgesPerCluster[clusterIdx] ?? seen.size;
+    const needed = Math.max(0, targetEdges - seen.size);
+    if (needed === 0) return;
+
+    const candidates: [number, number][] = [];
+    for (let a = 0; a < size; a += 1) {
+      for (let b = a + 1; b < size; b += 1) {
+        if (colorAt(a) === colorAt(b)) continue;
+        if (!seen.has(`${ids[a]}--${ids[b]}`)) {
+          candidates.push([a, b]);
+        }
+      }
+    }
+
+    const pickCount = Math.min(needed, candidates.length);
+    for (let k = 0; k < pickCount; k += 1) {
+      const swapIdx = k + Math.floor(nextRand() * (candidates.length - k));
+      [candidates[k], candidates[swapIdx]] = [candidates[swapIdx], candidates[k]];
+      addEdge(candidates[k][0], candidates[k][1]);
     }
   });
 
   return buildMockResponse(seedNodes, edges, components, 'dsatur');
 }
 
-/** Bộ Vừa: 40 môn chia 3 thành phần liên thông (24, 15 và 1 đỉnh cô lập) để kiểm thử Xem theo cụm (F03). */
-const mediumGraph = createClusteredMock([24, 15, 1], 5, 2026, [70, 35, 0], 'V');
+/** Bộ Vừa: 40 môn, 220 cạnh chia 3 thành phần liên thông (khớp datasets/mockData.ts và benchmark/mockData.ts). */
+const mediumGraph = createClusteredMock([24, 15, 1], 7, 2026, [150, 70, 0], 'V');
 
-/** Bộ Lớn: 150 môn với seed cố định để kiểm thử mượt >100 đỉnh và ẩn nhãn cạnh (F06). */
-const largeGraph = createClusteredMock([110, 38, 2], 8, 42, [750, 140, 2], 'S');
+/** Bộ Lớn: 150 môn, 2400 cạnh với seed cố định để kiểm thử mượt >100 đỉnh và ẩn nhãn cạnh (F06). */
+const largeGraph = createClusteredMock([110, 38, 2], 14, 42, [2050, 349, 1], 'S');
 
 const mockById: Record<string, GraphResponse> = {
   small: smallGraph,

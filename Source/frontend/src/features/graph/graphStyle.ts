@@ -1,5 +1,13 @@
 import type cytoscape from 'cytoscape';
 
+type ExtendedNodeStyle = cytoscape.Css.Node & {
+  'underlay-shape'?: 'ellipse' | 'round-rectangle';
+  'overlay-shape'?: 'ellipse' | 'round-rectangle';
+  'underlay-color'?: string;
+  'underlay-padding'?: number;
+  'underlay-opacity'?: number;
+};
+
 /** Stylesheet Cytoscape theo quy ước F06, F03 (cụm), F07 (đỉnh đang xét), F09/F12 (vi phạm) và F13 (clique). */
 export function buildGraphStyle(nodeCount: number, groupByComponent: boolean): cytoscape.StylesheetStyle[] {
   const isLarge = nodeCount > 100;
@@ -22,8 +30,10 @@ export function buildGraphStyle(nodeCount: number, groupByComponent: boolean): c
         'font-weight': 700,
         'text-valign': 'center',
         'text-halign': 'center',
+        'underlay-shape': 'ellipse',
+        'overlay-shape': 'ellipse',
         ...(isLarge ? { 'min-zoomed-font-size': 9 } : {}),
-      },
+      } as ExtendedNodeStyle,
     },
     {
       selector: 'node.cluster',
