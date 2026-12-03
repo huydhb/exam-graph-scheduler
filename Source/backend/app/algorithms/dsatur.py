@@ -54,7 +54,11 @@ def _pick_next(graph: Graph, result: ColoringResult, mau_ke: dict[str, set[int]]
     if len(ties) == 1:
         reason = f"{v} có d_sat = {best_dsat} lớn nhất."
     elif best_dsat == 0:
-        reason = f"Mọi môn có d_sat = 0, chọn {v} vì bậc lớn nhất ({best_degree})."
+        if len(ties_by_degree) == 1:
+            reason = f"Mọi môn có d_sat = 0, chọn {v} vì bậc lớn nhất ({best_degree})."
+        else:
+            reason = (f"Mọi môn có d_sat = 0 và có {len(ties_by_degree)} môn cùng bậc lớn nhất "
+                      f"({best_degree}); chọn {v} vì đứng trước trong dữ liệu đầu vào.")
     elif len(ties_by_degree) == 1:
         reason = (f"Có {len(ties)} môn cùng d_sat = {best_dsat}; chọn {v} vì bậc lớn nhất "
                   f"({best_degree}).")

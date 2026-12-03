@@ -31,6 +31,8 @@ class DsaturTests(unittest.TestCase):
         r = dsatur(g)
         self.assertEqual(r.colors_used, 2)
         self.assertEqual(count_conflicts(g, r.color), 0)
+        self.assertIn("cùng bậc lớn nhất (3)", r.steps[0]["explanation"])
+        self.assertIn("đứng trước trong dữ liệu đầu vào", r.steps[0]["explanation"])
 
     def test_zero_conflict_and_completeness_on_random_graphs(self):
         for seed in range(10):
