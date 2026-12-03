@@ -38,6 +38,9 @@ export interface GraphCanvasProps {
   className?: string;
 }
 
+const MIN_ZOOM = 0.1;
+const MAX_ZOOM = 3;
+
 interface TooltipState {
   id: string;
   name: string;
@@ -102,8 +105,8 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
       container,
       elements: [],
       style: [],
-      minZoom: 0.25,
-      maxZoom: 3,
+      minZoom: MIN_ZOOM,
+      maxZoom: MAX_ZOOM,
       boxSelectionEnabled: false,
     });
     cyRef.current = cy;
@@ -236,7 +239,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
     const stepZoom = (factor: number) => {
       const cy = cyRef.current;
       if (!cy) return;
-      const next = Math.min(3, Math.max(0.25, cy.zoom() * factor));
+      const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, cy.zoom() * factor));
       const renderedPosition = { x: cy.width() / 2, y: cy.height() / 2 };
       if (reducedMotion) {
         cy.zoom({ level: next, renderedPosition });

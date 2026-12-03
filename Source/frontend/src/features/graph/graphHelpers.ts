@@ -228,16 +228,44 @@ export function buildLayoutOptions(
   if (layout === 'grid') {
     return { name: 'grid', animate, animationDuration: animate ? 280 : 0, fit: true, padding, condense: true };
   }
-  return {
+  const n = options.nodeCount;
+  // Chạy đồng bộ tránh lỗi RAF của CoseLayout gọi renderer.notify sau khi component unmount.
+  const base = {
     name: 'cose',
-    // Chạy đồng bộ tránh lỗi RAF của CoseLayout gọi renderer.notify sau khi component unmount.
     animate: false,
     fit: true,
     padding,
     randomize: true,
-    componentSpacing: 45,
-    nodeOverlap: 20,
-    nodeRepulsion: () => (isLarge ? 5500 : 10000),
-    numIter: isLarge ? 250 : 600,
+    componentSpacing: 60,
+  } as const;
+
+  if (n <= 30) {
+    return {
+      ...base,
+      idealEdgeLength: () => 110,
+      nodeRepulsion: () => 1_000_000,
+      edgeElasticity: () => 80,
+      gravity: 0.2,
+      nodeOverlap: 40,
+      numIter: 2000,
+    };
+  }
+  if (n <= LARGE_GRAPH_THRESHOLD) {
+    return {
+      ...base,
+      idealEdgeLength: () => 90,
+      nodeRepulsion: () => 400_000,
+      gravity: 0.25,
+      nodeOverlap: 40,
+      numIter: 1500,
+    };
+  }
+  return {
+    ...base,
+    idealEdgeLength: () => 70,
+    nodeRepulsion: () => 400_000,
+    gravity: 0.5,
+    nodeOverlap: 60,
+    numIter: 1000,
   };
 }
