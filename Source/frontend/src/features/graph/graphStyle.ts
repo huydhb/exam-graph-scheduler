@@ -1,0 +1,134 @@
+import type cytoscape from 'cytoscape';
+
+/** Stylesheet Cytoscape theo quy ước F06, F03 (cụm), F07 (đỉnh đang xét), F09/F12 (vi phạm) và F13 (clique). */
+export function buildGraphStyle(nodeCount: number, groupByComponent: boolean): cytoscape.StylesheetStyle[] {
+  const isLarge = nodeCount > 100;
+  // Đường cong `haystack` không hỗ trợ compound parent node nên chuyển sang `straight` khi bật Xem theo cụm.
+  const edgeCurveStyle = isLarge ? (groupByComponent ? 'straight' : 'haystack') : 'bezier';
+
+  return [
+    {
+      selector: 'node.subject',
+      style: {
+        label: 'data(label)',
+        width: 'data(size)',
+        height: 'data(size)',
+        'background-color': 'data(bgColor)',
+        color: 'data(textColor)',
+        'border-width': 2,
+        'border-color': 'data(borderColor)',
+        'font-family': '"Inter Variable", "Inter", "Segoe UI", system-ui, sans-serif',
+        'font-size': isLarge ? 10 : 12,
+        'font-weight': 700,
+        'text-valign': 'center',
+        'text-halign': 'center',
+        ...(isLarge ? { 'min-zoomed-font-size': 9 } : {}),
+      },
+    },
+    {
+      selector: 'node.cluster',
+      style: {
+        label: 'data(label)',
+        shape: 'roundrectangle',
+        padding: '18px',
+        'background-color': '#f8fafc',
+        'background-opacity': 0.72,
+        'border-width': 1.5,
+        'border-style': 'dashed',
+        'border-color': '#94a3b8',
+        color: '#44536b',
+        'font-size': 12,
+        'font-weight': 600,
+        'text-valign': 'top',
+        'text-halign': 'center',
+        'text-margin-y': -6,
+        'z-index': 1,
+      },
+    },
+    {
+      selector: 'edge',
+      style: {
+        width: 'data(width)',
+        'line-color': '#cbd5e1',
+        'curve-style': edgeCurveStyle,
+        ...(isLarge
+          ? { label: '' }
+          : {
+              label: 'data(weight)',
+              'font-size': 10,
+              color: '#65758c',
+              'text-background-color': '#ffffff',
+              'text-background-opacity': 0.85,
+              'text-background-padding': '2px',
+              ...(nodeCount > 20 ? { 'min-zoomed-font-size': 8 } : {}),
+            }),
+      },
+    },
+    {
+      selector: 'node.dimmed',
+      style: { opacity: 0.28 },
+    },
+    {
+      selector: 'edge.dimmed',
+      style: { opacity: 0.18 },
+    },
+    {
+      selector: 'node.subject:selected',
+      style: {
+        'border-color': '#174bb8',
+        'border-width': 4,
+        'underlay-color': '#2563eb',
+        'underlay-padding': 4,
+        'underlay-opacity': 0.22,
+        'z-index': 10,
+      },
+    },
+    {
+      selector: 'edge.highlighted, edge:selected',
+      style: {
+        'line-color': '#2563eb',
+        width: 3,
+        opacity: 1,
+        'z-index': 10,
+      },
+    },
+    {
+      selector: 'node.clique',
+      style: {
+        'border-color': '#152238',
+        'border-width': 4.5,
+        'z-index': 15,
+      },
+    },
+    {
+      selector: 'edge.clique',
+      style: {
+        'line-color': '#152238',
+        width: 3,
+        opacity: 1,
+        'z-index': 12,
+      },
+    },
+    {
+      selector: 'node.active',
+      style: {
+        width: 'data(activeSize)',
+        height: 'data(activeSize)',
+        'border-color': '#eab308',
+        'border-width': 4,
+        'z-index': 20,
+      },
+    },
+    {
+      selector: 'edge.conflict',
+      style: {
+        'line-color': '#dc2626',
+        'line-style': 'dashed',
+        'line-dash-pattern': [6, 4],
+        width: 3,
+        opacity: 1,
+        'z-index': 25,
+      },
+    },
+  ];
+}
