@@ -40,6 +40,8 @@ export interface GraphCanvasProps {
 
 const MIN_ZOOM = 0.1;
 const MAX_ZOOM = 3;
+const EMPTY_IDS: readonly string[] = [];
+const EMPTY_COMPONENTS: readonly string[][] = [];
 
 interface TooltipState {
   id: string;
@@ -54,15 +56,15 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
   {
     nodes,
     edges,
-    components = [],
+    components = EMPTY_COMPONENTS,
     layout = 'cose',
     groupByComponent = false,
     showColors = true,
     selected = null,
     activeNode = null,
-    highlightedEdges = [],
-    conflictEdges = [],
-    cliqueNodes = [],
+    highlightedEdges = EMPTY_IDS,
+    conflictEdges = EMPTY_IDS,
+    cliqueNodes = EMPTY_IDS,
     onSelectNode,
     onSelectEdge,
     onClearSelection,
@@ -162,6 +164,12 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
   useEffect(() => {
     const cy = cyRef.current;
     if (!cy) return;
+    cy.style(buildGraphStyle(nodes.length, groupByComponent));
+  }, [nodes.length, groupByComponent]);
+
+  useEffect(() => {
+    const cy = cyRef.current;
+    if (!cy) return;
 
     const elements = toCytoscapeElements({
       nodes,
@@ -178,7 +186,6 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
 
     const structureChanged = appliedStructureRef.current !== structureKey;
     const layoutChanged = appliedLayoutRef.current !== layout;
-    cy.style(buildGraphStyle(nodes.length, groupByComponent));
 
     const runLayout = () => {
       activeLayoutRef.current?.stop();
@@ -197,6 +204,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
       cy.batch(() => {
         cy.elements().remove();
         if (elements.length > 0) cy.add(elements);
+        if (selected) cy.$id(selected.id).select();
       });
       appliedStructureRef.current = structureKey;
       appliedLayoutRef.current = layout;

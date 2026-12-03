@@ -21,5 +21,6 @@ export interface GraphCanvasHandle {
   zoomIn: () => void;
   zoomOut: () => void;
   focusNodes: (nodeIds: string[]) => void;
+  /** Tô đỏ các cạnh vi phạm; gọi `highlightConflict([])` để xóa. */
   highlightConflict: (edgeIds: string[]) => void;
 }
