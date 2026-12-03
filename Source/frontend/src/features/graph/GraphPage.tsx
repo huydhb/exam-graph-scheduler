@@ -1,49 +1,195 @@
-import { useEffect, useRef, useState } from 'react';
-import cytoscape from 'cytoscape';
-import { courses, edges } from '../../mocks/dataset';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useActiveDataset } from '../../components/layout/ActiveDatasetContext';
+import PageHeader from '../../components/layout/PageHeader';
+import Alert from '../../components/ui/Alert';
+import { Button, ButtonLink } from '../../components/ui/Button';
+import Panel from '../../components/ui/Panel';
+import { fetchGraph } from './api';
+import GraphCanvas from './GraphCanvas';
+import GraphInspector from './GraphInspector';
+import GraphLegend from './GraphLegend';
+import GraphMetricsBar from './GraphMetricsBar';
+import GraphToolbar from './GraphToolbar';
+import type { GraphCanvasHandle, GraphLayout, GraphResponse, GraphSelection } from './types';
+
+const TEXT_LIST_LIMIT = 100;
 
 export default function GraphPage() {
-  const container = useRef<HTMLDivElement>(null);
-  const graph = useRef<cytoscape.Core | null>(null);
-  const [selection, setSelection] = useState('Chọn một đỉnh hoặc cạnh để xem chi tiết.');
+  const { dataset } = useActiveDataset();
+  const canvasRef = useRef<GraphCanvasHandle>(null);
+
+  const [graph, setGraph] = useState<GraphResponse | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [reloadTick, setReloadTick] = useState(0);
+
+  const [layout, setLayout] = useState<GraphLayout>('cose');
+  const [groupByComponent, setGroupByComponent] = useState(false);
+  const [showColors, setShowColors] = useState(true);
+  const [selection, setSelection] = useState<GraphSelection>(null);
 
   useEffect(() => {
-    if (!container.current) return;
-    const instance = cytoscape({ container: container.current,
-      elements: [
-        ...courses.map(course => ({ data: { id: course.id, label: course.id } })),
-        ...edges.map((edge, index) => ({ data: { id: `e${index}`, ...edge } })),
-      ],
-      style: [
-        { selector: 'node', style: { label: 'data(label)', 'background-color': '#e2e8f0', color: '#1e293b', 'text-valign': 'center', 'text-halign': 'center', width: 56, height: 56, 'border-width': 2, 'border-color': '#94a3b8', 'font-size': 13 } },
-        { selector: 'edge', style: { width: 2, 'line-color': '#cbd5e1', 'curve-style': 'bezier' } },
-        { selector: ':selected', style: { 'border-color': '#2563eb', 'line-color': '#2563eb', 'border-width': 4 } },
-      ],
-      layout: { name: 'circle', padding: 45, animate: false }, minZoom: 0.4, maxZoom: 3,
-    });
-    graph.current = instance;
-    instance.on('tap', 'node', event => {
-      const course = courses.find(item => item.id === event.target.id());
-      if (course) setSelection(`${course.id} — ${course.name}: ${course.student_count} sinh viên.`);
-    });
-    instance.on('tap', 'edge', event => {
-      const data = event.target.data() as { source: string; target: string; weight: number };
-      setSelection(`${data.source} và ${data.target}: ${data.weight} sinh viên chung.`);
-    });
-    const observer = new ResizeObserver(() => { instance.resize(); instance.fit(undefined, 45); });
-    observer.observe(container.current);
-    return () => { observer.disconnect(); instance.destroy(); graph.current = null; };
+    let cancelled = false;
+    setGraph(null);
+    setError(null);
+    setSelection(null);
+
+    fetchGraph(dataset.id)
+      .then(data => {
+        if (!cancelled) setGraph(data);
+      })
+      .catch(reason => {
+        if (!cancelled) {
+          setError(reason instanceof Error ? reason.message : 'Không tải được dữ liệu đồ thị.');
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [dataset.id, reloadTick]);
+
+  const handleSelectNode = useCallback((nodeId: string) => {
+    setSelection({ kind: 'node', id: nodeId });
   }, []);
 
-  return <div className="graph-layout"><section className="panel graph-panel">
-    <div className="panel-heading"><div><h2>Đồ thị xung đột</h2><p>6 đỉnh · 8 cạnh · Chưa tô màu</p></div>
-      <button onClick={() => graph.current?.fit(undefined, 45)}>Vừa khung</button></div>
-    <div ref={container} className="graph-canvas" role="img" aria-label="Đồ thị mẫu 6 môn học, 8 cạnh. Danh sách xung đột tương đương nằm bên dưới." />
-    <p className="graph-hint">Kéo đỉnh để đổi vị trí · Cuộn để phóng to</p>
-    <details><summary>Danh sách xung đột dạng văn bản</summary><ul>{edges.map(edge =>
-      <li key={`${edge.source}-${edge.target}`}>{edge.source} — {edge.target}: {edge.weight} sinh viên chung</li>)}</ul></details>
-  </section><aside className="panel"><span className="eyebrow">CHI TIẾT ĐỒ THỊ</span><h2>Khám phá mô hình</h2>
-    <p role="status">{selection}</p><hr /><h3>Quy ước</h3><p>Mỗi đỉnh là một môn học. Mỗi cạnh thể hiện hai môn có sinh viên chung.</p>
-    <div className="notice">Các đỉnh đang chưa tô màu. Trình mô phỏng Welsh–Powell / DSATUR sẽ được ghép với log từ backend.</div>
-  </aside></div>;
+  const handleSelectEdge = useCallback(
+    (edge: { id: string; source: string; target: string; weight: number }) => {
+      setSelection({ kind: 'edge', ...edge });
+    },
+    [],
+  );
+
+  const handleClearSelection = useCallback(() => {
+    setSelection(null);
+  }, []);
+
+  const handleFocusCluster = useCallback((nodeIds: string[]) => {
+    canvasRef.current?.focusNodes(nodeIds);
+  }, []);
+
+  const hasColoredNodes = graph?.nodes.some(node => node.color_id !== null) ?? false;
+  const description = graph
+    ? `Đồ thị xung đột của ${dataset.name}: ${graph.metrics.vertices} môn thi, ${graph.metrics.edges} cạnh xung đột.`
+    : 'Trực quan hóa đồ thị xung đột môn học và các thành phần liên thông.';
+
+  return (
+    <>
+      <PageHeader
+        title="Đồ thị & Mô phỏng"
+        description={description}
+        actions={<ButtonLink to="/datasets">Đổi bộ dữ liệu</ButtonLink>}
+      />
+
+      {error && (
+        <Alert tone="danger">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span>{error}</span>
+            <Button compact onClick={() => setReloadTick(t => t + 1)}>
+              Thử lại
+            </Button>
+          </div>
+        </Alert>
+      )}
+
+      {!graph && !error && (
+        <p role="status" className="text-sm text-ink-muted">
+          Đang tải đồ thị xung đột…
+        </p>
+      )}
+
+      {graph && graph.nodes.length === 0 && (
+        <Alert tone="info">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span>Chưa có dữ liệu môn thi để dựng đồ thị. Hãy nhập hoặc nạp một bộ dữ liệu trước.</span>
+            <ButtonLink to="/datasets" variant="primary" compact>
+              Sang trang Dữ liệu
+            </ButtonLink>
+          </div>
+        </Alert>
+      )}
+
+      {graph && graph.nodes.length > 0 && (
+        <div className="grid gap-5">
+          <GraphMetricsBar metrics={graph.metrics} componentCount={graph.components.length} />
+
+          {groupByComponent && (
+            <Alert tone="info">
+              Các cụm này không chung sinh viên — có thể thi song song ({graph.components.length} thành phần liên thông).
+            </Alert>
+          )}
+
+          <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+            <Panel title="Đồ thị xung đột">
+              <div className="grid gap-3">
+                <GraphToolbar
+                  layout={layout}
+                  onLayoutChange={setLayout}
+                  groupByComponent={groupByComponent}
+                  onToggleGroupByComponent={() => setGroupByComponent(prev => !prev)}
+                  componentCount={graph.components.length}
+                  hasColoredNodes={hasColoredNodes}
+                  showColors={showColors}
+                  onToggleShowColors={() => setShowColors(prev => !prev)}
+                  onZoomIn={() => canvasRef.current?.zoomIn()}
+                  onZoomOut={() => canvasRef.current?.zoomOut()}
+                  onFit={() => canvasRef.current?.fit()}
+                />
+
+                <GraphCanvas
+                  ref={canvasRef}
+                  nodes={graph.nodes}
+                  edges={graph.edges}
+                  components={graph.components}
+                  layout={layout}
+                  groupByComponent={groupByComponent}
+                  showColors={showColors}
+                  selected={selection}
+                  onSelectNode={handleSelectNode}
+                  onSelectEdge={handleSelectEdge}
+                  onClearSelection={handleClearSelection}
+                />
+
+                <GraphLegend nodes={graph.nodes} showColors={showColors} />
+
+                <p className="text-xs text-ink-subtle">
+                  Kéo đỉnh để đổi vị trí · Cuộn chuột để phóng to/thu nhỏ · Bấm đỉnh hoặc cạnh để xem chi tiết
+                </p>
+
+                <details className="rounded-lg border border-line bg-surface px-3 py-2 text-[13px]">
+                  <summary className="cursor-pointer font-semibold text-ink">
+                    Danh sách xung đột dạng văn bản ({graph.edges.length} cạnh)
+                  </summary>
+                  {graph.edges.length > TEXT_LIST_LIMIT && (
+                    <p className="mt-2 text-xs text-ink-subtle">
+                      Đang hiển thị {TEXT_LIST_LIMIT} / {graph.edges.length} cạnh đầu tiên.
+                    </p>
+                  )}
+                  <ul className="mt-2 grid max-h-48 gap-1 overflow-y-auto pl-5 text-xs text-ink-muted list-disc">
+                    {graph.edges.slice(0, TEXT_LIST_LIMIT).map(edge => (
+                      <li key={`${edge.source}-${edge.target}`}>
+                        <span className="font-mono font-semibold text-ink">{edge.source}</span> —{' '}
+                        <span className="font-mono font-semibold text-ink">{edge.target}</span>:{' '}
+                        {edge.weight} sinh viên chung
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              </div>
+            </Panel>
+
+            <GraphInspector
+              nodes={graph.nodes}
+              edges={graph.edges}
+              components={graph.components}
+              showColors={showColors}
+              selection={selection}
+              onSelectNode={handleSelectNode}
+              onClearSelection={handleClearSelection}
+              onFocusCluster={handleFocusCluster}
+            />
+          </div>
+        </div>
+      )}
+    </>
+  );
 }
