@@ -34,6 +34,7 @@ from app.schemas.practice import (
 )
 from app.schemas.run import AlgorithmRun, RunMetrics, RunRequest, StepLog
 from app.schemas.schedule import (
+    HeavyStudent,
     MoveConflict,
     MoveRequest,
     MoveResponse,
@@ -49,7 +50,7 @@ __all__ = [
     "AlgorithmRun", "AssignmentRequest", "AutoCompleteResult", "Benchmark",
     "BenchmarkDataset", "BenchmarkResult", "ConflictEdge", "ConflictPair", "Dataset",
     "DatasetSummary", "ExamConfig", "FeasibilityRequest", "FeasibilityResult",
-    "FixedAssignment", "GraphMetrics", "GraphResponse", "Hint",
+    "FixedAssignment", "GraphMetrics", "GraphResponse", "HeavyStudent", "Hint",
     "HintAction", "HintCandidate", "ImportIssue", "ImportResult", "LowerBound",
     "MoveConflict", "MoveRequest", "MoveResponse", "PreviewRow", "RandomOrders", "Room",
     "RoomAllocation", "RunMetrics", "RunRequest", "SampleDataset", "Schedule",

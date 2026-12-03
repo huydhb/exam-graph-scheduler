@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import BaseModel, Field
 
 DatasetSource = Literal["sample", "upload"]
+RowResult = Literal["valid", "normalized", "duplicate", "missing_mssv", "formula_blocked"]
 
 
 class Dataset(BaseModel):
@@ -29,11 +30,13 @@ class PreviewRow(BaseModel):
     mssv: str
     ma_mon: str
     ten_mon: str | None = None
+    result: RowResult | None = None
 
 
 class ImportIssue(BaseModel):
     """Lỗi (chặn dùng) hoặc cảnh báo (vẫn dùng được) khi nhập file."""
 
+    file: Literal["registration", "rooms"] | None = None
     row: int | None = None
     column: str | None = None
     message: str
@@ -58,3 +61,5 @@ class SampleDataset(BaseModel):
     subjects: int
     students: int
     edges: int
+    rooms: int | None = None
+    description: str | None = None

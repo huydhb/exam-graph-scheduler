@@ -1,5 +1,7 @@
 """Đồ thị xung đột (F02, F03). Đỉnh = môn thi, cạnh = hai môn có chung ít nhất 1 sinh viên."""
 
+from typing import Literal
+
 from pydantic import BaseModel, Field
 
 
@@ -33,3 +35,4 @@ class GraphResponse(BaseModel):
     edges: list[ConflictEdge]
     metrics: GraphMetrics
     components: list[list[str]] = Field(default_factory=list)  # F03, sắp theo kích thước giảm dần
+    algorithm: Literal["welsh_powell", "dsatur", "manual"] | None = None  # lịch hiện hành (nếu có)

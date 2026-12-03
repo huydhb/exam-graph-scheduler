@@ -29,6 +29,7 @@ class Schedule(BaseModel):
     run_id: str | None = None
     slots: list[SlotSchedule]
     warnings: list[ScheduleWarning] = Field(default_factory=list)
+    heavy_students: list["HeavyStudent"] = Field(default_factory=list)
 
 
 class MoveRequest(BaseModel):
@@ -47,9 +48,18 @@ class MoveConflict(BaseModel):
     model_config = {"populate_by_name": True}
 
 
+class HeavyStudent(BaseModel):
+    """Sinh viên thi từ max_exams_per_day môn trở lên trong cùng một ngày."""
+
+    mssv: str
+    date: str
+    subject_ids: list[str]
+
+
 class MoveResponse(BaseModel):
     ok: bool
     conflicts: list[MoveConflict] = Field(default_factory=list)
+    heavy_students: list[HeavyStudent] = Field(default_factory=list)
 
 
 class StudentExam(BaseModel):

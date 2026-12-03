@@ -27,6 +27,7 @@ export interface GraphResponse {
   edges: ConflictEdge[];
   metrics: GraphMetrics;
   components: string[][];
+  algorithm?: Algorithm | null;
 }
 
 // ── Chạy thuật toán và mô phỏng (F04, F07) ─────────────────────────
@@ -59,10 +60,11 @@ export interface RunRequest { algorithm: 'welsh_powell' | 'dsatur'; dataset_id?:
 
 // ── Dữ liệu và nhập file (F01, F10) ────────────────────────────────
 export type DatasetSource = 'sample' | 'upload';
+export type RowResult = 'valid' | 'normalized' | 'duplicate' | 'missing_mssv' | 'formula_blocked';
 export interface Dataset { dataset_id: string; name: string; source: DatasetSource; seed: number | null; created_at: string }
 export interface DatasetSummary { students: number; subjects: number; enrollments: number; rooms: number }
-export interface PreviewRow { row: number; mssv: string; ma_mon: string; ten_mon?: string | null }
-export interface ImportIssue { row?: number | null; column?: string | null; message: string }
+export interface PreviewRow { row: number; mssv: string; ma_mon: string; ten_mon?: string | null; result?: RowResult | null }
+export interface ImportIssue { file?: 'registration' | 'rooms' | null; row?: number | null; column?: string | null; message: string }
 export interface ImportResult {
   dataset_id: string;
   summary: DatasetSummary;
@@ -71,7 +73,15 @@ export interface ImportResult {
   warnings: ImportIssue[];
   can_use: boolean;
 }
-export interface SampleDataset { dataset_id: string; name: string; subjects: number; students: number; edges: number }
+export interface SampleDataset {
+  dataset_id: string;
+  name: string;
+  subjects: number;
+  students: number;
+  edges: number;
+  rooms?: number | null;
+  description?: string | null;
+}
 
 // ── Thiết lập kỳ thi (F11) ─────────────────────────────────────────
 export interface SlotTime { start: string; end: string } // HH:MM, giờ Việt Nam
@@ -92,10 +102,11 @@ export interface ExamConfig {
 export interface RoomAllocation { subject_id: string; room_id: string | null; student_count: number }
 export interface SlotSchedule { color_id: number; date: string; start: string; end: string; allocations: RoomAllocation[] }
 export interface ScheduleWarning { color_id: number; message: string; shortage?: number | null }
-export interface Schedule { run_id?: string | null; slots: SlotSchedule[]; warnings: ScheduleWarning[] }
+export interface HeavyStudent { mssv: string; date: string; subject_ids: string[] }
+export interface Schedule { run_id?: string | null; slots: SlotSchedule[]; warnings: ScheduleWarning[]; heavy_students?: HeavyStudent[] }
 export interface MoveRequest { subject_id: string; to_color: number; dry_run: boolean; force: boolean }
 export interface MoveConflict { with: string; student_ids: string[] }
-export interface MoveResponse { ok: boolean; conflicts: MoveConflict[] }
+export interface MoveResponse { ok: boolean; conflicts: MoveConflict[]; heavy_students?: HeavyStudent[] }
 export interface StudentExam {
   subject_id: string;
   subject_name: string;
