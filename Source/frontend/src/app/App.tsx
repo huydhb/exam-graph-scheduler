@@ -20,7 +20,7 @@ export default function App() {
           <Route index element={<DashboardPage />} />
           <Route path="datasets" element={<DatasetsPage />} />
           <Route path="settings" element={<ExamSettingsPage />} />
-          <Route path="graph" element={<div className="legacy-page"><GraphPage /></div>} />
+          <Route path="graph" element={<GraphPage />} />
           <Route path="practice" element={<PracticePage />} />
           <Route path="benchmark" element={<BenchmarkPage />} />
           <Route path="timetable" element={<TimetablePage />} />
