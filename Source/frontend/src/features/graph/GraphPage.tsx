@@ -172,13 +172,13 @@ export default function GraphPage() {
       )}
 
       {graph && graph.nodes.length > 0 && displayMetrics && (
-        <div className="grid gap-5">
+        <div className="grid grid-cols-1 gap-5 min-w-0">
           <GraphMetricsBar
             metrics={displayMetrics}
             componentCount={displayComponents.length}
           />
 
-          <div>
+          <div className="min-w-0">
             <Tabs
               label="Chế độ trang đồ thị"
               tabs={GRAPH_TABS}
@@ -190,7 +190,7 @@ export default function GraphPage() {
               id={`panel-${mode}`}
               role="tabpanel"
               aria-labelledby={`tab-${mode}`}
-              className="grid gap-5"
+              className="grid grid-cols-1 gap-5 min-w-0"
             >
               {isF04Active && (
                 <Alert tone="info">
@@ -221,9 +221,12 @@ export default function GraphPage() {
                 </Alert>
               )}
 
-              <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
-                <Panel title={isSimulating ? 'Đồ thị mô phỏng từng bước' : 'Đồ thị xung đột'}>
-                  <div className="grid gap-3">
+              <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+                <Panel
+                  className="min-w-0"
+                  title={isSimulating ? 'Đồ thị mô phỏng từng bước' : 'Đồ thị xung đột'}
+                >
+                  <div className="grid grid-cols-1 gap-3 min-w-0">
                     <GraphToolbar
                       layout={layout}
                       onLayoutChange={setLayout}
