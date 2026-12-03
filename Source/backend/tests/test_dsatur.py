@@ -115,6 +115,14 @@ class DsaturTests(unittest.TestCase):
         g = random_graph(7)
         self.assertEqual(dsatur(g).color, dsatur(g).color)
 
+    def test_record_steps_false_skips_log_with_same_coloring(self):
+        g = random_graph(8)
+        with_steps = dsatur(g, fixed={"M00": 2})
+        without_steps = dsatur(g, fixed={"M00": 2}, record_steps=False)
+        self.assertEqual(without_steps.color, with_steps.color)
+        self.assertEqual(without_steps.colors_used, with_steps.colors_used)
+        self.assertEqual(without_steps.steps, [])
+
 
 if __name__ == "__main__":
     unittest.main()

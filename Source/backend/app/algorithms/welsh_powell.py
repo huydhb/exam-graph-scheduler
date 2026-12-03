@@ -18,15 +18,20 @@ from app.algorithms.coloring_result import (
 from app.algorithms.graph_builder import Graph
 
 
-def welsh_powell(graph: Graph, fixed: dict[str, int] | None = None) -> ColoringResult:
-    """Tô màu đồ thị; fixed là {mã môn: color_id} các môn bị khóa ca (F11)."""
+def welsh_powell(
+    graph: Graph, fixed: dict[str, int] | None = None, record_steps: bool = True
+) -> ColoringResult:
+    """Tô màu đồ thị; fixed là {mã môn: color_id} các môn bị khóa ca (F11).
+
+    Đặt record_steps=False khi đo thời gian chạy benchmark (F08) để bỏ chi phí ghi nhật ký.
+    """
     fixed = fixed or {}
     check_fixed_assignments(graph, fixed)
     result = ColoringResult(algorithm="welsh_powell", color={})
 
     # Bước 1: tiền tô các môn bị khóa, ghi thành các bước đầu tiên (is_fixed = True).
     for v in fixed_subjects_in_input_order(graph, fixed):
-        _assign(result, v, fixed[v], True, fixed_explanation(fixed[v]))
+        _assign(result, v, fixed[v], True, fixed_explanation(fixed[v]) if record_steps else None)
 
     # Bước 2: sắp đỉnh theo bậc giảm dần; sorted ổn định nên bằng bậc giữ thứ tự đầu vào.
     by_degree = sorted(graph.order, key=lambda v: -graph.degree(v))
@@ -38,14 +43,17 @@ def welsh_powell(graph: Graph, fixed: dict[str, int] | None = None) -> ColoringR
         for v in by_degree:
             if v in result.color or any(u in lop_c for u in graph.adj[v]):
                 continue
-            _assign(result, v, c, False, _explain(graph, result, v, c))
+            explanation = _explain(graph, result, v, c) if record_steps else None
+            _assign(result, v, c, False, explanation)
             lop_c.add(v)
         c += 1
     return result
 
 
-def _assign(result: ColoringResult, v: str, color_id: int, is_fixed: bool, explanation: str) -> None:
+def _assign(result: ColoringResult, v: str, color_id: int, is_fixed: bool, explanation: str | None) -> None:
     result.color[v] = color_id
+    if explanation is None:
+        return
     result.steps.append({
         "step": len(result.steps) + 1,
         "algorithm": "welsh_powell",

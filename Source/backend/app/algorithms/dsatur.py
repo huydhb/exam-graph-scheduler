@@ -21,8 +21,13 @@ from app.algorithms.coloring_result import (
 from app.algorithms.graph_builder import Graph
 
 
-def dsatur(graph: Graph, fixed: dict[str, int] | None = None) -> ColoringResult:
-    """Tô màu đồ thị; fixed là {mã môn: color_id} các môn bị khóa ca (F11)."""
+def dsatur(
+    graph: Graph, fixed: dict[str, int] | None = None, record_steps: bool = True
+) -> ColoringResult:
+    """Tô màu đồ thị; fixed là {mã môn: color_id} các môn bị khóa ca (F11).
+
+    Đặt record_steps=False khi đo thời gian chạy benchmark (F08) để bỏ chi phí ghi nhật ký.
+    """
     fixed = fixed or {}
     check_fixed_assignments(graph, fixed)
     result = ColoringResult(algorithm="dsatur", color={})
@@ -31,19 +36,27 @@ def dsatur(graph: Graph, fixed: dict[str, int] | None = None) -> ColoringResult:
 
     # Bước 2: tiền tô các môn bị khóa theo thứ tự đầu vào (is_fixed = True).
     for v in fixed_subjects_in_input_order(graph, fixed):
-        _assign(graph, result, mau_ke, v, fixed[v], True, fixed_explanation(fixed[v]))
+        _assign(graph, result, mau_ke, v, fixed[v], True, fixed_explanation(fixed[v]) if record_steps else None)
 
     # Bước 3: lặp chọn môn có d_sat lớn nhất cho tới khi tô hết.
     while len(result.color) < len(graph.order):
-        v, reason = _pick_next(graph, result, mau_ke)
+        v, reason = _pick_next(graph, result, mau_ke, record_steps)
         c = _smallest_free_color(mau_ke[v])
-        explanation = f"{reason} {_color_reason(graph, result, v, c)}"
+        explanation = f"{reason} {_color_reason(graph, result, v, c)}" if record_steps else None
         _assign(graph, result, mau_ke, v, c, False, explanation)
     return result
 
 
-def _pick_next(graph: Graph, result: ColoringResult, mau_ke: dict[str, set[int]]) -> tuple[str, str]:
+def _pick_next(
+    graph: Graph, result: ColoringResult, mau_ke: dict[str, set[int]], record_steps: bool
+) -> tuple[str, str]:
     """Chọn môn chưa tô theo quy tắc phá hòa và trả về (môn, lý do chọn)."""
+    if not record_steps:
+        v = max(
+            (w for w in graph.order if w not in result.color),
+            key=lambda w: (len(mau_ke[w]), graph.degree(w), -graph.index[w]),
+        )
+        return v, ""
     uncolored = [v for v in graph.order if v not in result.color]
     best_dsat = max(len(mau_ke[v]) for v in uncolored)
     ties = [v for v in uncolored if len(mau_ke[v]) == best_dsat]
@@ -95,22 +108,24 @@ def _color_reason(graph: Graph, result: ColoringResult, v: str, c: int) -> str:
     return f"Kề {parts}. {taken} đã bị chiếm nên gán Ca {c + 1}."
 
 
-def _assign(graph: Graph, result: ColoringResult, mau_ke: dict[str, set[int]],
-            v: str, color_id: int, is_fixed: bool, explanation: str) -> None:
-    """Ghi một bước: chụp d_sat trước khi tô, gán ca, rồi cập nhật tập ca kề của các môn kề."""
-    snapshot = {w: len(mau_ke[w]) for w in graph.order if w not in result.color}
-    dsat_value = len(mau_ke[v])
+def _assign(
+    graph: Graph, result: ColoringResult, mau_ke: dict[str, set[int]],
+    v: str, color_id: int, is_fixed: bool, explanation: str | None,
+) -> None:
+    """Ghi một bước (nếu cần), gán ca, rồi cập nhật tập ca kề của các môn kề."""
+    if explanation is not None:
+        snapshot = {w: len(mau_ke[w]) for w in graph.order if w not in result.color}
+        result.steps.append({
+            "step": len(result.steps) + 1,
+            "algorithm": "dsatur",
+            "active_node": v,
+            "is_fixed": is_fixed,
+            "dsat_value": len(mau_ke[v]),
+            "dsat_snapshot": snapshot,
+            "assigned_color": color_id,
+            "explanation": explanation,
+        })
     result.color[v] = color_id
-    result.steps.append({
-        "step": len(result.steps) + 1,
-        "algorithm": "dsatur",
-        "active_node": v,
-        "is_fixed": is_fixed,
-        "dsat_value": dsat_value,
-        "dsat_snapshot": snapshot,
-        "assigned_color": color_id,
-        "explanation": explanation,
-    })
     for u in graph.adj[v]:
         if u not in result.color:
             mau_ke[u].add(color_id)
