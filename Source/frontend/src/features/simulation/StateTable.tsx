@@ -16,22 +16,39 @@ export interface StateTableProps {
  */
 export default function StateTable({ algorithm, stepState }: StateTableProps) {
   const reducedMotion = useReducedMotion();
+  const scrollContainerRef = useRef<HTMLDivElement | null>(null);
   const activeHeaderRef = useRef<HTMLTableCellElement | null>(null);
   const { nodes, activeNode, currentStep, degreeOrderRank, coloredCount, totalSteps } = stepState;
 
   useEffect(() => {
-    if (!activeNode) return;
-    activeHeaderRef.current?.scrollIntoView({
-      behavior: reducedMotion ? 'auto' : 'smooth',
-      inline: 'center',
-      block: 'nearest',
-    });
+    const container = scrollContainerRef.current;
+    const header = activeHeaderRef.current;
+    if (!activeNode || !container || !header) return;
+
+    const containerRect = container.getBoundingClientRect();
+    const headerRect = header.getBoundingClientRect();
+    const stickyCol = container.querySelector('thead th');
+    const stickyWidth = stickyCol ? stickyCol.getBoundingClientRect().width : 0;
+    const visibleCenterX = containerRect.left + stickyWidth + (containerRect.width - stickyWidth) / 2;
+    const headerCenterX = headerRect.left + headerRect.width / 2;
+    const maxScrollLeft = Math.max(0, container.scrollWidth - container.clientWidth);
+    const nextLeft = Math.min(Math.max(0, container.scrollLeft + (headerCenterX - visibleCenterX)), maxScrollLeft);
+
+    if (typeof container.scrollTo === 'function') {
+      container.scrollTo({
+        left: nextLeft,
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
+    } else {
+      container.scrollLeft = nextLeft;
+    }
   }, [activeNode, stepState.stepIndex, reducedMotion]);
 
   const metricRowLabel = algorithm === 'dsatur' ? 'd_sat' : 'Thứ tự theo bậc';
 
   return (
     <Panel
+      className="min-w-0"
       title="Bảng trạng thái từng môn"
       actions={
         <span className="text-xs font-medium text-ink-muted">
@@ -39,7 +56,7 @@ export default function StateTable({ algorithm, stepState }: StateTableProps) {
         </span>
       }
     >
-      <div className="overflow-x-auto rounded-lg border border-line">
+      <div ref={scrollContainerRef} className="overflow-x-auto rounded-lg border border-line">
         <table className="w-full border-collapse text-center text-[13px]">
           <thead>
             <tr className="border-b border-line bg-surface">
