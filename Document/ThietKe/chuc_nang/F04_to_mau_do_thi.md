@@ -59,7 +59,7 @@ Gán cho mỗi môn một ca thi (màu) sao cho **hai môn có chung sinh viên 
 
 **Độ phức tạp:** cài đặt đơn giản (duyệt tìm max mỗi bước) $O(|V|^2 + |E|)$; đủ nhanh cho 150 môn. Để cập nhật $d_{sat}$ đúng, mỗi đỉnh giữ một `set` các màu kề.
 
-> **Cách phá hòa** (bậc trong đồ thị ban đầu, rồi thứ tự đầu vào) là đề xuất trong kế hoạch — Quân xác nhận và **ghi rõ trong comment code**, vì kết quả thay đổi theo cách phá hòa.
+> **Cách phá hòa** (bậc trong đồ thị ban đầu, rồi thứ tự đầu vào) đã được Quân xác nhận ngày 02/12/2026. Phải **ghi rõ trong comment code**, vì kết quả thay đổi theo cách phá hòa.
 
 ## 4. Ví dụ chạy tay (đồ thị 4 môn ở F02)
 
