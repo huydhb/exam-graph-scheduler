@@ -24,11 +24,11 @@ export default function GraphPage() {
     graph.current = instance;
     instance.on('tap', 'node', event => {
       const course = courses.find(item => item.id === event.target.id());
-      if (course) setSelection(`${course.id} — ${course.name}: ${course.studentCount} sinh viên.`);
+      if (course) setSelection(`${course.id} — ${course.name}: ${course.student_count} sinh viên.`);
     });
     instance.on('tap', 'edge', event => {
-      const data = event.target.data() as { source: string; target: string; sharedStudents: number };
-      setSelection(`${data.source} và ${data.target}: ${data.sharedStudents} sinh viên chung.`);
+      const data = event.target.data() as { source: string; target: string; weight: number };
+      setSelection(`${data.source} và ${data.target}: ${data.weight} sinh viên chung.`);
     });
     const observer = new ResizeObserver(() => { instance.resize(); instance.fit(undefined, 45); });
     observer.observe(container.current);
@@ -41,7 +41,7 @@ export default function GraphPage() {
     <div ref={container} className="graph-canvas" role="img" aria-label="Đồ thị mẫu 6 môn học, 8 cạnh. Danh sách xung đột tương đương nằm bên dưới." />
     <p className="graph-hint">Kéo đỉnh để đổi vị trí · Cuộn để phóng to</p>
     <details><summary>Danh sách xung đột dạng văn bản</summary><ul>{edges.map(edge =>
-      <li key={`${edge.source}-${edge.target}`}>{edge.source} — {edge.target}: {edge.sharedStudents} sinh viên chung</li>)}</ul></details>
+      <li key={`${edge.source}-${edge.target}`}>{edge.source} — {edge.target}: {edge.weight} sinh viên chung</li>)}</ul></details>
   </section><aside className="panel"><span className="eyebrow">CHI TIẾT ĐỒ THỊ</span><h2>Khám phá mô hình</h2>
     <p role="status">{selection}</p><hr /><h3>Quy ước</h3><p>Mỗi đỉnh là một môn học. Mỗi cạnh thể hiện hai môn có sinh viên chung.</p>
     <div className="notice">Các đỉnh đang chưa tô màu. Trình mô phỏng Welsh–Powell / DSATUR sẽ được ghép với log từ backend.</div>
