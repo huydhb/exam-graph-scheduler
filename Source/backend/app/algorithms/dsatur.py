@@ -74,13 +74,19 @@ def _smallest_free_color(used: set[int]) -> int:
 
 def _color_reason(graph: Graph, result: ColoringResult, v: str, c: int) -> str:
     """Giải thích vì sao các ca nhỏ hơn không dùng được và ca được gán."""
-    blockers = {}  # ca -> môn kề đầu tiên đang chiếm ca đó
+    blockers = {}  # ca nhỏ hơn c -> môn kề đầu tiên đang chiếm ca đó
+    has_colored_neighbor = False
     for u in graph.neighbors(v):
         if u in result.color:
-            blockers.setdefault(result.color[u], u)
+            has_colored_neighbor = True
+            if result.color[u] < c:
+                blockers.setdefault(result.color[u], u)
     if not blockers:
+        if has_colored_neighbor:
+            return f"Ca {c + 1} chưa bị môn kề nào chiếm. Gán Ca {c + 1}."
         return f"Chưa có môn kề nào có ca. Gán Ca {c + 1}."
-    parts = " và ".join(f"Ca {k + 1} ({u})" for k, u in sorted(blockers.items()))
+    items = [f"Ca {k + 1} ({u})" for k, u in sorted(blockers.items())]
+    parts = " và ".join(items) if len(items) <= 2 else ", ".join(items)
     taken = ", ".join(f"Ca {k + 1}" for k in sorted(blockers))
     return f"Kề {parts}. {taken} đã bị chiếm nên gán Ca {c + 1}."
 

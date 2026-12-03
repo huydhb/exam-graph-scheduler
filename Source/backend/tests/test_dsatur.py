@@ -96,6 +96,15 @@ class DsaturTests(unittest.TestCase):
         for neighbor in ("A", "B", "D"):
             self.assertNotEqual(r.color[neighbor], 0)
 
+    def test_color_reason_excludes_higher_fixed_slots(self):
+        steps = dsatur(example_graph(), fixed={"C": 2}).steps
+        step_a = next(s for s in steps if s["active_node"] == "A")
+        step_b = next(s for s in steps if s["active_node"] == "B")
+        self.assertIn("Ca 1 chưa bị môn kề nào chiếm. Gán Ca 1.", step_a["explanation"])
+        self.assertNotIn("Ca 3 đã bị chiếm", step_a["explanation"])
+        self.assertIn("Kề Ca 1 (A). Ca 1 đã bị chiếm nên gán Ca 2.", step_b["explanation"])
+        self.assertNotIn("Ca 3", step_b["explanation"])
+
     def test_conflicting_fixed_assignments_are_rejected(self):
         with self.assertRaises(ValueError):
             dsatur(example_graph(), fixed={"C": 1, "D": 1})
