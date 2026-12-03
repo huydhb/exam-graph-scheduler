@@ -2,15 +2,17 @@
 ``{"assignment": {"CTDL": 0, "LTDT": 1}, "k": 5}``; môn chưa xếp không có trong assignment.
 """
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
+
+ColorId = Annotated[int, Field(ge=0)]
 
 
 class AssignmentRequest(BaseModel):
     """Body chung của /api/validate, /api/hint, /api/practice/*."""
 
-    assignment: dict[str, int] = Field(default_factory=dict)  # subject_id -> color_id
+    assignment: dict[str, ColorId] = Field(default_factory=dict)  # subject_id -> color_id
     k: int | None = Field(default=None, gt=0)  # None → lấy max_slots từ cấu hình
 
 
@@ -29,7 +31,7 @@ class ValidationResult(BaseModel):
 
     conflicts: list[ConflictPair] = Field(default_factory=list)
     unassigned: list[str] = Field(default_factory=list)
-    heavy_students: int = 0  # số SV thi quá max_exams_per_day (ràng buộc mềm)
+    heavy_students: int = 0  # số SV thi từ max_exams_per_day môn trở lên trong ngày (ràng buộc mềm)
 
 
 class FeasibilityResult(BaseModel):

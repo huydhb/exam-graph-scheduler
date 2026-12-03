@@ -5,9 +5,9 @@ import unittest
 from pydantic import ValidationError
 
 from app.schemas import (
-    AlgorithmRun, Benchmark, ExamConfig, FeasibilityResult, GraphResponse, Hint,
-    ImportResult, LowerBound, MoveResponse, RandomOrders, Schedule, StudentSchedule,
-    ValidationResult,
+    AlgorithmRun, AssignmentRequest, Benchmark, ExamConfig, FeasibilityResult,
+    GraphResponse, Hint, ImportResult, LowerBound, MoveResponse, RandomOrders,
+    Schedule, StudentSchedule, ValidationResult,
 )
 
 
@@ -157,6 +157,8 @@ class SchemaContractTests(unittest.TestCase):
                 "start_date": "2026-12-14", "slots_per_day": 1,
                 "slot_times": [{"start": "07:30", "end": "09:30"}], "max_slots": 1,
                 "rooms": [{"room_id": "A", "capacity": 0}], "max_exams_per_day": 1})
+        with self.assertRaises(ValidationError):  # color_id trong assignment phải >= 0
+            AssignmentRequest.model_validate({"assignment": {"CTDL": -1}})
 
 
 if __name__ == "__main__":
