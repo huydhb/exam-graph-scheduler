@@ -84,13 +84,13 @@ export default function GraphInspector({
             {neighbors.length === 0 ? (
               <p className="text-[13px] text-ink-muted">Đỉnh cô lập — không trùng sinh viên với môn nào.</p>
             ) : (
-              <ul className="grid max-h-60 gap-1.5 overflow-y-auto pr-1">
+              <ul className="grid grid-cols-1 max-h-60 gap-1.5 overflow-y-auto pr-1">
                 {neighbors.map(({ node: neighbor, weight }) => (
-                  <li key={neighbor.id}>
+                  <li key={neighbor.id} className="min-w-0">
                     <button
                       type="button"
                       onClick={() => onSelectNode(neighbor.id)}
-                      className="flex w-full items-center justify-between gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-left text-[13px] transition-colors hover:border-primary hover:bg-primary-soft/50"
+                      className="flex w-full min-w-0 items-center justify-between gap-2 rounded-lg border border-line bg-surface px-3 py-2 text-left text-[13px] transition-colors hover:border-primary hover:bg-primary-soft/50"
                     >
                       <span className="min-w-0 truncate">
                         <span className="font-mono font-semibold text-ink">{neighbor.id}</span>{' '}
@@ -163,13 +163,13 @@ export default function GraphInspector({
         <h3 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-subtle">
           Thành phần liên thông ({components.length})
         </h3>
-        <ul className="grid max-h-64 gap-2 overflow-y-auto pr-1">
+        <ul className="grid grid-cols-1 max-h-64 gap-2 overflow-y-auto pr-1">
           {components.map((group, index) => (
-            <li key={group.join('-')}>
+            <li key={group.join('-')} className="min-w-0">
               <button
                 type="button"
                 onClick={() => onFocusCluster(group)}
-                className="w-full rounded-lg border border-line bg-surface px-3 py-2 text-left transition-colors hover:border-primary hover:bg-primary-soft/50"
+                className="w-full min-w-0 overflow-hidden rounded-lg border border-line bg-surface px-3 py-2 text-left transition-colors hover:border-primary hover:bg-primary-soft/50"
               >
                 <div className="flex items-center justify-between gap-2">
                   <strong className="text-[13px] font-semibold text-ink">Cụm {index + 1}</strong>

@@ -230,13 +230,13 @@ export function buildLayoutOptions(
   }
   return {
     name: 'cose',
-    animate,
-    animationDuration: animate ? 350 : 0,
+    // Chạy đồng bộ tránh lỗi RAF của CoseLayout gọi renderer.notify sau khi component unmount.
+    animate: false,
     fit: true,
     padding,
-    randomize: false,
-    componentSpacing: 70,
-    nodeOverlap: 16,
+    randomize: true,
+    componentSpacing: 45,
+    nodeOverlap: 20,
     nodeRepulsion: () => (isLarge ? 5500 : 10000),
     numIter: isLarge ? 250 : 600,
   };

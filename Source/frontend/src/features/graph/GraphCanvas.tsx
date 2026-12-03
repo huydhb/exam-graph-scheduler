@@ -92,6 +92,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
 
   const appliedStructureRef = useRef<string>('');
   const appliedLayoutRef = useRef<GraphLayout | null>(null);
+  const activeLayoutRef = useRef<cytoscape.Layouts | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -145,6 +146,8 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
     observer.observe(container);
 
     return () => {
+      activeLayoutRef.current?.stop();
+      cy.stop(true, false);
       observer.disconnect();
       cy.destroy();
       cyRef.current = null;
@@ -174,6 +177,18 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
     const layoutChanged = appliedLayoutRef.current !== layout;
     cy.style(buildGraphStyle(nodes.length, groupByComponent));
 
+    const runLayout = () => {
+      activeLayoutRef.current?.stop();
+      const instance = cy.layout(
+        buildLayoutOptions(layout, { animate: !reducedMotion, nodeCount: nodes.length }),
+      );
+      activeLayoutRef.current = instance;
+      instance.one('layoutstop', () => {
+        if (!cy.destroyed()) cy.fit(undefined, 36);
+      });
+      instance.run();
+    };
+
     if (structureChanged) {
       setTooltip(null);
       cy.batch(() => {
@@ -182,9 +197,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
       });
       appliedStructureRef.current = structureKey;
       appliedLayoutRef.current = layout;
-      if (nodes.length > 0) {
-        cy.layout(buildLayoutOptions(layout, { animate: !reducedMotion, nodeCount: nodes.length })).run();
-      }
+      if (nodes.length > 0) runLayout();
     } else {
       cy.batch(() => {
         cy.elements(':selected').unselect();
@@ -200,7 +213,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
       });
       if (layoutChanged && nodes.length > 0) {
         appliedLayoutRef.current = layout;
-        cy.layout(buildLayoutOptions(layout, { animate: !reducedMotion, nodeCount: nodes.length })).run();
+        runLayout();
       }
     }
   }, [
