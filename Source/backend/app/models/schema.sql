@@ -89,7 +89,7 @@ CREATE TABLE IF NOT EXISTS room_allocations (
     dataset_id    TEXT NOT NULL,
     subject_id    TEXT NOT NULL,
     color_id      INTEGER NOT NULL CHECK (color_id >= 0),
-    room_id       TEXT NOT NULL,
+    room_id       TEXT,                 -- NULL khi thiếu phòng cho sinh viên chưa có ghế (F05)
     student_count INTEGER NOT NULL CHECK (student_count >= 0),
     FOREIGN KEY (dataset_id, subject_id) REFERENCES subjects(dataset_id, subject_id) ON DELETE CASCADE,
     FOREIGN KEY (dataset_id, room_id) REFERENCES rooms(dataset_id, room_id) ON DELETE CASCADE,

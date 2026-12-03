@@ -66,6 +66,16 @@ class SchemaDdlTests(unittest.TestCase):
         with self.assertRaises(sqlite3.IntegrityError):
             self.db.execute(sql, ("B",))
 
+    def test_room_allocation_allows_null_room_for_shortage(self):
+        self.db.execute("INSERT INTO algorithm_runs (run_id,dataset_id,algorithm,colors_used,created_at)"
+                        " VALUES ('r','d1','dsatur',2,'t')")
+        sql = "INSERT INTO room_allocations (run_id,dataset_id,subject_id,color_id,room_id,student_count)" \
+              " VALUES ('r','d1',?,0,?,5)"
+        self.db.execute(sql, ("A", None))
+        self.db.execute(sql, ("B", None))
+        with self.assertRaises(sqlite3.IntegrityError):
+            self.db.execute(sql, ("A", "NO_SUCH_ROOM"))
+
     def test_app_state_single_row(self):
         self.db.execute("INSERT INTO app_state (id) VALUES (1)")
         with self.assertRaises(sqlite3.IntegrityError):
