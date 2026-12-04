@@ -1,4 +1,5 @@
 import type cytoscape from 'cytoscape';
+import type { GraphLayout } from './types';
 
 type ExtendedNodeStyle = cytoscape.Css.Node & {
   'underlay-shape'?: 'ellipse' | 'round-rectangle';
@@ -9,8 +10,13 @@ type ExtendedNodeStyle = cytoscape.Css.Node & {
 };
 
 /** Stylesheet Cytoscape theo quy ước F06, F03 (cụm), F07 (đỉnh đang xét), F09/F12 (vi phạm) và F13 (clique). */
-export function buildGraphStyle(nodeCount: number, groupByComponent: boolean): cytoscape.StylesheetStyle[] {
+export function buildGraphStyle(
+  nodeCount: number,
+  groupByComponent: boolean,
+  layout: GraphLayout = 'cose',
+): cytoscape.StylesheetStyle[] {
   const isLarge = nodeCount > 100;
+  const isGridSmall = layout === 'grid' && !isLarge;
   // Đường cong `haystack` không hỗ trợ compound parent node nên chuyển sang `straight` khi bật Xem theo cụm.
   const edgeCurveStyle = isLarge ? (groupByComponent ? 'straight' : 'haystack') : 'bezier';
 
@@ -40,7 +46,7 @@ export function buildGraphStyle(nodeCount: number, groupByComponent: boolean): c
       style: {
         label: 'data(label)',
         shape: 'roundrectangle',
-        padding: '18px',
+        padding: isGridSmall ? '64px' : '18px',
         'background-color': '#f8fafc',
         'background-opacity': 0.72,
         'border-width': 1.5,
@@ -51,7 +57,7 @@ export function buildGraphStyle(nodeCount: number, groupByComponent: boolean): c
         'font-weight': 600,
         'text-valign': 'top',
         'text-halign': 'center',
-        'text-margin-y': -6,
+        'text-margin-y': isGridSmall ? -10 : -6,
         'z-index': 1,
       },
     },
@@ -68,12 +74,26 @@ export function buildGraphStyle(nodeCount: number, groupByComponent: boolean): c
               'font-size': 10,
               color: '#65758c',
               'text-background-color': '#ffffff',
-              'text-background-opacity': 0.85,
+              'text-background-opacity': 0.94,
+              'text-background-shape': 'roundrectangle',
               'text-background-padding': '2px',
               ...(nodeCount > 20 ? { 'min-zoomed-font-size': 8 } : {}),
             }),
       },
     },
+    ...(isLarge
+      ? []
+      : [
+          {
+            selector: 'edge.grid-curved',
+            style: {
+              'curve-style': 'unbundled-bezier' as const,
+              'control-point-distances': 'data(curveOffset)',
+              'control-point-weights': 0.5,
+              'edge-distances': 'node-position' as const,
+            },
+          },
+        ]),
     {
       selector: 'node.dimmed',
       style: { opacity: 0.28 },
