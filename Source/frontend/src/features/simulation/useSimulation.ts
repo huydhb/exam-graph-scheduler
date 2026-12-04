@@ -58,13 +58,15 @@ export function useSimulation({
   initialAlgorithm = 'dsatur',
 }: UseSimulationOptions): UseSimulationResult {
   const [algorithm, setAlgorithmState] = useState<SimulationAlgorithm>(initialAlgorithm);
-  const [run, setRun] = useState<AlgorithmRun | null>(null);
+  const [runEntry, setRunEntry] = useState<{ datasetId: string; data: AlgorithmRun } | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [stepIndex, setStepIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState<PlaybackSpeed>(1);
   const [reloadTick, setReloadTick] = useState(0);
+
+  const run = runEntry && runEntry.datasetId === datasetId ? runEntry.data : null;
 
   useEffect(() => {
     if (!enabled) {
@@ -77,16 +79,17 @@ export function useSimulation({
     setStepIndex(0);
     setError(null);
     setLoading(true);
-    setRun(null);
+    setRunEntry(prev => (prev && prev.datasetId === datasetId ? prev : null));
 
     runColoringAlgorithm(algorithm, datasetId)
       .then(data => {
         if (cancelled) return;
-        setRun(data);
+        setRunEntry({ datasetId, data });
         setLoading(false);
       })
       .catch(reason => {
         if (cancelled) return;
+        setRunEntry(null);
         setError(reason instanceof Error ? reason.message : 'Không tải được nhật ký mô phỏng.');
         setLoading(false);
       });
@@ -120,12 +123,7 @@ export function useSimulation({
   }, [enabled, isPlaying, run, totalSteps, stepIndex, speed]);
 
   const setAlgorithm = useCallback((nextAlgorithm: SimulationAlgorithm) => {
-    setAlgorithmState(prev => {
-      if (prev === nextAlgorithm) return prev;
-      setIsPlaying(false);
-      setStepIndex(0);
-      return nextAlgorithm;
-    });
+    setAlgorithmState(nextAlgorithm);
   }, []);
 
   const play = useCallback(() => {

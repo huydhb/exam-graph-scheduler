@@ -129,11 +129,11 @@ export default function PlaybackControls({
             </label>
             <div className="w-20">
               <SelectInput
+                compact
                 id="sim-speed-select"
                 value={String(speed)}
                 disabled={disabled}
                 onChange={event => onSpeedChange(Number(event.target.value) as PlaybackSpeed)}
-                className="h-8 text-[13px]"
               >
                 {PLAYBACK_SPEEDS.map(item => (
                   <option key={item} value={item}>

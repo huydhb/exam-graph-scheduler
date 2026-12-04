@@ -18,11 +18,13 @@ import GraphLegend from './GraphLegend';
 import GraphMetricsBar from './GraphMetricsBar';
 import GraphToolbar from './GraphToolbar';
 import type {
+  ConflictEdge,
   GraphCanvasHandle,
   GraphLayout,
   GraphMetrics,
   GraphResponse,
   GraphSelection,
+  SubjectNode,
 } from './types';
 
 type GraphMode = 'explore' | 'simulate';
@@ -34,6 +36,8 @@ const GRAPH_TABS = [
 
 const TEXT_LIST_LIMIT = 100;
 const EMPTY_IDS: string[] = [];
+const EMPTY_NODES: SubjectNode[] = [];
+const EMPTY_EDGES: ConflictEdge[] = [];
 
 /**
  * Trang Đồ thị & Mô phỏng (/graph): kết hợp khám phá đồ thị xung đột (F02, F03, F06)
@@ -121,12 +125,20 @@ export default function GraphPage() {
     };
   }, [isF04Active, sim.run]);
 
+  const uncoloredGraphNodes = useMemo(
+    () => (graph ? graph.nodes.map(node => ({ ...node, color_id: null })) : EMPTY_NODES),
+    [graph],
+  );
+
   const hasColoredNodes = graph?.nodes.some(node => node.color_id !== null) ?? false;
   const displayMetrics = f04Summary?.metrics ?? graph?.metrics;
   const displayComponents = f04Summary?.components ?? graph?.components ?? [];
-  const displayNodes =
-    isSimulating && sim.stepState ? sim.stepState.nodes : (graph?.nodes ?? []);
-  const displayEdges = isSimulating && sim.run ? sim.run.edges : (graph?.edges ?? []);
+  const displayNodes = isSimulating
+    ? (sim.stepState?.nodes ?? (isF04Active ? EMPTY_NODES : uncoloredGraphNodes))
+    : (graph?.nodes ?? EMPTY_NODES);
+  const displayEdges = isSimulating
+    ? (sim.run?.edges ?? (isF04Active ? EMPTY_EDGES : (graph?.edges ?? EMPTY_EDGES)))
+    : (graph?.edges ?? EMPTY_EDGES);
   const activeShowColors = isSimulating ? true : showColors;
 
   const description = f04Summary
@@ -221,7 +233,7 @@ export default function GraphPage() {
                 </Alert>
               )}
 
-              <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_340px]">
+              <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_316px]">
                 <Panel
                   className="min-w-0"
                   title={isSimulating ? 'Đồ thị mô phỏng từng bước' : 'Đồ thị xung đột'}
