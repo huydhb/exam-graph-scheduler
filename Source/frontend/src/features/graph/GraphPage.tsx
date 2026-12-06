@@ -1,3 +1,4 @@
+import { HelpCircle } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useActiveDataset } from '../../components/layout/ActiveDatasetContext';
 import PageHeader from '../../components/layout/PageHeader';
@@ -17,6 +18,7 @@ import GraphInspector from './GraphInspector';
 import GraphLegend from './GraphLegend';
 import GraphMetricsBar from './GraphMetricsBar';
 import GraphToolbar from './GraphToolbar';
+import LowerBoundCard from './LowerBoundCard';
 import type {
   ConflictEdge,
   GraphCanvasHandle,
@@ -26,6 +28,7 @@ import type {
   GraphSelection,
   SubjectNode,
 } from './types';
+import { useLowerBound } from './useLowerBound';
 
 type GraphMode = 'explore' | 'simulate';
 
@@ -40,8 +43,8 @@ const EMPTY_NODES: SubjectNode[] = [];
 const EMPTY_EDGES: ConflictEdge[] = [];
 
 /**
- * Trang Đồ thị & Mô phỏng (/graph): kết hợp khám phá đồ thị xung đột (F02, F03, F06)
- * và phát lại thuật toán tô màu từng bước (F07) trên cùng một `<GraphCanvas />` để giữ nguyên bố cục.
+ * Trang Đồ thị & Mô phỏng (/graph): kết hợp khám phá đồ thị xung đột (F02, F03, F06),
+ * phát lại thuật toán tô màu từng bước (F07) và chứng minh cận dưới clique (F13) trên cùng một `<GraphCanvas />`.
  */
 export default function GraphPage() {
   const { dataset } = useActiveDataset();
@@ -86,11 +89,17 @@ export default function GraphPage() {
 
   const isSimulating = mode === 'simulate';
   const isF04Active = isSimulating && USE_MOCK && useF04Example;
-  const simulationDatasetId = isF04Active ? F04_EXAMPLE_DATASET_ID : dataset.id;
+  const activeDatasetId = isF04Active ? F04_EXAMPLE_DATASET_ID : dataset.id;
+  const hasGraphData = Boolean(graph && graph.nodes.length > 0);
 
   const sim = useSimulation({
-    datasetId: simulationDatasetId,
+    datasetId: activeDatasetId,
     enabled: isSimulating,
+  });
+
+  const lowerBound = useLowerBound({
+    datasetId: activeDatasetId,
+    enabled: hasGraphData,
   });
 
   const handleSelectNode = useCallback((nodeId: string) => {
@@ -111,6 +120,16 @@ export default function GraphPage() {
   const handleFocusCluster = useCallback((nodeIds: string[]) => {
     canvasRef.current?.focusNodes(nodeIds);
   }, []);
+
+  const handleSelectCliqueSubject = useCallback(
+    (subjectId: string) => {
+      if (!isSimulating) {
+        setSelection({ kind: 'node', id: subjectId });
+      }
+      canvasRef.current?.focusNodes([subjectId]);
+    },
+    [isSimulating],
+  );
 
   const f04Summary = useMemo<{ metrics: GraphMetrics; components: string[][] } | null>(() => {
     if (!isF04Active || !sim.run) return null;
@@ -152,7 +171,22 @@ export default function GraphPage() {
       <PageHeader
         title="Đồ thị & Mô phỏng"
         description={description}
-        actions={<ButtonLink to="/datasets">Đổi bộ dữ liệu</ButtonLink>}
+        actions={
+          <div className="flex flex-wrap items-center gap-2">
+            {hasGraphData && (
+              <Button
+                variant={lowerBound.isOpen ? 'primary' : 'secondary'}
+                aria-expanded={lowerBound.isOpen}
+                aria-controls="lower-bound-panel"
+                onClick={lowerBound.toggle}
+              >
+                <HelpCircle size={16} aria-hidden="true" />
+                Vì sao không thể ít ca hơn?
+              </Button>
+            )}
+            <ButtonLink to="/datasets">Đổi bộ dữ liệu</ButtonLink>
+          </div>
+        }
       />
 
       {error && (
@@ -233,6 +267,20 @@ export default function GraphPage() {
                 </Alert>
               )}
 
+              {lowerBound.isOpen && (
+                <LowerBoundCard
+                  data={lowerBound.data}
+                  nodes={displayNodes}
+                  edges={displayEdges}
+                  loading={lowerBound.loading}
+                  error={lowerBound.error}
+                  onRetry={lowerBound.retry}
+                  onFocusClique={handleFocusCluster}
+                  onSelectSubject={handleSelectCliqueSubject}
+                  onClose={lowerBound.close}
+                />
+              )}
+
               <div className="grid grid-cols-1 items-start gap-5 xl:grid-cols-[minmax(0,1fr)_316px]">
                 <Panel
                   className="min-w-0"
@@ -266,6 +314,7 @@ export default function GraphPage() {
                       highlightedEdges={
                         isSimulating ? (sim.stepState?.highlightedEdges ?? EMPTY_IDS) : EMPTY_IDS
                       }
+                      cliqueNodes={lowerBound.activeClique}
                       onSelectNode={isSimulating ? undefined : handleSelectNode}
                       onSelectEdge={isSimulating ? undefined : handleSelectEdge}
                       onClearSelection={isSimulating ? undefined : handleClearSelection}
@@ -292,7 +341,11 @@ export default function GraphPage() {
                       />
                     )}
 
-                    <GraphLegend nodes={displayNodes} showColors={activeShowColors} />
+                    <GraphLegend
+                      nodes={displayNodes}
+                      showColors={activeShowColors}
+                      cliqueSize={lowerBound.activeClique.length}
+                    />
 
                     {!isSimulating && (
                       <>
