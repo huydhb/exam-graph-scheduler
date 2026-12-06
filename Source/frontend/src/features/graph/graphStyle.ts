@@ -126,17 +126,40 @@ export function buildGraphStyle(
       selector: 'node.clique',
       style: {
         'border-color': '#152238',
-        'border-width': 4.5,
+        'border-width': 5,
+        'underlay-color': '#2563eb',
+        'underlay-padding': 6,
+        'underlay-opacity': 0.26,
+        'min-zoomed-font-size': 0,
+        opacity: 1,
         'z-index': 15,
-      },
+      } as ExtendedNodeStyle,
+    },
+    {
+      selector: 'node.clique:selected',
+      style: {
+        'border-color': '#174bb8',
+        'border-width': 5,
+        'underlay-color': '#2563eb',
+        'underlay-padding': 7,
+        'underlay-opacity': 0.36,
+        'z-index': 16,
+      } as ExtendedNodeStyle,
     },
     {
       selector: 'edge.clique',
       style: {
         'line-color': '#152238',
-        width: 3,
+        width: 3.5,
         opacity: 1,
-        'z-index': 12,
+        'z-index': 14,
+        ...(isLarge
+          ? {}
+          : {
+              color: '#152238',
+              'font-weight': 700,
+              'min-zoomed-font-size': 0,
+            }),
       },
     },
     {

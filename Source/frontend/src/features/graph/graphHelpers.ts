@@ -139,6 +139,7 @@ export function toCytoscapeElements(input: CytoscapeElementsInput): cytoscape.El
   const conflictSet = resolveEdgeSet(edges, conflictEdges);
   const selectedNeighbors = new Set<string>();
   const selectedIncidentEdges = new Set<string>();
+  const highlightedEndpoints = new Set<string>();
 
   if (selectedNodeId) {
     selectedNeighbors.add(selectedNodeId);
@@ -151,6 +152,17 @@ export function toCytoscapeElements(input: CytoscapeElementsInput): cytoscape.El
     }
   }
 
+  if (highlightedSet.size > 0) {
+    for (const edge of edges) {
+      if (highlightedSet.has(canonicalEdgeId(edge.source, edge.target))) {
+        highlightedEndpoints.add(edge.source);
+        highlightedEndpoints.add(edge.target);
+      }
+    }
+  }
+
+  const hasFocusFilter = Boolean(selectedNodeId) || cliqueSet.size > 0;
+
   for (const node of nodes) {
     const colorId = showColors ? node.color_id : null;
     const isColored = colorId !== null;
@@ -161,7 +173,12 @@ export function toCytoscapeElements(input: CytoscapeElementsInput): cytoscape.El
 
     if (node.id === activeNode) classes.push('active');
     if (cliqueSet.has(node.id)) classes.push('clique');
-    if (selectedNodeId && !selectedNeighbors.has(node.id) && node.id !== activeNode && !cliqueSet.has(node.id)) {
+    const isFocusedNode =
+      node.id === activeNode ||
+      cliqueSet.has(node.id) ||
+      selectedNeighbors.has(node.id) ||
+      highlightedEndpoints.has(node.id);
+    if (hasFocusFilter && !isFocusedNode) {
       classes.push('dimmed');
     }
 
@@ -191,10 +208,11 @@ export function toCytoscapeElements(input: CytoscapeElementsInput): cytoscape.El
     const id = canonicalEdgeId(edge.source, edge.target);
     const classes: string[] = [];
     const inClique = cliqueSet.has(edge.source) && cliqueSet.has(edge.target);
-    if (highlightedSet.has(id) || selectedIncidentEdges.has(id)) classes.push('highlighted');
+    const isHighlighted = highlightedSet.has(id) || selectedIncidentEdges.has(id);
+    if (isHighlighted) classes.push('highlighted');
     if (inClique) classes.push('clique');
     if (conflictSet.has(id)) classes.push('conflict');
-    if (selectedNodeId && !selectedIncidentEdges.has(id) && !conflictSet.has(id) && !inClique) {
+    if (hasFocusFilter && !isHighlighted && !inClique && !conflictSet.has(id)) {
       classes.push('dimmed');
     }
 
