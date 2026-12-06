@@ -81,6 +81,20 @@ def get_schedule(
                 )
             )
 
+    if by_color:
+        max_assigned = max(by_color)
+        if len(by_color) > config.max_slots or max_assigned >= config.max_slots:
+            warnings.append(
+                ScheduleWarning(
+                    color_id=max_assigned,
+                    shortage=None,
+                    message=(
+                        f"Lịch thi đang dùng {len(by_color)} ca (tới Ca {max_assigned + 1}), "
+                        f"vượt giới hạn tối đa K = {config.max_slots} ca."
+                    ),
+                )
+            )
+
     heavy = find_heavy_students(
         enrollments,
         coloring,
@@ -102,6 +116,7 @@ def reallocate_rooms(
     *,
     dataset_id: str | None = None,
     run_id: str | None = None,
+    commit: bool = True,
 ) -> Schedule:
     """Chạy lại phân phòng FFD cho lịch hiện hành với danh sách phòng đang bật ở F11."""
     ds_id, run_row = resolve_run_row(conn, dataset_id=dataset_id, run_id=run_id)
@@ -118,4 +133,6 @@ def reallocate_rooms(
         active_rooms, coloring, group_students_by_subject(enrollments), subjects_order
     )
     run_repo.save_room_allocations(conn, run_id=rid, dataset_id=ds_id, slot_allocations=slot_allocs)
+    if commit:
+        conn.commit()
     return get_schedule(conn, dataset_id=ds_id, run_id=rid)

@@ -14,18 +14,26 @@ from app.repositories.dataset_repo import dataset_exists, get_active_state, save
 
 def ensure_default_datasets(conn: sqlite3.Connection) -> None:
     """Đảm bảo 4 bộ mẫu cố định (small, medium, large, counterexample) luôn sẵn sàng trong SQLite."""
+    changed = False
     if not dataset_exists(conn, "small"):
         _seed_small(conn)
+        changed = True
     if not dataset_exists(conn, "medium"):
         _seed_clustered(conn, "medium", "Bộ Vừa", n_subjects=40, n_students=800, n_rooms=16, max_slots=12, seed=2026)
+        changed = True
     if not dataset_exists(conn, "large"):
         _seed_clustered(conn, "large", "Bộ Lớn", n_subjects=150, n_students=3000, n_rooms=45, max_slots=24, seed=2027)
+        changed = True
     if not dataset_exists(conn, "counterexample"):
         _seed_crown_trap(conn)
+        changed = True
 
     active_ds, _ = get_active_state(conn)
     if active_ds is None or not dataset_exists(conn, active_ds):
         set_active_dataset(conn, "small")
+        changed = True
+    if changed:
+        conn.commit()
 
 
 def _seed_small(conn: sqlite3.Connection) -> None:

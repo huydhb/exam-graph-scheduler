@@ -1,8 +1,10 @@
 """Kiểm thử tích hợp cho T8: SQLite repositories + REST API lõi (/datasets, /config, /graph, /runs, /schedule)."""
 
 import os
+import sqlite3
 import tempfile
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from fastapi.testclient import TestClient
@@ -121,6 +123,92 @@ class CoreApiIntegrationTests(unittest.TestCase):
         updated = realloc.json()
         self.assertEqual(updated["slots"][0]["start"], "07:00")
         self.assertGreater(len(updated["warnings"]), 0)
+
+    def test_concurrent_requests_work_across_fastapi_threadpool_with_wal(self) -> None:
+        endpoints = [
+            "/api/datasets/samples",
+            "/api/graph?dataset_id=small",
+            "/api/config?dataset_id=small",
+            "/api/schedule?dataset_id=small",
+        ] * 3
+
+        def fetch(url: str) -> int:
+            with TestClient(app) as local_client:
+                return local_client.get(url).status_code
+
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            statuses = list(pool.map(fetch, endpoints))
+        self.assertEqual(statuses, [200] * len(endpoints))
+
+        conn = sqlite3.connect(os.environ["EXAMGRAPH_DB_PATH"])
+        try:
+            mode = conn.execute("PRAGMA journal_mode").fetchone()[0]
+        finally:
+            conn.close()
+        self.assertEqual(mode.lower(), "wal")
+
+    def test_write_endpoints_commit_before_returning_http_200(self) -> None:
+        run_res = self.client.post("/api/runs", json={"algorithm": "dsatur", "dataset_id": "small"})
+        self.assertEqual(run_res.status_code, 200)
+        run_id = run_res.json()["run_id"]
+
+        # Mở kết nối độc lập ngay sau HTTP 200 phải thấy ngay dữ liệu đã commit.
+        conn = sqlite3.connect(os.environ["EXAMGRAPH_DB_PATH"])
+        try:
+            found = conn.execute(
+                "SELECT run_id FROM algorithm_runs WHERE run_id = ?", (run_id,)
+            ).fetchone()
+        finally:
+            conn.close()
+        self.assertIsNotNone(found)
+
+        sched_res = self.client.get(f"/api/schedule?run_id={run_id}")
+        self.assertEqual(sched_res.status_code, 200)
+        self.assertGreater(len(sched_res.json()["slots"]), 0)
+
+    def test_deleting_or_shrinking_rooms_preserves_all_subjects_and_updates_schedule(self) -> None:
+        run = self.client.post("/api/runs", json={"algorithm": "dsatur", "dataset_id": "small"}).json()
+        first_run_id = run["run_id"]
+        # Tạo thêm 1 lần chạy cũ khác để kiểm chứng lần chạy lịch sử không bị mất môn khi xóa phòng.
+        self.client.post("/api/runs", json={"algorithm": "welsh_powell", "dataset_id": "small"})
+
+        # Xóa phòng B202 khỏi cấu hình -> cả lần chạy hiện hành lẫn lần chạy trước đó đều phải giữ đủ 10 môn.
+        cfg = self.client.get("/api/config?dataset_id=small").json()
+        cfg["rooms"] = [r for r in cfg["rooms"] if r["room_id"] != "B202"]
+        self.assertEqual(self.client.put("/api/config?dataset_id=small", json=cfg).status_code, 200)
+
+        for url in ("/api/schedule?dataset_id=small", f"/api/schedule?run_id={first_run_id}"):
+            sched = self.client.get(url).json()
+            subjects_in_sched = {
+                a["subject_id"] for slot in sched["slots"] for a in slot["allocations"]
+            }
+            self.assertEqual(len(subjects_in_sched), 10)
+
+        # Giảm sức chứa mọi phòng còn lại xuống 1 chỗ -> GET /api/schedule phải lập tức tuân thủ sức chứa và báo thiếu chỗ.
+        for r in cfg["rooms"]:
+            r["capacity"] = 1
+        self.assertEqual(self.client.put("/api/config?dataset_id=small", json=cfg).status_code, 200)
+
+        shrunk = self.client.get("/api/schedule?dataset_id=small").json()
+        for slot in shrunk["slots"]:
+            for alloc in slot["allocations"]:
+                if alloc["room_id"] is not None:
+                    self.assertLessEqual(alloc["student_count"], 1)
+        self.assertTrue(any(w["shortage"] and w["shortage"] > 0 for w in shrunk["warnings"]))
+
+    def test_exceeding_max_slots_marks_run_invalid_and_adds_schedule_warning(self) -> None:
+        cfg = self.client.get("/api/config?dataset_id=small").json()
+        cfg["max_slots"] = 1
+        cfg["fixed_assignments"] = []
+        self.assertEqual(self.client.put("/api/config?dataset_id=small", json=cfg).status_code, 200)
+
+        for algo in ("dsatur", "welsh_powell"):
+            run = self.client.post("/api/runs", json={"algorithm": algo, "dataset_id": "small"}).json()
+            self.assertGreater(run["metrics"]["colors_used"], 1)
+            self.assertFalse(run["metrics"]["is_valid"])
+
+        sched = self.client.get("/api/schedule?dataset_id=small").json()
+        self.assertTrue(any("K = 1" in w["message"] for w in sched["warnings"]))
 
 
 if __name__ == "__main__":

@@ -42,4 +42,5 @@ def activate_dataset(conn: sqlite3.Connection, dataset_id: str) -> dict[str, str
     if not dataset_repo.dataset_exists(conn, dataset_id):
         raise NotFoundError(f"Không tìm thấy bộ dữ liệu '{dataset_id}'.")
     dataset_repo.set_active_dataset(conn, dataset_id)
+    conn.commit()
     return {"active_dataset_id": dataset_id}

@@ -21,8 +21,24 @@ def update_config(
     conn: sqlite3.Connection, config: ExamConfig, dataset_id: str | None = None
 ) -> ExamConfig:
     ds_id = resolve_dataset_id(conn, dataset_id)
+    prev_config = config_repo.get_exam_config(conn, ds_id)
     _validate_exam_config(conn, ds_id, config)
-    return config_repo.save_exam_config(conn, ds_id, config)
+    saved = config_repo.save_exam_config(conn, ds_id, config)
+
+    # Nếu danh sách/sức chứa/trạng thái bật phòng thay đổi và đã có lịch hiện hành,
+    # tự động phân phòng lại để GET /api/schedule không hiển thị số liệu vượt sức chứa cũ.
+    prev_rooms = [(r.room_id.strip(), r.capacity, r.active) for r in prev_config.rooms]
+    next_rooms = [(r.room_id.strip(), r.capacity, r.active) for r in saved.rooms]
+    if prev_rooms != next_rooms:
+        from app.services.common import resolve_run_row
+        from app.services.schedule_service import reallocate_rooms
+
+        _, run_row = resolve_run_row(conn, dataset_id=ds_id)
+        if run_row is not None:
+            reallocate_rooms(conn, dataset_id=ds_id, run_id=run_row["run_id"], commit=False)
+
+    conn.commit()
+    return saved
 
 
 def _validate_exam_config(conn: sqlite3.Connection, dataset_id: str, config: ExamConfig) -> None:

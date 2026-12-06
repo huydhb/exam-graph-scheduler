@@ -42,7 +42,11 @@ def execute_coloring_run(
 
     conflicts = find_coloring_conflicts(graph, coloring.color)
     unassigned = find_unassigned_subjects(graph, coloring.color)
-    is_valid = len(conflicts) == 0 and len(unassigned) == 0
+    exceeds_max_slots = (
+        coloring.colors_used > config.max_slots
+        or any(cid >= config.max_slots for cid in coloring.color.values())
+    )
+    is_valid = len(conflicts) == 0 and len(unassigned) == 0 and not exceeds_max_slots
 
     active_rooms = config_repo.load_active_rooms(conn, ds_id)
     students_of = group_students_by_subject(enrollments)
@@ -60,6 +64,7 @@ def execute_coloring_run(
         slot_allocations=slot_allocs,
     )
     dataset_repo.set_active_run(conn, ds_id, run_id)
+    conn.commit()
 
     rooms_by_subject: dict[str, list[str]] = {}
     for slot in slot_allocs:

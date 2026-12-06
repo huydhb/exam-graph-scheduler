@@ -67,14 +67,25 @@ def save_exam_config(conn: sqlite3.Connection, dataset_id: str, config: ExamConf
         ),
     )
 
+    # Gỡ liên kết room_id trên các phân phòng cũ trước khi xóa phòng để KHÔNG kích hoạt ON DELETE CASCADE
+    # làm mất môn thi và chỗ ngồi sinh viên ở các lần chạy trước đó.
     keep_ids = [r.room_id.strip() for r in config.rooms]
     if keep_ids:
         placeholders = ",".join("?" for _ in keep_ids)
+        conn.execute(
+            f"UPDATE room_allocations SET room_id = NULL "
+            f"WHERE dataset_id = ? AND room_id IS NOT NULL AND room_id NOT IN ({placeholders})",
+            [dataset_id, *keep_ids],
+        )
         conn.execute(
             f"DELETE FROM rooms WHERE dataset_id = ? AND room_id NOT IN ({placeholders})",
             [dataset_id, *keep_ids],
         )
     else:
+        conn.execute(
+            "UPDATE room_allocations SET room_id = NULL WHERE dataset_id = ? AND room_id IS NOT NULL",
+            (dataset_id,),
+        )
         conn.execute("DELETE FROM rooms WHERE dataset_id = ?", (dataset_id,))
 
     for r in config.rooms:
