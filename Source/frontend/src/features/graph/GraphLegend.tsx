@@ -5,10 +5,11 @@ import type { SubjectNode } from './types';
 interface GraphLegendProps {
   nodes: readonly SubjectNode[];
   showColors: boolean;
+  cliqueSize?: number;
 }
 
-/** Chú giải màu ca luôn đi kèm nhãn "Ca n" và quy ước kích thước đỉnh/cạnh (F06). */
-export default function GraphLegend({ nodes, showColors }: GraphLegendProps) {
+/** Chú giải màu ca luôn đi kèm nhãn "Ca n", dấu hiệu clique (F13) và quy ước kích thước đỉnh/cạnh (F06). */
+export default function GraphLegend({ nodes, showColors, cliqueSize = 0 }: GraphLegendProps) {
   const usedColors = showColors ? collectUsedColors(nodes) : [];
   const hasUncolored = !showColors || nodes.some(node => node.color_id === null);
   const isLarge = nodes.length > LARGE_GRAPH_THRESHOLD;
@@ -34,6 +35,15 @@ export default function GraphLegend({ nodes, showColors }: GraphLegendProps) {
               aria-hidden="true"
             />
             Chưa tô
+          </span>
+        )}
+        {cliqueSize > 0 && (
+          <span className="inline-flex items-center gap-1.5 font-semibold text-ink">
+            <span
+              className="size-3 rounded-full border-2 border-ink bg-white ring-2 ring-primary/30"
+              aria-hidden="true"
+            />
+            Clique (ω = {cliqueSize})
           </span>
         )}
       </div>

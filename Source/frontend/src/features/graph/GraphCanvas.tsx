@@ -149,15 +149,31 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
     cy.on('pan zoom', () => setTooltip(null));
 
     let prevWidth = container.clientWidth;
+    let resizeRafId = 0;
+    let pendingFit = false;
     const observer = new ResizeObserver(() => {
-      cy.resize();
       const nextWidth = container.clientWidth;
-      if (prevWidth === 0 && nextWidth > 0) cy.fit(undefined, 36);
+      if (nextWidth > 0 && nextWidth !== prevWidth) {
+        pendingFit = true;
+      }
       prevWidth = nextWidth;
+      window.cancelAnimationFrame(resizeRafId);
+      resizeRafId = window.requestAnimationFrame(() => {
+        if (cy.destroyed()) return;
+        const shouldFit = pendingFit;
+        pendingFit = false;
+        cy.resize();
+        if (shouldFit && cy.elements().length > 0) {
+          cy.stop(true, false);
+          cy.fit(undefined, 36);
+        }
+        cy.forceRender();
+      });
     });
     observer.observe(container);
 
     return () => {
+      window.cancelAnimationFrame(resizeRafId);
       activeLayoutRef.current?.stop();
       cy.stop(true, false);
       observer.disconnect();
@@ -300,6 +316,8 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
     const stepZoom = (factor: number) => {
       const cy = cyRef.current;
       if (!cy) return;
+      cy.stop(true, false);
+      cy.resize();
       const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, cy.zoom() * factor));
       const renderedPosition = { x: cy.width() / 2, y: cy.height() / 2 };
       if (reducedMotion) {
@@ -313,6 +331,8 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
       fit: () => {
         const cy = cyRef.current;
         if (!cy) return;
+        cy.stop(true, false);
+        cy.resize();
         if (reducedMotion || nodes.length > 100) {
           cy.fit(undefined, 36);
         } else {
@@ -327,10 +347,12 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
         const idSet = new Set(nodeIds);
         const collection = cy.nodes().filter(node => idSet.has(node.id()));
         if (collection.length === 0) return;
+        cy.stop(true, false);
+        cy.resize();
         if (reducedMotion || nodes.length > 100) {
-          cy.fit(collection, 48);
+          cy.fit(collection, 64);
         } else {
-          cy.animate({ fit: { eles: collection, padding: 48 } }, { duration: 260 });
+          cy.animate({ fit: { eles: collection, padding: 64 } }, { duration: 260 });
         }
       },
       highlightConflict: (edgeIds: string[]) => setImperativeConflicts(edgeIds),
