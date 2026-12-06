@@ -1,0 +1,2064 @@
+mssv,ho_ten,ma_mon,ten_mon
+SV0241,Dương Thị Giang,DC01,Giải tích 1
+SV0104,Hồ Hải Giang,DC02,Giải tích 2
+SV0010,Phạm Anh Châu,DC03,Đại số tuyến tính
+SV0004,Lý Thị Đạt,DC04,Xác suất thống kê
+SV0006,Ngô Anh Sơn,DC05,Triết học Mác - Lênin
+SV0026,Võ Khánh Uyên,CNTT01,Nhập môn lập trình
+SV0002,Đỗ Đức Hiếu,TOAN01,Giải tích hàm
+SV0013,Hồ Thanh Nhi,VLY01,Cơ học đại cương
+SV0009,Dương Khánh Trúc,HOA01,Hóa đại cương 1
+SV0010,Phạm Anh Châu,ANH01,Nghe nói 1
+SV0001,Nguyễn Thanh An,CNTT02,Cấu trúc dữ liệu
+SV0027,Đỗ Khánh Khánh,TOAN02,Đại số đại cương
+SV0008,Vũ Gia An,VLY02,Nhiệt học
+SV0014,Trần Văn Tú,HOA02,Hóa đại cương 2
+SV0020,Lê Thành Quân,ANH02,Nghe nói 2
+SV0021,Ngô Thành Nhi,CNTT03,Lý thuyết đồ thị
+SV0002,Đỗ Đức Hiếu,TOAN03,Số học thuật toán
+SV0008,Vũ Gia An,VLY03,Điện từ học
+SV0019,Ngô Phương Thảo,HOA03,Hóa vô cơ 1
+SV0020,Lê Thành Quân,ANH03,Đọc viết 1
+SV0011,Đặng Thành Tâm,CNTT04,Cơ sở dữ liệu
+SV0002,Đỗ Đức Hiếu,TOAN04,Phương trình vi phân
+SV0003,Đỗ Phương Long,VLY04,Quang học
+SV0009,Dương Khánh Trúc,HOA04,Hóa vô cơ 2
+SV0005,Ngô Minh Long,ANH04,Đọc viết 2
+SV0006,Ngô Anh Sơn,CNTT05,Hệ điều hành
+SV0047,Võ Thanh Nhật,TOAN05,Toán rời rạc nâng cao
+SV0003,Đỗ Phương Long,VLY05,Vật lý nguyên tử
+SV0004,Lý Thị Đạt,HOA05,Hóa hữu cơ 1
+SV0060,Ngô Hải An,ANH05,Ngữ âm thực hành
+SV0001,Nguyễn Thanh An,CNTT06,Mạng máy tính
+SV0007,Lê Phương Ngân,TOAN06,Quy hoạch tuyến tính
+SV0008,Vũ Gia An,VLY06,Cơ học lượng tử
+SV0009,Dương Khánh Trúc,HOA06,Hóa hữu cơ 2
+SV0005,Ngô Minh Long,ANH06,Ngữ pháp nâng cao
+SV0006,Ngô Anh Sơn,CNTT07,Lập trình hướng đối tượng
+SV0017,Võ Thành Quỳnh,TOAN07,Giải tích số
+SV0013,Hồ Thanh Nhi,VLY07,Vật lý chất rắn
+SV0004,Lý Thị Đạt,HOA07,Hóa phân tích 1
+SV0010,Phạm Anh Châu,ANH07,Dẫn luận ngôn ngữ học
+SV0006,Ngô Anh Sơn,CNTT06,Mạng máy tính
+SV0007,Lê Phương Ngân,TOAN03,Số học thuật toán
+SV0011,Đặng Thành Tâm,CNTT07,Lập trình hướng đối tượng
+SV0011,Đặng Thành Tâm,CNTT02,Cấu trúc dữ liệu
+SV0012,Dương Thành Nam,TOAN06,Quy hoạch tuyến tính
+SV0012,Dương Thành Nam,TOAN04,Phương trình vi phân
+SV0013,Hồ Thanh Nhi,VLY05,Vật lý nguyên tử
+SV0014,Trần Văn Tú,HOA06,Hóa hữu cơ 2
+SV0014,Trần Văn Tú,HOA07,Hóa phân tích 1
+SV0015,Nguyễn Quốc Vinh,ANH07,Dẫn luận ngôn ngữ học
+SV0015,Nguyễn Quốc Vinh,ANH04,Đọc viết 2
+SV0016,Võ Bảo Tâm,CNTT05,Hệ điều hành
+SV0016,Võ Bảo Tâm,CNTT04,Cơ sở dữ liệu
+SV0017,Võ Thành Quỳnh,TOAN04,Phương trình vi phân
+SV0018,Hoàng Phương Tú,VLY06,Cơ học lượng tử
+SV0018,Hoàng Phương Tú,VLY02,Nhiệt học
+SV0018,Hoàng Phương Tú,VLY07,Vật lý chất rắn
+SV0019,Ngô Phương Thảo,HOA05,Hóa hữu cơ 1
+SV0020,Lê Thành Quân,ANH07,Dẫn luận ngôn ngữ học
+SV0021,Ngô Thành Nhi,CNTT04,Cơ sở dữ liệu
+SV0021,Ngô Thành Nhi,CNTT07,Lập trình hướng đối tượng
+SV0022,Đỗ Khánh Quân,TOAN01,Giải tích hàm
+SV0022,Đỗ Khánh Quân,TOAN06,Quy hoạch tuyến tính
+SV0023,Dương Gia Đạt,VLY02,Nhiệt học
+SV0023,Dương Gia Đạt,VLY06,Cơ học lượng tử
+SV0023,Dương Gia Đạt,VLY05,Vật lý nguyên tử
+SV0024,Đỗ Minh Phong,HOA06,Hóa hữu cơ 2
+SV0024,Đỗ Minh Phong,HOA07,Hóa phân tích 1
+SV0025,Dương Khánh Long,ANH04,Đọc viết 2
+SV0025,Dương Khánh Long,ANH07,Dẫn luận ngôn ngữ học
+SV0026,Võ Khánh Uyên,CNTT02,Cấu trúc dữ liệu
+SV0026,Võ Khánh Uyên,CNTT06,Mạng máy tính
+SV0027,Đỗ Khánh Khánh,TOAN04,Phương trình vi phân
+SV0027,Đỗ Khánh Khánh,TOAN03,Số học thuật toán
+SV0028,Trần Quốc Long,VLY07,Vật lý chất rắn
+SV0028,Trần Quốc Long,VLY05,Vật lý nguyên tử
+SV0028,Trần Quốc Long,VLY01,Cơ học đại cương
+SV0029,Phạm Hải Ngân,HOA05,Hóa hữu cơ 1
+SV0029,Phạm Hải Ngân,HOA04,Hóa vô cơ 2
+SV0029,Phạm Hải Ngân,HOA02,Hóa đại cương 2
+SV0030,Phan Văn Nhi,ANH03,Đọc viết 1
+SV0030,Phan Văn Nhi,ANH06,Ngữ pháp nâng cao
+SV0031,Hồ Phương Uyên,CNTT01,Nhập môn lập trình
+SV0031,Hồ Phương Uyên,CNTT06,Mạng máy tính
+SV0032,Hoàng Tuấn Nhi,TOAN06,Quy hoạch tuyến tính
+SV0032,Hoàng Tuấn Nhi,TOAN03,Số học thuật toán
+SV0032,Hoàng Tuấn Nhi,TOAN01,Giải tích hàm
+SV0033,Ngô Phương An,VLY06,Cơ học lượng tử
+SV0033,Ngô Phương An,VLY04,Quang học
+SV0034,Đặng Minh Tú,HOA02,Hóa đại cương 2
+SV0034,Đặng Minh Tú,HOA04,Hóa vô cơ 2
+SV0034,Đặng Minh Tú,HOA07,Hóa phân tích 1
+SV0035,Võ Thành Dũng,ANH07,Dẫn luận ngôn ngữ học
+SV0035,Võ Thành Dũng,ANH03,Đọc viết 1
+SV0036,Trần Minh Khánh,CNTT07,Lập trình hướng đối tượng
+SV0036,Trần Minh Khánh,CNTT06,Mạng máy tính
+SV0037,Lê Phương Dũng,TOAN06,Quy hoạch tuyến tính
+SV0037,Lê Phương Dũng,TOAN02,Đại số đại cương
+SV0037,Lê Phương Dũng,DC03,Đại số tuyến tính
+SV0038,Nguyễn Hải Nhi,VLY01,Cơ học đại cương
+SV0038,Nguyễn Hải Nhi,VLY02,Nhiệt học
+SV0038,Nguyễn Hải Nhi,VLY06,Cơ học lượng tử
+SV0039,Đặng Tuấn Thịnh,HOA06,Hóa hữu cơ 2
+SV0039,Đặng Tuấn Thịnh,HOA02,Hóa đại cương 2
+SV0040,Hoàng Thành Bình,ANH01,Nghe nói 1
+SV0040,Hoàng Thành Bình,ANH04,Đọc viết 2
+SV0040,Hoàng Thành Bình,VLY02,Nhiệt học
+SV0041,Nguyễn Quốc Bình,CNTT04,Cơ sở dữ liệu
+SV0041,Nguyễn Quốc Bình,CNTT02,Cấu trúc dữ liệu
+SV0041,Nguyễn Quốc Bình,CNTT01,Nhập môn lập trình
+SV0042,Vũ Minh Phúc,TOAN02,Đại số đại cương
+SV0042,Vũ Minh Phúc,TOAN01,Giải tích hàm
+SV0043,Đặng Hoàng Mai,VLY04,Quang học
+SV0043,Đặng Hoàng Mai,VLY01,Cơ học đại cương
+SV0043,Đặng Hoàng Mai,VLY05,Vật lý nguyên tử
+SV0044,Đặng Thanh Hà,HOA02,Hóa đại cương 2
+SV0044,Đặng Thanh Hà,HOA05,Hóa hữu cơ 1
+SV0044,Đặng Thanh Hà,HOA03,Hóa vô cơ 1
+SV0045,Vũ Anh Uyên,ANH07,Dẫn luận ngôn ngữ học
+SV0045,Vũ Anh Uyên,ANH04,Đọc viết 2
+SV0045,Vũ Anh Uyên,ANH01,Nghe nói 1
+SV0046,Vũ Hoàng Trúc,CNTT01,Nhập môn lập trình
+SV0046,Vũ Hoàng Trúc,CNTT05,Hệ điều hành
+SV0046,Vũ Hoàng Trúc,CNTT07,Lập trình hướng đối tượng
+SV0047,Võ Thanh Nhật,TOAN02,Đại số đại cương
+SV0047,Võ Thanh Nhật,TOAN06,Quy hoạch tuyến tính
+SV0048,Võ Khánh Quỳnh,VLY01,Cơ học đại cương
+SV0048,Võ Khánh Quỳnh,VLY06,Cơ học lượng tử
+SV0049,Hoàng Gia Giang,HOA06,Hóa hữu cơ 2
+SV0049,Hoàng Gia Giang,HOA01,Hóa đại cương 1
+SV0049,Hoàng Gia Giang,HOA04,Hóa vô cơ 2
+SV0050,Hoàng Anh Giang,ANH03,Đọc viết 1
+SV0050,Hoàng Anh Giang,ANH01,Nghe nói 1
+SV0050,Hoàng Anh Giang,ANH07,Dẫn luận ngôn ngữ học
+SV0051,Hồ Quốc Quỳnh,CNTT02,Cấu trúc dữ liệu
+SV0051,Hồ Quốc Quỳnh,CNTT05,Hệ điều hành
+SV0052,Phạm Gia Đạt,TOAN06,Quy hoạch tuyến tính
+SV0052,Phạm Gia Đạt,TOAN03,Số học thuật toán
+SV0052,Phạm Gia Đạt,TOAN07,Giải tích số
+SV0053,Hoàng Tuấn Mai,VLY02,Nhiệt học
+SV0053,Hoàng Tuấn Mai,VLY07,Vật lý chất rắn
+SV0054,Lý Hải Giang,HOA04,Hóa vô cơ 2
+SV0054,Lý Hải Giang,HOA02,Hóa đại cương 2
+SV0055,Ngô Anh Tâm,ANH07,Dẫn luận ngôn ngữ học
+SV0055,Ngô Anh Tâm,ANH02,Nghe nói 2
+SV0055,Ngô Anh Tâm,ANH04,Đọc viết 2
+SV0056,Bùi Minh Ngân,CNTT07,Lập trình hướng đối tượng
+SV0056,Bùi Minh Ngân,CNTT04,Cơ sở dữ liệu
+SV0056,Bùi Minh Ngân,CNTT03,Lý thuyết đồ thị
+SV0057,Dương Thị Quân,TOAN04,Phương trình vi phân
+SV0057,Dương Thị Quân,TOAN07,Giải tích số
+SV0058,Đặng Thị Nhật,VLY03,Điện từ học
+SV0058,Đặng Thị Nhật,VLY02,Nhiệt học
+SV0059,Hoàng Tuấn Khoa,HOA03,Hóa vô cơ 1
+SV0059,Hoàng Tuấn Khoa,HOA02,Hóa đại cương 2
+SV0060,Ngô Hải An,ANH07,Dẫn luận ngôn ngữ học
+SV0060,Ngô Hải An,ANH06,Ngữ pháp nâng cao
+SV0061,Ngô Minh Hiếu,CNTT04,Cơ sở dữ liệu
+SV0061,Ngô Minh Hiếu,CNTT02,Cấu trúc dữ liệu
+SV0061,Ngô Minh Hiếu,CNTT05,Hệ điều hành
+SV0062,Đỗ Thành Ngân,TOAN05,Toán rời rạc nâng cao
+SV0062,Đỗ Thành Ngân,TOAN01,Giải tích hàm
+SV0063,Đặng Ngọc Nam,VLY05,Vật lý nguyên tử
+SV0063,Đặng Ngọc Nam,VLY02,Nhiệt học
+SV0064,Hồ Thanh Huy,HOA07,Hóa phân tích 1
+SV0064,Hồ Thanh Huy,HOA06,Hóa hữu cơ 2
+SV0064,Hồ Thanh Huy,HOA05,Hóa hữu cơ 1
+SV0065,Hồ Anh Trang,ANH03,Đọc viết 1
+SV0065,Hồ Anh Trang,ANH04,Đọc viết 2
+SV0065,Hồ Anh Trang,ANH05,Ngữ âm thực hành
+SV0066,Lê Thành Khoa,CNTT04,Cơ sở dữ liệu
+SV0066,Lê Thành Khoa,CNTT05,Hệ điều hành
+SV0066,Lê Thành Khoa,CNTT02,Cấu trúc dữ liệu
+SV0067,Huỳnh Phương Tâm,TOAN05,Toán rời rạc nâng cao
+SV0067,Huỳnh Phương Tâm,TOAN01,Giải tích hàm
+SV0068,Phạm Anh Nhi,VLY04,Quang học
+SV0068,Phạm Anh Nhi,VLY02,Nhiệt học
+SV0069,Đặng Hoàng Tâm,HOA07,Hóa phân tích 1
+SV0069,Đặng Hoàng Tâm,HOA04,Hóa vô cơ 2
+SV0070,Dương Đức Hải,ANH03,Đọc viết 1
+SV0070,Dương Đức Hải,ANH02,Nghe nói 2
+SV0070,Dương Đức Hải,ANH06,Ngữ pháp nâng cao
+SV0071,Trần Gia Vinh,CNTT07,Lập trình hướng đối tượng
+SV0071,Trần Gia Vinh,CNTT06,Mạng máy tính
+SV0071,Trần Gia Vinh,CNTT01,Nhập môn lập trình
+SV0072,Huỳnh Tuấn Nhi,TOAN01,Giải tích hàm
+SV0072,Huỳnh Tuấn Nhi,TOAN03,Số học thuật toán
+SV0072,Huỳnh Tuấn Nhi,TOAN07,Giải tích số
+SV0073,Dương Hải Trang,VLY06,Cơ học lượng tử
+SV0073,Dương Hải Trang,VLY07,Vật lý chất rắn
+SV0073,Dương Hải Trang,VLY02,Nhiệt học
+SV0074,Bùi Khánh Trang,HOA06,Hóa hữu cơ 2
+SV0074,Bùi Khánh Trang,HOA07,Hóa phân tích 1
+SV0075,Vũ Ngọc Hải,ANH05,Ngữ âm thực hành
+SV0075,Vũ Ngọc Hải,ANH02,Nghe nói 2
+SV0075,Vũ Ngọc Hải,ANH07,Dẫn luận ngôn ngữ học
+SV0076,Ngô Văn Châu,CNTT03,Lý thuyết đồ thị
+SV0076,Ngô Văn Châu,CNTT01,Nhập môn lập trình
+SV0077,Trần Gia Châu,TOAN06,Quy hoạch tuyến tính
+SV0077,Trần Gia Châu,TOAN04,Phương trình vi phân
+SV0077,Trần Gia Châu,TOAN03,Số học thuật toán
+SV0078,Võ Đức Quỳnh,VLY01,Cơ học đại cương
+SV0078,Võ Đức Quỳnh,VLY07,Vật lý chất rắn
+SV0079,Hoàng Ngọc Trang,HOA03,Hóa vô cơ 1
+SV0079,Hoàng Ngọc Trang,HOA02,Hóa đại cương 2
+SV0079,Hoàng Ngọc Trang,HOA06,Hóa hữu cơ 2
+SV0080,Lê Minh An,ANH05,Ngữ âm thực hành
+SV0080,Lê Minh An,ANH02,Nghe nói 2
+SV0081,Lý Bảo Tú,CNTT05,Hệ điều hành
+SV0081,Lý Bảo Tú,CNTT07,Lập trình hướng đối tượng
+SV0082,Lý Thành Quân,TOAN04,Phương trình vi phân
+SV0082,Lý Thành Quân,TOAN05,Toán rời rạc nâng cao
+SV0083,Hồ Hải Phong,VLY07,Vật lý chất rắn
+SV0083,Hồ Hải Phong,VLY06,Cơ học lượng tử
+SV0084,Nguyễn Gia Nam,HOA06,Hóa hữu cơ 2
+SV0084,Nguyễn Gia Nam,HOA01,Hóa đại cương 1
+SV0084,Nguyễn Gia Nam,HOA07,Hóa phân tích 1
+SV0085,Võ Bảo Thịnh,ANH04,Đọc viết 2
+SV0085,Võ Bảo Thịnh,ANH01,Nghe nói 1
+SV0085,Võ Bảo Thịnh,ANH03,Đọc viết 1
+SV0086,Trần Văn Ngân,CNTT07,Lập trình hướng đối tượng
+SV0086,Trần Văn Ngân,CNTT02,Cấu trúc dữ liệu
+SV0086,Trần Văn Ngân,CNTT03,Lý thuyết đồ thị
+SV0087,Võ Gia Khánh,TOAN06,Quy hoạch tuyến tính
+SV0087,Võ Gia Khánh,TOAN01,Giải tích hàm
+SV0087,Võ Gia Khánh,TOAN02,Đại số đại cương
+SV0088,Phan Quốc Quỳnh,VLY07,Vật lý chất rắn
+SV0088,Phan Quốc Quỳnh,VLY05,Vật lý nguyên tử
+SV0089,Phạm Đức Giang,HOA05,Hóa hữu cơ 1
+SV0089,Phạm Đức Giang,HOA01,Hóa đại cương 1
+SV0089,Phạm Đức Giang,HOA06,Hóa hữu cơ 2
+SV0090,Lê Văn An,ANH05,Ngữ âm thực hành
+SV0090,Lê Văn An,ANH03,Đọc viết 1
+SV0090,Lê Văn An,ANH02,Nghe nói 2
+SV0091,Phan Minh Phong,CNTT06,Mạng máy tính
+SV0091,Phan Minh Phong,CNTT02,Cấu trúc dữ liệu
+SV0091,Phan Minh Phong,DC05,Triết học Mác - Lênin
+SV0092,Ngô Ngọc Bình,TOAN02,Đại số đại cương
+SV0092,Ngô Ngọc Bình,TOAN07,Giải tích số
+SV0092,Ngô Ngọc Bình,TOAN03,Số học thuật toán
+SV0093,Lê Bảo Nam,VLY05,Vật lý nguyên tử
+SV0093,Lê Bảo Nam,VLY03,Điện từ học
+SV0093,Lê Bảo Nam,VLY04,Quang học
+SV0094,Lê Thanh Thịnh,HOA04,Hóa vô cơ 2
+SV0094,Lê Thanh Thịnh,HOA02,Hóa đại cương 2
+SV0094,Lê Thanh Thịnh,HOA01,Hóa đại cương 1
+SV0095,Ngô Khánh Nhật,ANH05,Ngữ âm thực hành
+SV0095,Ngô Khánh Nhật,ANH01,Nghe nói 1
+SV0095,Ngô Khánh Nhật,ANH06,Ngữ pháp nâng cao
+SV0096,Trần Quốc Thảo,CNTT04,Cơ sở dữ liệu
+SV0096,Trần Quốc Thảo,CNTT03,Lý thuyết đồ thị
+SV0097,Lý Ngọc Phong,TOAN03,Số học thuật toán
+SV0097,Lý Ngọc Phong,TOAN02,Đại số đại cương
+SV0098,Phan Quốc Trang,VLY02,Nhiệt học
+SV0098,Phan Quốc Trang,VLY01,Cơ học đại cương
+SV0099,Ngô Tuấn Linh,HOA01,Hóa đại cương 1
+SV0099,Ngô Tuấn Linh,HOA02,Hóa đại cương 2
+SV0100,Nguyễn Minh Mai,ANH02,Nghe nói 2
+SV0100,Nguyễn Minh Mai,ANH01,Nghe nói 1
+SV0100,Nguyễn Minh Mai,ANH07,Dẫn luận ngôn ngữ học
+SV0101,Ngô Thanh Hiếu,CNTT01,Nhập môn lập trình
+SV0101,Ngô Thanh Hiếu,CNTT05,Hệ điều hành
+SV0102,Phạm Văn Quỳnh,TOAN04,Phương trình vi phân
+SV0102,Phạm Văn Quỳnh,TOAN06,Quy hoạch tuyến tính
+SV0103,Lý Thanh Tú,VLY02,Nhiệt học
+SV0103,Lý Thanh Tú,VLY03,Điện từ học
+SV0103,Lý Thanh Tú,VLY06,Cơ học lượng tử
+SV0104,Hồ Hải Giang,HOA04,Hóa vô cơ 2
+SV0104,Hồ Hải Giang,HOA03,Hóa vô cơ 1
+SV0104,Hồ Hải Giang,HOA06,Hóa hữu cơ 2
+SV0105,Phan Tuấn Hải,ANH02,Nghe nói 2
+SV0105,Phan Tuấn Hải,ANH05,Ngữ âm thực hành
+SV0105,Phan Tuấn Hải,ANH04,Đọc viết 2
+SV0106,Phan Bảo Châu,CNTT01,Nhập môn lập trình
+SV0106,Phan Bảo Châu,CNTT06,Mạng máy tính
+SV0106,Phan Bảo Châu,ANH07,Dẫn luận ngôn ngữ học
+SV0107,Phan Thành Nhi,TOAN03,Số học thuật toán
+SV0107,Phan Thành Nhi,TOAN05,Toán rời rạc nâng cao
+SV0108,Bùi Anh Linh,VLY03,Điện từ học
+SV0108,Bùi Anh Linh,VLY01,Cơ học đại cương
+SV0109,Vũ Hải Nam,HOA01,Hóa đại cương 1
+SV0109,Vũ Hải Nam,HOA06,Hóa hữu cơ 2
+SV0109,Vũ Hải Nam,HOA04,Hóa vô cơ 2
+SV0110,Ngô Ngọc Phúc,ANH06,Ngữ pháp nâng cao
+SV0110,Ngô Ngọc Phúc,ANH07,Dẫn luận ngôn ngữ học
+SV0111,Đỗ Ngọc Đạt,CNTT02,Cấu trúc dữ liệu
+SV0111,Đỗ Ngọc Đạt,CNTT07,Lập trình hướng đối tượng
+SV0111,Đỗ Ngọc Đạt,CNTT03,Lý thuyết đồ thị
+SV0112,Nguyễn Thị Long,TOAN06,Quy hoạch tuyến tính
+SV0112,Nguyễn Thị Long,TOAN02,Đại số đại cương
+SV0112,Nguyễn Thị Long,TOAN07,Giải tích số
+SV0113,Phan Gia Giang,VLY07,Vật lý chất rắn
+SV0113,Phan Gia Giang,VLY04,Quang học
+SV0114,Phạm Thành Phúc,HOA06,Hóa hữu cơ 2
+SV0114,Phạm Thành Phúc,HOA05,Hóa hữu cơ 1
+SV0115,Nguyễn Tuấn Hải,ANH03,Đọc viết 1
+SV0115,Nguyễn Tuấn Hải,ANH02,Nghe nói 2
+SV0115,Nguyễn Tuấn Hải,ANH07,Dẫn luận ngôn ngữ học
+SV0115,Nguyễn Tuấn Hải,DC04,Xác suất thống kê
+SV0116,Đỗ Đức Tú,CNTT06,Mạng máy tính
+SV0116,Đỗ Đức Tú,CNTT02,Cấu trúc dữ liệu
+SV0117,Võ Tuấn Huy,TOAN02,Đại số đại cương
+SV0117,Võ Tuấn Huy,TOAN04,Phương trình vi phân
+SV0117,Võ Tuấn Huy,TOAN06,Quy hoạch tuyến tính
+SV0118,Phan Tuấn Phong,VLY02,Nhiệt học
+SV0118,Phan Tuấn Phong,VLY06,Cơ học lượng tử
+SV0118,Phan Tuấn Phong,VLY03,Điện từ học
+SV0119,Nguyễn Thanh Linh,HOA04,Hóa vô cơ 2
+SV0119,Nguyễn Thanh Linh,HOA07,Hóa phân tích 1
+SV0119,Nguyễn Thanh Linh,HOA05,Hóa hữu cơ 1
+SV0119,Nguyễn Thanh Linh,DC03,Đại số tuyến tính
+SV0120,Đỗ Bảo Phúc,ANH01,Nghe nói 1
+SV0120,Đỗ Bảo Phúc,ANH05,Ngữ âm thực hành
+SV0120,Đỗ Bảo Phúc,ANH07,Dẫn luận ngôn ngữ học
+SV0121,Hoàng Quốc Nhật,CNTT03,Lý thuyết đồ thị
+SV0121,Hoàng Quốc Nhật,CNTT06,Mạng máy tính
+SV0122,Trần Khánh Hiếu,TOAN06,Quy hoạch tuyến tính
+SV0122,Trần Khánh Hiếu,TOAN04,Phương trình vi phân
+SV0122,Trần Khánh Hiếu,TOAN07,Giải tích số
+SV0123,Nguyễn Tuấn Tâm,VLY03,Điện từ học
+SV0123,Nguyễn Tuấn Tâm,VLY01,Cơ học đại cương
+SV0124,Đỗ Thị Hải,HOA07,Hóa phân tích 1
+SV0124,Đỗ Thị Hải,HOA01,Hóa đại cương 1
+SV0125,Hồ Anh Phong,ANH06,Ngữ pháp nâng cao
+SV0125,Hồ Anh Phong,ANH03,Đọc viết 1
+SV0125,Hồ Anh Phong,ANH02,Nghe nói 2
+SV0126,Nguyễn Đức Uyên,CNTT03,Lý thuyết đồ thị
+SV0126,Nguyễn Đức Uyên,CNTT04,Cơ sở dữ liệu
+SV0126,Nguyễn Đức Uyên,DC03,Đại số tuyến tính
+SV0127,Phan Minh Ngân,TOAN07,Giải tích số
+SV0127,Phan Minh Ngân,TOAN04,Phương trình vi phân
+SV0127,Phan Minh Ngân,TOAN03,Số học thuật toán
+SV0128,Đặng Thị Hải,VLY03,Điện từ học
+SV0128,Đặng Thị Hải,VLY02,Nhiệt học
+SV0129,Ngô Hải Hiếu,HOA03,Hóa vô cơ 1
+SV0129,Ngô Hải Hiếu,HOA01,Hóa đại cương 1
+SV0129,Ngô Hải Hiếu,HOA02,Hóa đại cương 2
+SV0130,Bùi Hải Khánh,ANH05,Ngữ âm thực hành
+SV0130,Bùi Hải Khánh,ANH02,Nghe nói 2
+SV0130,Bùi Hải Khánh,ANH04,Đọc viết 2
+SV0131,Phan Phương Phúc,CNTT06,Mạng máy tính
+SV0131,Phan Phương Phúc,CNTT01,Nhập môn lập trình
+SV0132,Phạm Văn Hiếu,TOAN07,Giải tích số
+SV0132,Phạm Văn Hiếu,TOAN06,Quy hoạch tuyến tính
+SV0133,Ngô Quốc Hải,VLY01,Cơ học đại cương
+SV0133,Ngô Quốc Hải,VLY05,Vật lý nguyên tử
+SV0134,Lý Minh Nhi,HOA05,Hóa hữu cơ 1
+SV0134,Lý Minh Nhi,HOA01,Hóa đại cương 1
+SV0135,Dương Khánh Trúc,ANH05,Ngữ âm thực hành
+SV0135,Dương Khánh Trúc,ANH01,Nghe nói 1
+SV0135,Dương Khánh Trúc,ANH04,Đọc viết 2
+SV0136,Dương Thanh Bình,CNTT04,Cơ sở dữ liệu
+SV0136,Dương Thanh Bình,CNTT03,Lý thuyết đồ thị
+SV0136,Dương Thanh Bình,CNTT07,Lập trình hướng đối tượng
+SV0137,Huỳnh Gia Trang,TOAN02,Đại số đại cương
+SV0137,Huỳnh Gia Trang,TOAN01,Giải tích hàm
+SV0138,Võ Khánh Hiếu,VLY07,Vật lý chất rắn
+SV0138,Võ Khánh Hiếu,VLY02,Nhiệt học
+SV0138,Võ Khánh Hiếu,VLY06,Cơ học lượng tử
+SV0139,Dương Anh Nhi,HOA07,Hóa phân tích 1
+SV0139,Dương Anh Nhi,HOA02,Hóa đại cương 2
+SV0140,Vũ Phương Vinh,ANH01,Nghe nói 1
+SV0140,Vũ Phương Vinh,ANH04,Đọc viết 2
+SV0141,Lý Quốc Quân,CNTT06,Mạng máy tính
+SV0141,Lý Quốc Quân,CNTT05,Hệ điều hành
+SV0141,Lý Quốc Quân,CNTT07,Lập trình hướng đối tượng
+SV0141,Lý Quốc Quân,DC04,Xác suất thống kê
+SV0142,Dương Bảo Long,TOAN06,Quy hoạch tuyến tính
+SV0142,Dương Bảo Long,TOAN03,Số học thuật toán
+SV0142,Dương Bảo Long,TOAN07,Giải tích số
+SV0143,Đặng Anh Phúc,VLY02,Nhiệt học
+SV0143,Đặng Anh Phúc,VLY07,Vật lý chất rắn
+SV0143,Đặng Anh Phúc,VLY01,Cơ học đại cương
+SV0144,Đặng Ngọc Vinh,HOA02,Hóa đại cương 2
+SV0144,Đặng Ngọc Vinh,HOA05,Hóa hữu cơ 1
+SV0144,Đặng Ngọc Vinh,CNTT06,Mạng máy tính
+SV0145,Lý Bảo Khoa,ANH05,Ngữ âm thực hành
+SV0145,Lý Bảo Khoa,ANH03,Đọc viết 1
+SV0146,Đỗ Gia Quân,CNTT05,Hệ điều hành
+SV0146,Đỗ Gia Quân,CNTT01,Nhập môn lập trình
+SV0146,Đỗ Gia Quân,CNTT02,Cấu trúc dữ liệu
+SV0147,Dương Văn Trang,TOAN02,Đại số đại cương
+SV0147,Dương Văn Trang,TOAN06,Quy hoạch tuyến tính
+SV0148,Phan Thành Nhật,VLY01,Cơ học đại cương
+SV0148,Phan Thành Nhật,VLY06,Cơ học lượng tử
+SV0148,Phan Thành Nhật,VLY02,Nhiệt học
+SV0149,Dương Thanh Nhật,HOA02,Hóa đại cương 2
+SV0149,Dương Thanh Nhật,HOA05,Hóa hữu cơ 1
+SV0150,Huỳnh Ngọc Bình,ANH04,Đọc viết 2
+SV0150,Huỳnh Ngọc Bình,ANH03,Đọc viết 1
+SV0150,Huỳnh Ngọc Bình,ANH05,Ngữ âm thực hành
+SV0151,Lê Phương Hiếu,CNTT05,Hệ điều hành
+SV0151,Lê Phương Hiếu,CNTT03,Lý thuyết đồ thị
+SV0151,Lê Phương Hiếu,CNTT07,Lập trình hướng đối tượng
+SV0152,Dương Hải Huy,TOAN06,Quy hoạch tuyến tính
+SV0152,Dương Hải Huy,TOAN03,Số học thuật toán
+SV0153,Lý Anh Khánh,VLY06,Cơ học lượng tử
+SV0153,Lý Anh Khánh,VLY04,Quang học
+SV0154,Trần Thị Dũng,HOA05,Hóa hữu cơ 1
+SV0154,Trần Thị Dũng,HOA01,Hóa đại cương 1
+SV0154,Trần Thị Dũng,HOA03,Hóa vô cơ 1
+SV0155,Ngô Văn Ngân,ANH07,Dẫn luận ngôn ngữ học
+SV0155,Ngô Văn Ngân,ANH02,Nghe nói 2
+SV0155,Ngô Văn Ngân,TOAN06,Quy hoạch tuyến tính
+SV0156,Võ Hải Hà,CNTT05,Hệ điều hành
+SV0156,Võ Hải Hà,CNTT03,Lý thuyết đồ thị
+SV0156,Võ Hải Hà,CNTT06,Mạng máy tính
+SV0157,Đỗ Khánh Hà,TOAN07,Giải tích số
+SV0157,Đỗ Khánh Hà,TOAN03,Số học thuật toán
+SV0158,Bùi Khánh Khoa,VLY03,Điện từ học
+SV0158,Bùi Khánh Khoa,VLY01,Cơ học đại cương
+SV0158,Bùi Khánh Khoa,VLY07,Vật lý chất rắn
+SV0158,Bùi Khánh Khoa,TOAN07,Giải tích số
+SV0159,Võ Hoàng Bình,HOA06,Hóa hữu cơ 2
+SV0159,Võ Hoàng Bình,HOA01,Hóa đại cương 1
+SV0160,Phan Hải Thảo,ANH05,Ngữ âm thực hành
+SV0160,Phan Hải Thảo,ANH06,Ngữ pháp nâng cao
+SV0160,Phan Hải Thảo,ANH01,Nghe nói 1
+SV0161,Hoàng Phương Thịnh,CNTT04,Cơ sở dữ liệu
+SV0161,Hoàng Phương Thịnh,CNTT06,Mạng máy tính
+SV0161,Hoàng Phương Thịnh,CNTT07,Lập trình hướng đối tượng
+SV0162,Phan Tuấn Khánh,TOAN03,Số học thuật toán
+SV0162,Phan Tuấn Khánh,TOAN04,Phương trình vi phân
+SV0163,Dương Quốc Uyên,VLY03,Điện từ học
+SV0163,Dương Quốc Uyên,VLY06,Cơ học lượng tử
+SV0163,Dương Quốc Uyên,VLY04,Quang học
+SV0164,Dương Bảo Hiếu,HOA04,Hóa vô cơ 2
+SV0164,Dương Bảo Hiếu,HOA03,Hóa vô cơ 1
+SV0164,Dương Bảo Hiếu,HOA05,Hóa hữu cơ 1
+SV0165,Dương Thị Hải,ANH03,Đọc viết 1
+SV0165,Dương Thị Hải,ANH06,Ngữ pháp nâng cao
+SV0166,Trần Khánh Giang,CNTT01,Nhập môn lập trình
+SV0166,Trần Khánh Giang,CNTT04,Cơ sở dữ liệu
+SV0166,Trần Khánh Giang,CNTT05,Hệ điều hành
+SV0167,Đỗ Anh Mai,TOAN03,Số học thuật toán
+SV0167,Đỗ Anh Mai,TOAN05,Toán rời rạc nâng cao
+SV0167,Đỗ Anh Mai,TOAN01,Giải tích hàm
+SV0168,Dương Anh Bình,VLY03,Điện từ học
+SV0168,Dương Anh Bình,VLY04,Quang học
+SV0169,Lê Khánh Hải,HOA05,Hóa hữu cơ 1
+SV0169,Lê Khánh Hải,HOA07,Hóa phân tích 1
+SV0169,Lê Khánh Hải,HOA04,Hóa vô cơ 2
+SV0170,Đỗ Hải Nhật,ANH01,Nghe nói 1
+SV0170,Đỗ Hải Nhật,ANH03,Đọc viết 1
+SV0170,Đỗ Hải Nhật,ANH07,Dẫn luận ngôn ngữ học
+SV0171,Bùi Thanh Châu,CNTT05,Hệ điều hành
+SV0171,Bùi Thanh Châu,CNTT06,Mạng máy tính
+SV0172,Vũ Quốc Hải,TOAN03,Số học thuật toán
+SV0172,Vũ Quốc Hải,TOAN06,Quy hoạch tuyến tính
+SV0173,Hoàng Bảo Sơn,VLY06,Cơ học lượng tử
+SV0173,Hoàng Bảo Sơn,VLY02,Nhiệt học
+SV0174,Dương Khánh Linh,HOA02,Hóa đại cương 2
+SV0174,Dương Khánh Linh,HOA03,Hóa vô cơ 1
+SV0175,Huỳnh Đức Nhật,ANH03,Đọc viết 1
+SV0175,Huỳnh Đức Nhật,ANH06,Ngữ pháp nâng cao
+SV0175,Huỳnh Đức Nhật,ANH02,Nghe nói 2
+SV0176,Bùi Hải Khoa,CNTT02,Cấu trúc dữ liệu
+SV0176,Bùi Hải Khoa,CNTT04,Cơ sở dữ liệu
+SV0176,Bùi Hải Khoa,CNTT06,Mạng máy tính
+SV0177,Phạm Văn Phong,TOAN04,Phương trình vi phân
+SV0177,Phạm Văn Phong,TOAN07,Giải tích số
+SV0178,Hoàng Thị Bình,VLY04,Quang học
+SV0178,Hoàng Thị Bình,VLY07,Vật lý chất rắn
+SV0178,Hoàng Thị Bình,VLY02,Nhiệt học
+SV0179,Đặng Phương Đạt,HOA01,Hóa đại cương 1
+SV0179,Đặng Phương Đạt,HOA07,Hóa phân tích 1
+SV0179,Đặng Phương Đạt,HOA03,Hóa vô cơ 1
+SV0180,Phạm Đức Nam,ANH07,Dẫn luận ngôn ngữ học
+SV0180,Phạm Đức Nam,ANH05,Ngữ âm thực hành
+SV0181,Phan Thanh Mai,CNTT04,Cơ sở dữ liệu
+SV0181,Phan Thanh Mai,CNTT07,Lập trình hướng đối tượng
+SV0181,Phan Thanh Mai,CNTT01,Nhập môn lập trình
+SV0182,Ngô Quốc Dũng,TOAN02,Đại số đại cương
+SV0182,Ngô Quốc Dũng,TOAN04,Phương trình vi phân
+SV0182,Ngô Quốc Dũng,TOAN07,Giải tích số
+SV0183,Nguyễn Anh Uyên,VLY05,Vật lý nguyên tử
+SV0183,Nguyễn Anh Uyên,VLY07,Vật lý chất rắn
+SV0184,Vũ Phương Trúc,HOA07,Hóa phân tích 1
+SV0184,Vũ Phương Trúc,HOA05,Hóa hữu cơ 1
+SV0185,Trần Phương Dũng,ANH05,Ngữ âm thực hành
+SV0185,Trần Phương Dũng,ANH07,Dẫn luận ngôn ngữ học
+SV0186,Hoàng Anh Long,CNTT03,Lý thuyết đồ thị
+SV0186,Hoàng Anh Long,CNTT02,Cấu trúc dữ liệu
+SV0187,Lê Anh Hà,TOAN04,Phương trình vi phân
+SV0187,Lê Anh Hà,TOAN05,Toán rời rạc nâng cao
+SV0187,Lê Anh Hà,TOAN06,Quy hoạch tuyến tính
+SV0188,Dương Bảo Quân,VLY03,Điện từ học
+SV0188,Dương Bảo Quân,VLY02,Nhiệt học
+SV0188,Dương Bảo Quân,VLY04,Quang học
+SV0189,Phạm Anh Trang,HOA05,Hóa hữu cơ 1
+SV0189,Phạm Anh Trang,HOA01,Hóa đại cương 1
+SV0190,Ngô Gia Hiếu,ANH06,Ngữ pháp nâng cao
+SV0190,Ngô Gia Hiếu,ANH02,Nghe nói 2
+SV0190,Ngô Gia Hiếu,ANH03,Đọc viết 1
+SV0191,Võ Tuấn Quân,CNTT03,Lý thuyết đồ thị
+SV0191,Võ Tuấn Quân,CNTT06,Mạng máy tính
+SV0191,Võ Tuấn Quân,CNTT02,Cấu trúc dữ liệu
+SV0192,Vũ Gia Linh,TOAN06,Quy hoạch tuyến tính
+SV0192,Vũ Gia Linh,TOAN05,Toán rời rạc nâng cao
+SV0193,Đặng Văn Trúc,VLY04,Quang học
+SV0193,Đặng Văn Trúc,VLY06,Cơ học lượng tử
+SV0193,Đặng Văn Trúc,VLY03,Điện từ học
+SV0194,Lê Quốc Uyên,HOA03,Hóa vô cơ 1
+SV0194,Lê Quốc Uyên,HOA07,Hóa phân tích 1
+SV0194,Lê Quốc Uyên,HOA02,Hóa đại cương 2
+SV0194,Lê Quốc Uyên,VLY06,Cơ học lượng tử
+SV0195,Hồ Tuấn Phong,ANH02,Nghe nói 2
+SV0195,Hồ Tuấn Phong,ANH07,Dẫn luận ngôn ngữ học
+SV0196,Bùi Hoàng Thảo,CNTT07,Lập trình hướng đối tượng
+SV0196,Bùi Hoàng Thảo,CNTT04,Cơ sở dữ liệu
+SV0197,Lê Bảo Giang,TOAN06,Quy hoạch tuyến tính
+SV0197,Lê Bảo Giang,TOAN07,Giải tích số
+SV0197,Lê Bảo Giang,TOAN03,Số học thuật toán
+SV0198,Lê Hoàng Nhật,VLY06,Cơ học lượng tử
+SV0198,Lê Hoàng Nhật,VLY07,Vật lý chất rắn
+SV0198,Lê Hoàng Nhật,VLY04,Quang học
+SV0199,Ngô Ngọc Thịnh,HOA04,Hóa vô cơ 2
+SV0199,Ngô Ngọc Thịnh,HOA06,Hóa hữu cơ 2
+SV0199,Ngô Ngọc Thịnh,HOA07,Hóa phân tích 1
+SV0200,Đỗ Thanh Hải,ANH02,Nghe nói 2
+SV0200,Đỗ Thanh Hải,ANH05,Ngữ âm thực hành
+SV0201,Vũ Đức Châu,CNTT04,Cơ sở dữ liệu
+SV0201,Vũ Đức Châu,CNTT06,Mạng máy tính
+SV0201,Vũ Đức Châu,CNTT07,Lập trình hướng đối tượng
+SV0202,Phan Hoàng Dũng,TOAN03,Số học thuật toán
+SV0202,Phan Hoàng Dũng,TOAN07,Giải tích số
+SV0203,Ngô Đức Trang,VLY07,Vật lý chất rắn
+SV0203,Ngô Đức Trang,VLY05,Vật lý nguyên tử
+SV0204,Võ Bảo Sơn,HOA03,Hóa vô cơ 1
+SV0204,Võ Bảo Sơn,HOA02,Hóa đại cương 2
+SV0205,Hoàng Gia Hà,ANH02,Nghe nói 2
+SV0205,Hoàng Gia Hà,ANH07,Dẫn luận ngôn ngữ học
+SV0205,Hoàng Gia Hà,ANH03,Đọc viết 1
+SV0206,Vũ Minh Trang,CNTT07,Lập trình hướng đối tượng
+SV0206,Vũ Minh Trang,CNTT01,Nhập môn lập trình
+SV0206,Vũ Minh Trang,CNTT05,Hệ điều hành
+SV0207,Võ Bảo Trúc,TOAN07,Giải tích số
+SV0207,Võ Bảo Trúc,TOAN01,Giải tích hàm
+SV0208,Võ Anh Nhật,VLY05,Vật lý nguyên tử
+SV0208,Võ Anh Nhật,VLY02,Nhiệt học
+SV0209,Hồ Thị An,HOA04,Hóa vô cơ 2
+SV0209,Hồ Thị An,HOA05,Hóa hữu cơ 1
+SV0209,Hồ Thị An,CNTT01,Nhập môn lập trình
+SV0210,Hồ Ngọc Huy,ANH02,Nghe nói 2
+SV0210,Hồ Ngọc Huy,ANH04,Đọc viết 2
+SV0211,Đỗ Ngọc Dũng,CNTT01,Nhập môn lập trình
+SV0211,Đỗ Ngọc Dũng,CNTT02,Cấu trúc dữ liệu
+SV0211,Đỗ Ngọc Dũng,VLY02,Nhiệt học
+SV0212,Hồ Thị Bình,TOAN04,Phương trình vi phân
+SV0212,Hồ Thị Bình,TOAN03,Số học thuật toán
+SV0212,Hồ Thị Bình,TOAN06,Quy hoạch tuyến tính
+SV0213,Lý Bảo Khoa,VLY03,Điện từ học
+SV0213,Lý Bảo Khoa,VLY02,Nhiệt học
+SV0213,Lý Bảo Khoa,VLY06,Cơ học lượng tử
+SV0213,Lý Bảo Khoa,HOA01,Hóa đại cương 1
+SV0214,Hồ Thị Giang,HOA04,Hóa vô cơ 2
+SV0214,Hồ Thị Giang,HOA01,Hóa đại cương 1
+SV0214,Hồ Thị Giang,HOA03,Hóa vô cơ 1
+SV0215,Nguyễn Ngọc Uyên,ANH03,Đọc viết 1
+SV0215,Nguyễn Ngọc Uyên,ANH01,Nghe nói 1
+SV0216,Lê Anh Quân,CNTT04,Cơ sở dữ liệu
+SV0216,Lê Anh Quân,CNTT07,Lập trình hướng đối tượng
+SV0216,Lê Anh Quân,CNTT05,Hệ điều hành
+SV0217,Ngô Ngọc Khoa,TOAN05,Toán rời rạc nâng cao
+SV0217,Ngô Ngọc Khoa,TOAN07,Giải tích số
+SV0217,Ngô Ngọc Khoa,TOAN01,Giải tích hàm
+SV0218,Vũ Thị Huy,VLY05,Vật lý nguyên tử
+SV0218,Vũ Thị Huy,VLY03,Điện từ học
+SV0218,Vũ Thị Huy,VLY01,Cơ học đại cương
+SV0219,Phạm Anh Thảo,HOA06,Hóa hữu cơ 2
+SV0219,Phạm Anh Thảo,HOA01,Hóa đại cương 1
+SV0220,Huỳnh Hải Mai,ANH04,Đọc viết 2
+SV0220,Huỳnh Hải Mai,ANH05,Ngữ âm thực hành
+SV0221,Nguyễn Khánh Nhi,CNTT05,Hệ điều hành
+SV0221,Nguyễn Khánh Nhi,CNTT01,Nhập môn lập trình
+SV0221,Nguyễn Khánh Nhi,CNTT03,Lý thuyết đồ thị
+SV0221,Nguyễn Khánh Nhi,DC02,Giải tích 2
+SV0222,Võ Tuấn Tú,TOAN06,Quy hoạch tuyến tính
+SV0222,Võ Tuấn Tú,TOAN05,Toán rời rạc nâng cao
+SV0222,Võ Tuấn Tú,TOAN02,Đại số đại cương
+SV0223,Phan Hải Nhật,VLY06,Cơ học lượng tử
+SV0223,Phan Hải Nhật,VLY07,Vật lý chất rắn
+SV0224,Vũ Khánh An,HOA07,Hóa phân tích 1
+SV0224,Vũ Khánh An,HOA05,Hóa hữu cơ 1
+SV0225,Lê Tuấn Long,ANH01,Nghe nói 1
+SV0225,Lê Tuấn Long,ANH06,Ngữ pháp nâng cao
+SV0226,Ngô Đức Tú,CNTT01,Nhập môn lập trình
+SV0226,Ngô Đức Tú,CNTT06,Mạng máy tính
+SV0226,Ngô Đức Tú,CNTT03,Lý thuyết đồ thị
+SV0227,Lê Gia Ngân,TOAN04,Phương trình vi phân
+SV0227,Lê Gia Ngân,TOAN05,Toán rời rạc nâng cao
+SV0227,Lê Gia Ngân,TOAN07,Giải tích số
+SV0228,Lý Phương Giang,VLY07,Vật lý chất rắn
+SV0228,Lý Phương Giang,VLY03,Điện từ học
+SV0229,Lê Bảo Phúc,HOA02,Hóa đại cương 2
+SV0229,Lê Bảo Phúc,HOA01,Hóa đại cương 1
+SV0229,Lê Bảo Phúc,HOA07,Hóa phân tích 1
+SV0230,Nguyễn Thành Châu,ANH06,Ngữ pháp nâng cao
+SV0230,Nguyễn Thành Châu,ANH05,Ngữ âm thực hành
+SV0230,Nguyễn Thành Châu,ANH02,Nghe nói 2
+SV0231,Lý Văn Hà,CNTT03,Lý thuyết đồ thị
+SV0231,Lý Văn Hà,CNTT02,Cấu trúc dữ liệu
+SV0231,Lý Văn Hà,CNTT07,Lập trình hướng đối tượng
+SV0232,Phan Thị Nhi,TOAN02,Đại số đại cương
+SV0232,Phan Thị Nhi,TOAN01,Giải tích hàm
+SV0232,Phan Thị Nhi,DC02,Giải tích 2
+SV0233,Hồ Thị Thịnh,VLY04,Quang học
+SV0233,Hồ Thị Thịnh,VLY05,Vật lý nguyên tử
+SV0234,Đỗ Tuấn Thịnh,HOA05,Hóa hữu cơ 1
+SV0234,Đỗ Tuấn Thịnh,HOA07,Hóa phân tích 1
+SV0234,Đỗ Tuấn Thịnh,CNTT06,Mạng máy tính
+SV0235,Đặng Bảo Khánh,ANH02,Nghe nói 2
+SV0235,Đặng Bảo Khánh,ANH07,Dẫn luận ngôn ngữ học
+SV0236,Huỳnh Thanh Huy,CNTT05,Hệ điều hành
+SV0236,Huỳnh Thanh Huy,CNTT07,Lập trình hướng đối tượng
+SV0237,Trần Phương Sơn,TOAN06,Quy hoạch tuyến tính
+SV0237,Trần Phương Sơn,TOAN05,Toán rời rạc nâng cao
+SV0238,Nguyễn Tuấn Đạt,VLY02,Nhiệt học
+SV0238,Nguyễn Tuấn Đạt,VLY07,Vật lý chất rắn
+SV0238,Nguyễn Tuấn Đạt,VLY01,Cơ học đại cương
+SV0239,Đỗ Hải Long,HOA05,Hóa hữu cơ 1
+SV0239,Đỗ Hải Long,HOA06,Hóa hữu cơ 2
+SV0239,Đỗ Hải Long,HOA02,Hóa đại cương 2
+SV0240,Hồ Khánh Châu,ANH02,Nghe nói 2
+SV0240,Hồ Khánh Châu,ANH07,Dẫn luận ngôn ngữ học
+SV0240,Hồ Khánh Châu,ANH04,Đọc viết 2
+SV0241,Dương Thị Giang,CNTT01,Nhập môn lập trình
+SV0241,Dương Thị Giang,CNTT02,Cấu trúc dữ liệu
+SV0242,Hoàng Hải Trúc,TOAN07,Giải tích số
+SV0242,Hoàng Hải Trúc,TOAN05,Toán rời rạc nâng cao
+SV0243,Phan Thành Nhật,VLY07,Vật lý chất rắn
+SV0243,Phan Thành Nhật,VLY01,Cơ học đại cương
+SV0243,Phan Thành Nhật,VLY05,Vật lý nguyên tử
+SV0244,Hồ Thành Vinh,HOA07,Hóa phân tích 1
+SV0244,Hồ Thành Vinh,HOA02,Hóa đại cương 2
+SV0244,Hồ Thành Vinh,HOA05,Hóa hữu cơ 1
+SV0245,Lê Quốc Nhật,ANH07,Dẫn luận ngôn ngữ học
+SV0245,Lê Quốc Nhật,ANH02,Nghe nói 2
+SV0245,Lê Quốc Nhật,ANH04,Đọc viết 2
+SV0246,Ngô Thanh Mai,CNTT06,Mạng máy tính
+SV0246,Ngô Thanh Mai,CNTT01,Nhập môn lập trình
+SV0246,Ngô Thanh Mai,CNTT02,Cấu trúc dữ liệu
+SV0247,Phạm Thành Hiếu,TOAN04,Phương trình vi phân
+SV0247,Phạm Thành Hiếu,TOAN07,Giải tích số
+SV0247,Phạm Thành Hiếu,TOAN02,Đại số đại cương
+SV0248,Võ Hải Nam,VLY06,Cơ học lượng tử
+SV0248,Võ Hải Nam,VLY05,Vật lý nguyên tử
+SV0249,Trần Hải Phong,HOA06,Hóa hữu cơ 2
+SV0249,Trần Hải Phong,HOA05,Hóa hữu cơ 1
+SV0249,Trần Hải Phong,HOA04,Hóa vô cơ 2
+SV0250,Hồ Khánh Phúc,ANH01,Nghe nói 1
+SV0250,Hồ Khánh Phúc,ANH06,Ngữ pháp nâng cao
+SV0251,Vũ Bảo Phúc,CNTT06,Mạng máy tính
+SV0251,Vũ Bảo Phúc,CNTT03,Lý thuyết đồ thị
+SV0252,Hoàng Gia Tú,TOAN05,Toán rời rạc nâng cao
+SV0252,Hoàng Gia Tú,TOAN06,Quy hoạch tuyến tính
+SV0252,Hoàng Gia Tú,TOAN04,Phương trình vi phân
+SV0253,Dương Đức Ngân,VLY06,Cơ học lượng tử
+SV0253,Dương Đức Ngân,VLY07,Vật lý chất rắn
+SV0253,Dương Đức Ngân,VLY02,Nhiệt học
+SV0254,Lê Gia Bình,HOA01,Hóa đại cương 1
+SV0254,Lê Gia Bình,HOA04,Hóa vô cơ 2
+SV0255,Lý Văn Hà,ANH02,Nghe nói 2
+SV0255,Lý Văn Hà,ANH03,Đọc viết 1
+SV0256,Trần Hải Long,CNTT02,Cấu trúc dữ liệu
+SV0256,Trần Hải Long,CNTT03,Lý thuyết đồ thị
+SV0257,Đỗ Phương Khánh,TOAN07,Giải tích số
+SV0257,Đỗ Phương Khánh,TOAN05,Toán rời rạc nâng cao
+SV0258,Trần Ngọc Huy,VLY06,Cơ học lượng tử
+SV0258,Trần Ngọc Huy,VLY07,Vật lý chất rắn
+SV0259,Bùi Ngọc Quỳnh,HOA04,Hóa vô cơ 2
+SV0259,Bùi Ngọc Quỳnh,HOA01,Hóa đại cương 1
+SV0260,Huỳnh Thanh Phúc,ANH01,Nghe nói 1
+SV0260,Huỳnh Thanh Phúc,ANH07,Dẫn luận ngôn ngữ học
+SV0260,Huỳnh Thanh Phúc,ANH04,Đọc viết 2
+SV0261,Lê Hải Quân,CNTT05,Hệ điều hành
+SV0261,Lê Hải Quân,CNTT07,Lập trình hướng đối tượng
+SV0262,Võ Đức Nam,TOAN02,Đại số đại cương
+SV0262,Võ Đức Nam,TOAN06,Quy hoạch tuyến tính
+SV0262,Võ Đức Nam,TOAN04,Phương trình vi phân
+SV0263,Lê Thanh Tâm,VLY06,Cơ học lượng tử
+SV0263,Lê Thanh Tâm,VLY07,Vật lý chất rắn
+SV0264,Phạm Gia Hà,HOA02,Hóa đại cương 2
+SV0264,Phạm Gia Hà,HOA01,Hóa đại cương 1
+SV0264,Phạm Gia Hà,HOA07,Hóa phân tích 1
+SV0265,Trần Anh Nhi,ANH06,Ngữ pháp nâng cao
+SV0265,Trần Anh Nhi,ANH07,Dẫn luận ngôn ngữ học
+SV0265,Trần Anh Nhi,ANH01,Nghe nói 1
+SV0266,Đỗ Khánh Ngân,CNTT04,Cơ sở dữ liệu
+SV0266,Đỗ Khánh Ngân,CNTT02,Cấu trúc dữ liệu
+SV0266,Đỗ Khánh Ngân,CNTT06,Mạng máy tính
+SV0267,Đỗ Thanh Bình,TOAN03,Số học thuật toán
+SV0267,Đỗ Thanh Bình,TOAN05,Toán rời rạc nâng cao
+SV0267,Đỗ Thanh Bình,TOAN04,Phương trình vi phân
+SV0268,Dương Khánh Mai,VLY05,Vật lý nguyên tử
+SV0268,Dương Khánh Mai,VLY03,Điện từ học
+SV0268,Dương Khánh Mai,VLY04,Quang học
+SV0268,Dương Khánh Mai,TOAN01,Giải tích hàm
+SV0269,Dương Gia Khánh,HOA07,Hóa phân tích 1
+SV0269,Dương Gia Khánh,HOA04,Hóa vô cơ 2
+SV0270,Hồ Tuấn Tâm,ANH02,Nghe nói 2
+SV0270,Hồ Tuấn Tâm,ANH05,Ngữ âm thực hành
+SV0271,Ngô Anh Tú,CNTT05,Hệ điều hành
+SV0271,Ngô Anh Tú,CNTT04,Cơ sở dữ liệu
+SV0272,Phạm Minh Thịnh,TOAN02,Đại số đại cương
+SV0272,Phạm Minh Thịnh,TOAN05,Toán rời rạc nâng cao
+SV0272,Phạm Minh Thịnh,TOAN01,Giải tích hàm
+SV0273,Ngô Khánh Sơn,VLY06,Cơ học lượng tử
+SV0273,Ngô Khánh Sơn,VLY01,Cơ học đại cương
+SV0273,Ngô Khánh Sơn,VLY03,Điện từ học
+SV0274,Lê Đức Quỳnh,HOA02,Hóa đại cương 2
+SV0274,Lê Đức Quỳnh,HOA01,Hóa đại cương 1
+SV0274,Lê Đức Quỳnh,HOA05,Hóa hữu cơ 1
+SV0274,Lê Đức Quỳnh,DC04,Xác suất thống kê
+SV0275,Dương Minh Nam,ANH02,Nghe nói 2
+SV0275,Dương Minh Nam,ANH01,Nghe nói 1
+SV0275,Dương Minh Nam,ANH05,Ngữ âm thực hành
+SV0276,Đỗ Ngọc Linh,CNTT02,Cấu trúc dữ liệu
+SV0276,Đỗ Ngọc Linh,CNTT05,Hệ điều hành
+SV0276,Đỗ Ngọc Linh,CNTT01,Nhập môn lập trình
+SV0277,Vũ Gia Thảo,TOAN02,Đại số đại cương
+SV0277,Vũ Gia Thảo,TOAN07,Giải tích số
+SV0278,Lê Tuấn Sơn,VLY07,Vật lý chất rắn
+SV0278,Lê Tuấn Sơn,VLY06,Cơ học lượng tử
+SV0278,Lê Tuấn Sơn,VLY04,Quang học
+SV0279,Dương Phương Nhật,HOA06,Hóa hữu cơ 2
+SV0279,Dương Phương Nhật,HOA03,Hóa vô cơ 1
+SV0280,Huỳnh Đức Bình,ANH04,Đọc viết 2
+SV0280,Huỳnh Đức Bình,ANH01,Nghe nói 1
+SV0281,Hồ Đức Huy,CNTT04,Cơ sở dữ liệu
+SV0281,Hồ Đức Huy,CNTT03,Lý thuyết đồ thị
+SV0282,Dương Hoàng Uyên,TOAN07,Giải tích số
+SV0282,Dương Hoàng Uyên,TOAN05,Toán rời rạc nâng cao
+SV0282,Dương Hoàng Uyên,TOAN02,Đại số đại cương
+SV0282,Dương Hoàng Uyên,HOA06,Hóa hữu cơ 2
+SV0283,Nguyễn Khánh Đạt,VLY06,Cơ học lượng tử
+SV0283,Nguyễn Khánh Đạt,VLY07,Vật lý chất rắn
+SV0283,Nguyễn Khánh Đạt,VLY04,Quang học
+SV0284,Hồ Thành Long,HOA06,Hóa hữu cơ 2
+SV0284,Hồ Thành Long,HOA03,Hóa vô cơ 1
+SV0284,Hồ Thành Long,HOA02,Hóa đại cương 2
+SV0284,Hồ Thành Long,VLY03,Điện từ học
+SV0285,Phan Gia An,ANH07,Dẫn luận ngôn ngữ học
+SV0285,Phan Gia An,ANH03,Đọc viết 1
+SV0286,Huỳnh Ngọc Long,CNTT06,Mạng máy tính
+SV0286,Huỳnh Ngọc Long,CNTT04,Cơ sở dữ liệu
+SV0287,Lý Thanh Quân,TOAN07,Giải tích số
+SV0287,Lý Thanh Quân,TOAN01,Giải tích hàm
+SV0288,Phạm Đức Dũng,VLY04,Quang học
+SV0288,Phạm Đức Dũng,VLY05,Vật lý nguyên tử
+SV0288,Phạm Đức Dũng,VLY06,Cơ học lượng tử
+SV0289,Võ Phương Thảo,HOA07,Hóa phân tích 1
+SV0289,Võ Phương Thảo,HOA01,Hóa đại cương 1
+SV0289,Võ Phương Thảo,HOA06,Hóa hữu cơ 2
+SV0290,Dương Thanh Huy,ANH05,Ngữ âm thực hành
+SV0290,Dương Thanh Huy,ANH06,Ngữ pháp nâng cao
+SV0291,Dương Phương Hà,CNTT06,Mạng máy tính
+SV0291,Dương Phương Hà,CNTT05,Hệ điều hành
+SV0291,Dương Phương Hà,CNTT03,Lý thuyết đồ thị
+SV0292,Đặng Hoàng Thảo,TOAN04,Phương trình vi phân
+SV0292,Đặng Hoàng Thảo,TOAN07,Giải tích số
+SV0292,Đặng Hoàng Thảo,TOAN02,Đại số đại cương
+SV0293,Trần Gia Trang,VLY06,Cơ học lượng tử
+SV0293,Trần Gia Trang,VLY02,Nhiệt học
+SV0294,Ngô Bảo Hải,HOA02,Hóa đại cương 2
+SV0294,Ngô Bảo Hải,HOA04,Hóa vô cơ 2
+SV0295,Đặng Khánh Uyên,ANH01,Nghe nói 1
+SV0295,Đặng Khánh Uyên,ANH02,Nghe nói 2
+SV0295,Đặng Khánh Uyên,ANH07,Dẫn luận ngôn ngữ học
+SV0296,Hồ Bảo Quân,CNTT04,Cơ sở dữ liệu
+SV0296,Hồ Bảo Quân,CNTT06,Mạng máy tính
+SV0296,Hồ Bảo Quân,CNTT03,Lý thuyết đồ thị
+SV0297,Hoàng Bảo Đạt,TOAN07,Giải tích số
+SV0297,Hoàng Bảo Đạt,TOAN01,Giải tích hàm
+SV0298,Dương Hoàng Thịnh,VLY07,Vật lý chất rắn
+SV0298,Dương Hoàng Thịnh,VLY02,Nhiệt học
+SV0299,Vũ Văn Dũng,HOA01,Hóa đại cương 1
+SV0299,Vũ Văn Dũng,HOA03,Hóa vô cơ 1
+SV0299,Vũ Văn Dũng,HOA06,Hóa hữu cơ 2
+SV0300,Huỳnh Ngọc Nhật,ANH02,Nghe nói 2
+SV0300,Huỳnh Ngọc Nhật,ANH05,Ngữ âm thực hành
+SV0301,Vũ Hoàng Hải,CNTT04,Cơ sở dữ liệu
+SV0301,Vũ Hoàng Hải,CNTT02,Cấu trúc dữ liệu
+SV0301,Vũ Hoàng Hải,CNTT07,Lập trình hướng đối tượng
+SV0302,Đặng Hải Châu,TOAN02,Đại số đại cương
+SV0302,Đặng Hải Châu,TOAN04,Phương trình vi phân
+SV0302,Đặng Hải Châu,TOAN03,Số học thuật toán
+SV0303,Bùi Thanh Dũng,VLY01,Cơ học đại cương
+SV0303,Bùi Thanh Dũng,VLY02,Nhiệt học
+SV0304,Huỳnh Hoàng Trúc,HOA04,Hóa vô cơ 2
+SV0304,Huỳnh Hoàng Trúc,HOA03,Hóa vô cơ 1
+SV0304,Huỳnh Hoàng Trúc,HOA06,Hóa hữu cơ 2
+SV0305,Đặng Đức Tú,ANH02,Nghe nói 2
+SV0305,Đặng Đức Tú,ANH03,Đọc viết 1
+SV0305,Đặng Đức Tú,ANH06,Ngữ pháp nâng cao
+SV0306,Đặng Khánh Châu,CNTT05,Hệ điều hành
+SV0306,Đặng Khánh Châu,CNTT06,Mạng máy tính
+SV0306,Đặng Khánh Châu,CNTT03,Lý thuyết đồ thị
+SV0307,Võ Ngọc Sơn,TOAN04,Phương trình vi phân
+SV0307,Võ Ngọc Sơn,TOAN03,Số học thuật toán
+SV0308,Vũ Văn Sơn,VLY06,Cơ học lượng tử
+SV0308,Vũ Văn Sơn,VLY05,Vật lý nguyên tử
+SV0309,Nguyễn Ngọc Nhi,HOA07,Hóa phân tích 1
+SV0309,Nguyễn Ngọc Nhi,HOA03,Hóa vô cơ 1
+SV0309,Nguyễn Ngọc Nhi,HOA06,Hóa hữu cơ 2
+SV0310,Huỳnh Hoàng Linh,ANH04,Đọc viết 2
+SV0310,Huỳnh Hoàng Linh,ANH03,Đọc viết 1
+SV0311,Vũ Văn Hiếu,CNTT02,Cấu trúc dữ liệu
+SV0311,Vũ Văn Hiếu,CNTT04,Cơ sở dữ liệu
+SV0312,Ngô Gia Sơn,TOAN05,Toán rời rạc nâng cao
+SV0312,Ngô Gia Sơn,TOAN07,Giải tích số
+SV0312,Ngô Gia Sơn,TOAN03,Số học thuật toán
+SV0313,Trần Anh Thảo,VLY02,Nhiệt học
+SV0313,Trần Anh Thảo,VLY01,Cơ học đại cương
+SV0313,Trần Anh Thảo,VLY07,Vật lý chất rắn
+SV0314,Võ Phương Sơn,HOA01,Hóa đại cương 1
+SV0314,Võ Phương Sơn,HOA07,Hóa phân tích 1
+SV0314,Võ Phương Sơn,HOA06,Hóa hữu cơ 2
+SV0315,Huỳnh Đức Uyên,ANH05,Ngữ âm thực hành
+SV0315,Huỳnh Đức Uyên,ANH01,Nghe nói 1
+SV0315,Huỳnh Đức Uyên,ANH07,Dẫn luận ngôn ngữ học
+SV0315,Huỳnh Đức Uyên,DC02,Giải tích 2
+SV0316,Hồ Quốc Quân,CNTT04,Cơ sở dữ liệu
+SV0316,Hồ Quốc Quân,CNTT02,Cấu trúc dữ liệu
+SV0317,Ngô Hoàng Khoa,TOAN01,Giải tích hàm
+SV0317,Ngô Hoàng Khoa,TOAN03,Số học thuật toán
+SV0318,Hoàng Tuấn Dũng,VLY01,Cơ học đại cương
+SV0318,Hoàng Tuấn Dũng,VLY06,Cơ học lượng tử
+SV0319,Huỳnh Hoàng An,HOA02,Hóa đại cương 2
+SV0319,Huỳnh Hoàng An,HOA03,Hóa vô cơ 1
+SV0319,Huỳnh Hoàng An,HOA05,Hóa hữu cơ 1
+SV0320,Đỗ Thị Tâm,ANH06,Ngữ pháp nâng cao
+SV0320,Đỗ Thị Tâm,ANH04,Đọc viết 2
+SV0321,Võ Hải Giang,CNTT03,Lý thuyết đồ thị
+SV0321,Võ Hải Giang,CNTT01,Nhập môn lập trình
+SV0322,Vũ Văn Hải,TOAN03,Số học thuật toán
+SV0322,Vũ Văn Hải,TOAN02,Đại số đại cương
+SV0323,Trần Thị Giang,VLY03,Điện từ học
+SV0323,Trần Thị Giang,VLY04,Quang học
+SV0324,Hồ Văn Vinh,HOA04,Hóa vô cơ 2
+SV0324,Hồ Văn Vinh,HOA05,Hóa hữu cơ 1
+SV0325,Lý Quốc Trang,ANH06,Ngữ pháp nâng cao
+SV0325,Lý Quốc Trang,ANH01,Nghe nói 1
+SV0326,Võ Văn Phúc,CNTT01,Nhập môn lập trình
+SV0326,Võ Văn Phúc,CNTT05,Hệ điều hành
+SV0326,Võ Văn Phúc,DC03,Đại số tuyến tính
+SV0327,Trần Gia Thảo,TOAN02,Đại số đại cương
+SV0327,Trần Gia Thảo,TOAN04,Phương trình vi phân
+SV0328,Lý Minh Nhi,VLY05,Vật lý nguyên tử
+SV0328,Lý Minh Nhi,VLY04,Quang học
+SV0328,Lý Minh Nhi,VLY07,Vật lý chất rắn
+SV0329,Dương Văn Phong,HOA07,Hóa phân tích 1
+SV0329,Dương Văn Phong,HOA02,Hóa đại cương 2
+SV0329,Dương Văn Phong,HOA04,Hóa vô cơ 2
+SV0330,Huỳnh Minh Thịnh,ANH01,Nghe nói 1
+SV0330,Huỳnh Minh Thịnh,ANH07,Dẫn luận ngôn ngữ học
+SV0331,Nguyễn Minh Trúc,CNTT04,Cơ sở dữ liệu
+SV0331,Nguyễn Minh Trúc,CNTT06,Mạng máy tính
+SV0332,Dương Bảo Tú,TOAN02,Đại số đại cương
+SV0332,Dương Bảo Tú,TOAN04,Phương trình vi phân
+SV0332,Dương Bảo Tú,TOAN03,Số học thuật toán
+SV0333,Đặng Văn Nam,VLY05,Vật lý nguyên tử
+SV0333,Đặng Văn Nam,VLY06,Cơ học lượng tử
+SV0333,Đặng Văn Nam,VLY07,Vật lý chất rắn
+SV0333,Đặng Văn Nam,ANH04,Đọc viết 2
+SV0334,Hồ Gia Long,HOA06,Hóa hữu cơ 2
+SV0334,Hồ Gia Long,HOA03,Hóa vô cơ 1
+SV0334,Hồ Gia Long,HOA05,Hóa hữu cơ 1
+SV0335,Dương Anh Linh,ANH07,Dẫn luận ngôn ngữ học
+SV0335,Dương Anh Linh,ANH01,Nghe nói 1
+SV0335,Dương Anh Linh,ANH04,Đọc viết 2
+SV0336,Huỳnh Tuấn Phong,CNTT06,Mạng máy tính
+SV0336,Huỳnh Tuấn Phong,CNTT02,Cấu trúc dữ liệu
+SV0337,Phạm Tuấn Khánh,TOAN05,Toán rời rạc nâng cao
+SV0337,Phạm Tuấn Khánh,TOAN03,Số học thuật toán
+SV0338,Lê Hoàng Khoa,VLY07,Vật lý chất rắn
+SV0338,Lê Hoàng Khoa,VLY04,Quang học
+SV0338,Lê Hoàng Khoa,VLY02,Nhiệt học
+SV0339,Bùi Minh Tâm,HOA02,Hóa đại cương 2
+SV0339,Bùi Minh Tâm,HOA04,Hóa vô cơ 2
+SV0340,Hoàng Bảo Trúc,ANH06,Ngữ pháp nâng cao
+SV0340,Hoàng Bảo Trúc,ANH04,Đọc viết 2
+SV0340,Hoàng Bảo Trúc,ANH02,Nghe nói 2
+SV0341,Đặng Thành Phúc,CNTT01,Nhập môn lập trình
+SV0341,Đặng Thành Phúc,CNTT02,Cấu trúc dữ liệu
+SV0341,Đặng Thành Phúc,CNTT04,Cơ sở dữ liệu
+SV0342,Ngô Phương Quỳnh,TOAN05,Toán rời rạc nâng cao
+SV0342,Ngô Phương Quỳnh,TOAN02,Đại số đại cương
+SV0342,Ngô Phương Quỳnh,TOAN01,Giải tích hàm
+SV0343,Trần Phương An,VLY05,Vật lý nguyên tử
+SV0343,Trần Phương An,VLY02,Nhiệt học
+SV0343,Trần Phương An,VLY06,Cơ học lượng tử
+SV0344,Võ Ngọc Thịnh,HOA04,Hóa vô cơ 2
+SV0344,Võ Ngọc Thịnh,HOA02,Hóa đại cương 2
+SV0345,Phan Thành Huy,ANH02,Nghe nói 2
+SV0345,Phan Thành Huy,ANH01,Nghe nói 1
+SV0345,Phan Thành Huy,ANH06,Ngữ pháp nâng cao
+SV0346,Lê Khánh Tâm,CNTT01,Nhập môn lập trình
+SV0346,Lê Khánh Tâm,CNTT05,Hệ điều hành
+SV0347,Phạm Thành Nhật,TOAN04,Phương trình vi phân
+SV0347,Phạm Thành Nhật,TOAN01,Giải tích hàm
+SV0348,Lý Bảo Ngân,VLY04,Quang học
+SV0348,Lý Bảo Ngân,VLY01,Cơ học đại cương
+SV0349,Trần Anh Hiếu,HOA01,Hóa đại cương 1
+SV0349,Trần Anh Hiếu,HOA05,Hóa hữu cơ 1
+SV0350,Hoàng Gia Tú,ANH06,Ngữ pháp nâng cao
+SV0350,Hoàng Gia Tú,ANH07,Dẫn luận ngôn ngữ học
+SV0350,Hoàng Gia Tú,ANH02,Nghe nói 2
+SV0351,Lê Thị Huy,CNTT02,Cấu trúc dữ liệu
+SV0351,Lê Thị Huy,CNTT04,Cơ sở dữ liệu
+SV0352,Võ Minh Sơn,TOAN01,Giải tích hàm
+SV0352,Võ Minh Sơn,TOAN04,Phương trình vi phân
+SV0353,Hoàng Hải Châu,VLY04,Quang học
+SV0353,Hoàng Hải Châu,VLY02,Nhiệt học
+SV0353,Hoàng Hải Châu,VLY01,Cơ học đại cương
+SV0354,Nguyễn Phương Dũng,HOA03,Hóa vô cơ 1
+SV0354,Nguyễn Phương Dũng,HOA02,Hóa đại cương 2
+SV0354,Nguyễn Phương Dũng,HOA04,Hóa vô cơ 2
+SV0355,Phan Thị Mai,ANH02,Nghe nói 2
+SV0355,Phan Thị Mai,ANH06,Ngữ pháp nâng cao
+SV0356,Phạm Quốc Khoa,CNTT06,Mạng máy tính
+SV0356,Phạm Quốc Khoa,CNTT07,Lập trình hướng đối tượng
+SV0356,Phạm Quốc Khoa,CNTT02,Cấu trúc dữ liệu
+SV0357,Phạm Thành Đạt,TOAN03,Số học thuật toán
+SV0357,Phạm Thành Đạt,TOAN05,Toán rời rạc nâng cao
+SV0357,Phạm Thành Đạt,TOAN04,Phương trình vi phân
+SV0358,Nguyễn Quốc Hải,VLY06,Cơ học lượng tử
+SV0358,Nguyễn Quốc Hải,VLY05,Vật lý nguyên tử
+SV0358,Nguyễn Quốc Hải,VLY03,Điện từ học
+SV0359,Trần Thanh Nhật,HOA02,Hóa đại cương 2
+SV0359,Trần Thanh Nhật,HOA07,Hóa phân tích 1
+SV0360,Bùi Gia Long,ANH04,Đọc viết 2
+SV0360,Bùi Gia Long,ANH07,Dẫn luận ngôn ngữ học
+SV0360,Bùi Gia Long,ANH03,Đọc viết 1
+SV0361,Dương Phương An,CNTT07,Lập trình hướng đối tượng
+SV0361,Dương Phương An,CNTT03,Lý thuyết đồ thị
+SV0361,Dương Phương An,CNTT02,Cấu trúc dữ liệu
+SV0361,Dương Phương An,DC03,Đại số tuyến tính
+SV0362,Dương Hoàng Trúc,TOAN01,Giải tích hàm
+SV0362,Dương Hoàng Trúc,TOAN06,Quy hoạch tuyến tính
+SV0362,Dương Hoàng Trúc,TOAN07,Giải tích số
+SV0363,Lý Minh Quân,VLY01,Cơ học đại cương
+SV0363,Lý Minh Quân,VLY02,Nhiệt học
+SV0364,Đặng Đức Nam,HOA02,Hóa đại cương 2
+SV0364,Đặng Đức Nam,HOA01,Hóa đại cương 1
+SV0365,Hoàng Khánh Quỳnh,ANH05,Ngữ âm thực hành
+SV0365,Hoàng Khánh Quỳnh,ANH03,Đọc viết 1
+SV0365,Hoàng Khánh Quỳnh,ANH01,Nghe nói 1
+SV0366,Hồ Hoàng Long,CNTT03,Lý thuyết đồ thị
+SV0366,Hồ Hoàng Long,CNTT04,Cơ sở dữ liệu
+SV0367,Đặng Hoàng Phúc,TOAN07,Giải tích số
+SV0367,Đặng Hoàng Phúc,TOAN04,Phương trình vi phân
+SV0367,Đặng Hoàng Phúc,TOAN05,Toán rời rạc nâng cao
+SV0368,Đỗ Đức Long,VLY04,Quang học
+SV0368,Đỗ Đức Long,VLY07,Vật lý chất rắn
+SV0368,Đỗ Đức Long,VLY03,Điện từ học
+SV0369,Lý Quốc Nam,HOA07,Hóa phân tích 1
+SV0369,Lý Quốc Nam,HOA02,Hóa đại cương 2
+SV0369,Lý Quốc Nam,HOA05,Hóa hữu cơ 1
+SV0370,Bùi Khánh Dũng,ANH01,Nghe nói 1
+SV0370,Bùi Khánh Dũng,ANH04,Đọc viết 2
+SV0370,Bùi Khánh Dũng,ANH03,Đọc viết 1
+SV0371,Bùi Hải Mai,CNTT02,Cấu trúc dữ liệu
+SV0371,Bùi Hải Mai,CNTT07,Lập trình hướng đối tượng
+SV0372,Phan Khánh Khoa,TOAN03,Số học thuật toán
+SV0372,Phan Khánh Khoa,TOAN02,Đại số đại cương
+SV0373,Phan Minh Nam,VLY03,Điện từ học
+SV0373,Phan Minh Nam,VLY01,Cơ học đại cương
+SV0374,Bùi Khánh Vinh,HOA05,Hóa hữu cơ 1
+SV0374,Bùi Khánh Vinh,HOA07,Hóa phân tích 1
+SV0374,Bùi Khánh Vinh,HOA06,Hóa hữu cơ 2
+SV0375,Hồ Minh Châu,ANH04,Đọc viết 2
+SV0375,Hồ Minh Châu,ANH03,Đọc viết 1
+SV0376,Võ Thanh Hà,CNTT07,Lập trình hướng đối tượng
+SV0376,Võ Thanh Hà,CNTT02,Cấu trúc dữ liệu
+SV0376,Võ Thanh Hà,CNTT05,Hệ điều hành
+SV0377,Lý Gia Mai,TOAN01,Giải tích hàm
+SV0377,Lý Gia Mai,TOAN05,Toán rời rạc nâng cao
+SV0378,Lý Minh Phúc,VLY06,Cơ học lượng tử
+SV0378,Lý Minh Phúc,VLY04,Quang học
+SV0378,Lý Minh Phúc,VLY03,Điện từ học
+SV0379,Dương Đức Đạt,HOA06,Hóa hữu cơ 2
+SV0379,Dương Đức Đạt,HOA07,Hóa phân tích 1
+SV0380,Nguyễn Khánh Nhi,ANH04,Đọc viết 2
+SV0380,Nguyễn Khánh Nhi,ANH01,Nghe nói 1
+SV0380,Nguyễn Khánh Nhi,ANH06,Ngữ pháp nâng cao
+SV0381,Vũ Khánh Đạt,CNTT04,Cơ sở dữ liệu
+SV0381,Vũ Khánh Đạt,CNTT01,Nhập môn lập trình
+SV0381,Vũ Khánh Đạt,CNTT02,Cấu trúc dữ liệu
+SV0382,Dương Thanh Nhi,TOAN02,Đại số đại cương
+SV0382,Dương Thanh Nhi,TOAN07,Giải tích số
+SV0382,Dương Thanh Nhi,TOAN05,Toán rời rạc nâng cao
+SV0383,Lý Đức Phúc,VLY04,Quang học
+SV0383,Lý Đức Phúc,VLY02,Nhiệt học
+SV0383,Lý Đức Phúc,VLY05,Vật lý nguyên tử
+SV0384,Huỳnh Phương Trúc,HOA03,Hóa vô cơ 1
+SV0384,Huỳnh Phương Trúc,HOA04,Hóa vô cơ 2
+SV0385,Phan Quốc Huy,ANH02,Nghe nói 2
+SV0385,Phan Quốc Huy,ANH03,Đọc viết 1
+SV0385,Phan Quốc Huy,ANH05,Ngữ âm thực hành
+SV0386,Lê Đức Khánh,CNTT02,Cấu trúc dữ liệu
+SV0386,Lê Đức Khánh,CNTT06,Mạng máy tính
+SV0386,Lê Đức Khánh,CNTT07,Lập trình hướng đối tượng
+SV0387,Huỳnh Thị Huy,TOAN04,Phương trình vi phân
+SV0387,Huỳnh Thị Huy,TOAN07,Giải tích số
+SV0388,Phạm Thành Phong,VLY01,Cơ học đại cương
+SV0388,Phạm Thành Phong,VLY02,Nhiệt học
+SV0388,Phạm Thành Phong,VLY05,Vật lý nguyên tử
+SV0389,Võ Phương Quân,HOA06,Hóa hữu cơ 2
+SV0389,Võ Phương Quân,HOA03,Hóa vô cơ 1
+SV0389,Võ Phương Quân,HOA05,Hóa hữu cơ 1
+SV0390,Huỳnh Thị Thảo,ANH03,Đọc viết 1
+SV0390,Huỳnh Thị Thảo,ANH05,Ngữ âm thực hành
+SV0390,Huỳnh Thị Thảo,ANH07,Dẫn luận ngôn ngữ học
+SV0391,Lê Hải Bình,CNTT06,Mạng máy tính
+SV0391,Lê Hải Bình,CNTT03,Lý thuyết đồ thị
+SV0391,Lê Hải Bình,CNTT05,Hệ điều hành
+SV0392,Nguyễn Hải Khánh,TOAN06,Quy hoạch tuyến tính
+SV0392,Nguyễn Hải Khánh,TOAN04,Phương trình vi phân
+SV0392,Nguyễn Hải Khánh,TOAN07,Giải tích số
+SV0393,Dương Ngọc Thịnh,VLY05,Vật lý nguyên tử
+SV0393,Dương Ngọc Thịnh,VLY01,Cơ học đại cương
+SV0393,Dương Ngọc Thịnh,VLY07,Vật lý chất rắn
+SV0393,Dương Ngọc Thịnh,ANH02,Nghe nói 2
+SV0394,Lê Gia Trang,HOA05,Hóa hữu cơ 1
+SV0394,Lê Gia Trang,HOA07,Hóa phân tích 1
+SV0394,Lê Gia Trang,TOAN02,Đại số đại cương
+SV0395,Trần Phương Tú,ANH07,Dẫn luận ngôn ngữ học
+SV0395,Trần Phương Tú,ANH05,Ngữ âm thực hành
+SV0395,Trần Phương Tú,ANH02,Nghe nói 2
+SV0396,Bùi Anh Phong,CNTT07,Lập trình hướng đối tượng
+SV0396,Bùi Anh Phong,CNTT05,Hệ điều hành
+SV0397,Phan Ngọc Khoa,TOAN01,Giải tích hàm
+SV0397,Phan Ngọc Khoa,TOAN04,Phương trình vi phân
+SV0398,Đặng Khánh Phong,VLY04,Quang học
+SV0398,Đặng Khánh Phong,VLY06,Cơ học lượng tử
+SV0398,Đặng Khánh Phong,VLY05,Vật lý nguyên tử
+SV0399,Hồ Thanh Linh,HOA06,Hóa hữu cơ 2
+SV0399,Hồ Thanh Linh,HOA03,Hóa vô cơ 1
+SV0399,Hồ Thanh Linh,HOA04,Hóa vô cơ 2
+SV0400,Vũ Quốc Thảo,ANH01,Nghe nói 1
+SV0400,Vũ Quốc Thảo,ANH04,Đọc viết 2
+SV0400,Vũ Quốc Thảo,ANH07,Dẫn luận ngôn ngữ học
+SV0401,Phan Thành Nhật,CNTT06,Mạng máy tính
+SV0401,Phan Thành Nhật,CNTT07,Lập trình hướng đối tượng
+SV0401,Phan Thành Nhật,CNTT02,Cấu trúc dữ liệu
+SV0402,Lê Phương Quỳnh,TOAN05,Toán rời rạc nâng cao
+SV0402,Lê Phương Quỳnh,TOAN04,Phương trình vi phân
+SV0403,Lý Hoàng Giang,VLY04,Quang học
+SV0403,Lý Hoàng Giang,VLY05,Vật lý nguyên tử
+SV0403,Lý Hoàng Giang,ANH03,Đọc viết 1
+SV0404,Bùi Ngọc Mai,HOA01,Hóa đại cương 1
+SV0404,Bùi Ngọc Mai,HOA06,Hóa hữu cơ 2
+SV0405,Vũ Ngọc Trang,ANH06,Ngữ pháp nâng cao
+SV0405,Vũ Ngọc Trang,ANH02,Nghe nói 2
+SV0406,Đặng Thành Trang,CNTT02,Cấu trúc dữ liệu
+SV0406,Đặng Thành Trang,CNTT01,Nhập môn lập trình
+SV0407,Bùi Hải An,TOAN05,Toán rời rạc nâng cao
+SV0407,Bùi Hải An,TOAN04,Phương trình vi phân
+SV0408,Trần Bảo Hiếu,VLY04,Quang học
+SV0408,Trần Bảo Hiếu,VLY03,Điện từ học
+SV0409,Vũ Bảo An,HOA04,Hóa vô cơ 2
+SV0409,Vũ Bảo An,HOA07,Hóa phân tích 1
+SV0410,Đặng Gia Uyên,ANH02,Nghe nói 2
+SV0410,Đặng Gia Uyên,ANH07,Dẫn luận ngôn ngữ học
+SV0411,Võ Anh Uyên,CNTT06,Mạng máy tính
+SV0411,Võ Anh Uyên,CNTT07,Lập trình hướng đối tượng
+SV0412,Lý Anh Nam,TOAN07,Giải tích số
+SV0412,Lý Anh Nam,TOAN04,Phương trình vi phân
+SV0413,Hoàng Bảo Thảo,VLY01,Cơ học đại cương
+SV0413,Hoàng Bảo Thảo,VLY03,Điện từ học
+SV0413,Hoàng Bảo Thảo,VLY06,Cơ học lượng tử
+SV0414,Phạm Bảo Thảo,HOA05,Hóa hữu cơ 1
+SV0414,Phạm Bảo Thảo,HOA04,Hóa vô cơ 2
+SV0415,Huỳnh Thành Vinh,ANH01,Nghe nói 1
+SV0415,Huỳnh Thành Vinh,ANH03,Đọc viết 1
+SV0416,Phan Quốc Châu,CNTT07,Lập trình hướng đối tượng
+SV0416,Phan Quốc Châu,CNTT06,Mạng máy tính
+SV0416,Phan Quốc Châu,CNTT01,Nhập môn lập trình
+SV0417,Trần Thành Trang,TOAN02,Đại số đại cương
+SV0417,Trần Thành Trang,TOAN03,Số học thuật toán
+SV0418,Vũ Quốc Châu,VLY01,Cơ học đại cương
+SV0418,Vũ Quốc Châu,VLY03,Điện từ học
+SV0418,Vũ Quốc Châu,VLY07,Vật lý chất rắn
+SV0418,Vũ Quốc Châu,DC05,Triết học Mác - Lênin
+SV0419,Phan Ngọc Châu,HOA07,Hóa phân tích 1
+SV0419,Phan Ngọc Châu,HOA04,Hóa vô cơ 2
+SV0419,Phan Ngọc Châu,HOA01,Hóa đại cương 1
+SV0420,Dương Thị Quỳnh,ANH04,Đọc viết 2
+SV0420,Dương Thị Quỳnh,ANH05,Ngữ âm thực hành
+SV0421,Nguyễn Văn Mai,CNTT03,Lý thuyết đồ thị
+SV0421,Nguyễn Văn Mai,CNTT07,Lập trình hướng đối tượng
+SV0421,Nguyễn Văn Mai,CNTT05,Hệ điều hành
+SV0422,Đỗ Gia Ngân,TOAN03,Số học thuật toán
+SV0422,Đỗ Gia Ngân,TOAN05,Toán rời rạc nâng cao
+SV0422,Đỗ Gia Ngân,TOAN01,Giải tích hàm
+SV0422,Đỗ Gia Ngân,DC02,Giải tích 2
+SV0423,Nguyễn Văn Dũng,VLY02,Nhiệt học
+SV0423,Nguyễn Văn Dũng,VLY01,Cơ học đại cương
+SV0423,Nguyễn Văn Dũng,VLY07,Vật lý chất rắn
+SV0424,Đỗ Hải Nhật,HOA01,Hóa đại cương 1
+SV0424,Đỗ Hải Nhật,HOA05,Hóa hữu cơ 1
+SV0424,Đỗ Hải Nhật,HOA06,Hóa hữu cơ 2
+SV0425,Huỳnh Thị Thảo,ANH04,Đọc viết 2
+SV0425,Huỳnh Thị Thảo,ANH06,Ngữ pháp nâng cao
+SV0425,Huỳnh Thị Thảo,ANH02,Nghe nói 2
+SV0426,Huỳnh Thị Phong,CNTT04,Cơ sở dữ liệu
+SV0426,Huỳnh Thị Phong,CNTT07,Lập trình hướng đối tượng
+SV0427,Trần Quốc Nhi,TOAN05,Toán rời rạc nâng cao
+SV0427,Trần Quốc Nhi,TOAN03,Số học thuật toán
+SV0428,Phạm Đức Ngân,VLY07,Vật lý chất rắn
+SV0428,Phạm Đức Ngân,VLY06,Cơ học lượng tử
+SV0429,Phạm Đức Trang,HOA04,Hóa vô cơ 2
+SV0429,Phạm Đức Trang,HOA02,Hóa đại cương 2
+SV0429,Phạm Đức Trang,HOA05,Hóa hữu cơ 1
+SV0430,Võ Phương Thảo,ANH07,Dẫn luận ngôn ngữ học
+SV0430,Võ Phương Thảo,ANH05,Ngữ âm thực hành
+SV0430,Võ Phương Thảo,ANH03,Đọc viết 1
+SV0431,Võ Quốc Châu,CNTT07,Lập trình hướng đối tượng
+SV0431,Võ Quốc Châu,CNTT01,Nhập môn lập trình
+SV0432,Phạm Khánh Nhi,TOAN05,Toán rời rạc nâng cao
+SV0432,Phạm Khánh Nhi,TOAN06,Quy hoạch tuyến tính
+SV0433,Bùi Phương Sơn,VLY02,Nhiệt học
+SV0433,Bùi Phương Sơn,VLY04,Quang học
+SV0434,Trần Thị Nhi,HOA07,Hóa phân tích 1
+SV0434,Trần Thị Nhi,HOA03,Hóa vô cơ 1
+SV0434,Trần Thị Nhi,HOA02,Hóa đại cương 2
+SV0435,Đỗ Đức Châu,ANH05,Ngữ âm thực hành
+SV0435,Đỗ Đức Châu,ANH04,Đọc viết 2
+SV0436,Nguyễn Quốc Huy,CNTT03,Lý thuyết đồ thị
+SV0436,Nguyễn Quốc Huy,CNTT04,Cơ sở dữ liệu
+SV0437,Bùi Quốc Thảo,TOAN05,Toán rời rạc nâng cao
+SV0437,Bùi Quốc Thảo,TOAN01,Giải tích hàm
+SV0437,Bùi Quốc Thảo,TOAN04,Phương trình vi phân
+SV0438,Lê Khánh Nam,VLY04,Quang học
+SV0438,Lê Khánh Nam,VLY07,Vật lý chất rắn
+SV0438,Lê Khánh Nam,VLY02,Nhiệt học
+SV0439,Võ Tuấn Hiếu,HOA02,Hóa đại cương 2
+SV0439,Võ Tuấn Hiếu,HOA01,Hóa đại cương 1
+SV0440,Dương Văn Khoa,ANH01,Nghe nói 1
+SV0440,Dương Văn Khoa,ANH04,Đọc viết 2
+SV0440,Dương Văn Khoa,ANH03,Đọc viết 1
+SV0441,Đặng Hoàng Khánh,CNTT06,Mạng máy tính
+SV0441,Đặng Hoàng Khánh,CNTT03,Lý thuyết đồ thị
+SV0442,Lê Hải Trang,TOAN04,Phương trình vi phân
+SV0442,Lê Hải Trang,TOAN03,Số học thuật toán
+SV0442,Lê Hải Trang,TOAN02,Đại số đại cương
+SV0443,Võ Quốc Hải,VLY07,Vật lý chất rắn
+SV0443,Võ Quốc Hải,VLY05,Vật lý nguyên tử
+SV0444,Hồ Phương Hà,HOA04,Hóa vô cơ 2
+SV0444,Hồ Phương Hà,HOA05,Hóa hữu cơ 1
+SV0444,Hồ Phương Hà,HOA06,Hóa hữu cơ 2
+SV0445,Đặng Tuấn Hà,ANH07,Dẫn luận ngôn ngữ học
+SV0445,Đặng Tuấn Hà,ANH03,Đọc viết 1
+SV0445,Đặng Tuấn Hà,ANH05,Ngữ âm thực hành
+SV0446,Võ Bảo Phúc,CNTT04,Cơ sở dữ liệu
+SV0446,Võ Bảo Phúc,CNTT06,Mạng máy tính
+SV0447,Nguyễn Khánh Uyên,TOAN06,Quy hoạch tuyến tính
+SV0447,Nguyễn Khánh Uyên,TOAN01,Giải tích hàm
+SV0447,Nguyễn Khánh Uyên,TOAN05,Toán rời rạc nâng cao
+SV0447,Nguyễn Khánh Uyên,DC04,Xác suất thống kê
+SV0448,Phạm Gia Dũng,VLY03,Điện từ học
+SV0448,Phạm Gia Dũng,VLY06,Cơ học lượng tử
+SV0448,Phạm Gia Dũng,VLY04,Quang học
+SV0449,Huỳnh Ngọc Nam,HOA07,Hóa phân tích 1
+SV0449,Huỳnh Ngọc Nam,HOA03,Hóa vô cơ 1
+SV0449,Huỳnh Ngọc Nam,HOA05,Hóa hữu cơ 1
+SV0450,Đỗ Ngọc Nam,ANH03,Đọc viết 1
+SV0450,Đỗ Ngọc Nam,ANH05,Ngữ âm thực hành
+SV0451,Phan Minh Giang,CNTT03,Lý thuyết đồ thị
+SV0451,Phan Minh Giang,CNTT06,Mạng máy tính
+SV0451,Phan Minh Giang,CNTT07,Lập trình hướng đối tượng
+SV0452,Đặng Hải Nhật,TOAN07,Giải tích số
+SV0452,Đặng Hải Nhật,TOAN05,Toán rời rạc nâng cao
+SV0453,Huỳnh Anh Hiếu,VLY03,Điện từ học
+SV0453,Huỳnh Anh Hiếu,VLY06,Cơ học lượng tử
+SV0453,Huỳnh Anh Hiếu,VLY01,Cơ học đại cương
+SV0454,Bùi Bảo Sơn,HOA04,Hóa vô cơ 2
+SV0454,Bùi Bảo Sơn,HOA01,Hóa đại cương 1
+SV0454,Bùi Bảo Sơn,HOA06,Hóa hữu cơ 2
+SV0455,Phan Quốc Sơn,ANH07,Dẫn luận ngôn ngữ học
+SV0455,Phan Quốc Sơn,ANH03,Đọc viết 1
+SV0455,Phan Quốc Sơn,ANH05,Ngữ âm thực hành
+SV0456,Đỗ Khánh Thịnh,CNTT07,Lập trình hướng đối tượng
+SV0456,Đỗ Khánh Thịnh,CNTT04,Cơ sở dữ liệu
+SV0457,Đỗ Văn Hải,TOAN02,Đại số đại cương
+SV0457,Đỗ Văn Hải,TOAN01,Giải tích hàm
+SV0457,Đỗ Văn Hải,TOAN06,Quy hoạch tuyến tính
+SV0458,Lê Minh Thịnh,VLY07,Vật lý chất rắn
+SV0458,Lê Minh Thịnh,VLY06,Cơ học lượng tử
+SV0459,Ngô Đức Khánh,HOA02,Hóa đại cương 2
+SV0459,Ngô Đức Khánh,HOA05,Hóa hữu cơ 1
+SV0459,Ngô Đức Khánh,HOA06,Hóa hữu cơ 2
+SV0460,Ngô Quốc Khoa,ANH07,Dẫn luận ngôn ngữ học
+SV0460,Ngô Quốc Khoa,ANH01,Nghe nói 1
+SV0460,Ngô Quốc Khoa,ANH03,Đọc viết 1
+SV0460,Ngô Quốc Khoa,VLY03,Điện từ học
+SV0461,Nguyễn Gia Châu,CNTT02,Cấu trúc dữ liệu
+SV0461,Nguyễn Gia Châu,CNTT06,Mạng máy tính
+SV0462,Nguyễn Anh Tú,TOAN05,Toán rời rạc nâng cao
+SV0462,Nguyễn Anh Tú,TOAN01,Giải tích hàm
+SV0462,Nguyễn Anh Tú,TOAN07,Giải tích số
+SV0463,Ngô Anh Hiếu,VLY05,Vật lý nguyên tử
+SV0463,Ngô Anh Hiếu,VLY03,Điện từ học
+SV0464,Hoàng Đức Long,HOA07,Hóa phân tích 1
+SV0464,Hoàng Đức Long,HOA01,Hóa đại cương 1
+SV0464,Hoàng Đức Long,HOA05,Hóa hữu cơ 1
+SV0465,Dương Bảo Vinh,ANH06,Ngữ pháp nâng cao
+SV0465,Dương Bảo Vinh,ANH05,Ngữ âm thực hành
+SV0466,Hồ Anh Hải,CNTT07,Lập trình hướng đối tượng
+SV0466,Hồ Anh Hải,CNTT03,Lý thuyết đồ thị
+SV0467,Trần Thanh Long,TOAN02,Đại số đại cương
+SV0467,Trần Thanh Long,TOAN05,Toán rời rạc nâng cao
+SV0467,Trần Thanh Long,TOAN07,Giải tích số
+SV0468,Vũ Hoàng Khoa,VLY03,Điện từ học
+SV0468,Vũ Hoàng Khoa,VLY02,Nhiệt học
+SV0468,Vũ Hoàng Khoa,VLY06,Cơ học lượng tử
+SV0469,Lê Hoàng Tú,HOA06,Hóa hữu cơ 2
+SV0469,Lê Hoàng Tú,HOA02,Hóa đại cương 2
+SV0469,Lê Hoàng Tú,HOA01,Hóa đại cương 1
+SV0470,Võ Minh Hiếu,ANH02,Nghe nói 2
+SV0470,Võ Minh Hiếu,ANH07,Dẫn luận ngôn ngữ học
+SV0471,Hồ Bảo Bình,CNTT03,Lý thuyết đồ thị
+SV0471,Hồ Bảo Bình,CNTT01,Nhập môn lập trình
+SV0472,Nguyễn Thị Tú,TOAN01,Giải tích hàm
+SV0472,Nguyễn Thị Tú,TOAN03,Số học thuật toán
+SV0473,Vũ Thị Tú,VLY03,Điện từ học
+SV0473,Vũ Thị Tú,VLY01,Cơ học đại cương
+SV0474,Lê Gia Hiếu,HOA03,Hóa vô cơ 1
+SV0474,Lê Gia Hiếu,HOA05,Hóa hữu cơ 1
+SV0474,Lê Gia Hiếu,HOA06,Hóa hữu cơ 2
+SV0475,Lý Thanh An,ANH06,Ngữ pháp nâng cao
+SV0475,Lý Thanh An,ANH07,Dẫn luận ngôn ngữ học
+SV0476,Phan Thị Ngân,CNTT06,Mạng máy tính
+SV0476,Phan Thị Ngân,CNTT04,Cơ sở dữ liệu
+SV0476,Phan Thị Ngân,CNTT01,Nhập môn lập trình
+SV0477,Nguyễn Văn Hải,TOAN01,Giải tích hàm
+SV0477,Nguyễn Văn Hải,TOAN05,Toán rời rạc nâng cao
+SV0477,Nguyễn Văn Hải,TOAN04,Phương trình vi phân
+SV0478,Phạm Thị Nam,VLY03,Điện từ học
+SV0478,Phạm Thị Nam,VLY06,Cơ học lượng tử
+SV0479,Đỗ Gia Phúc,HOA05,Hóa hữu cơ 1
+SV0479,Đỗ Gia Phúc,HOA03,Hóa vô cơ 1
+SV0479,Đỗ Gia Phúc,HOA02,Hóa đại cương 2
+SV0480,Dương Phương Giang,ANH06,Ngữ pháp nâng cao
+SV0480,Dương Phương Giang,ANH01,Nghe nói 1
+SV0481,Dương Phương Thịnh,CNTT07,Lập trình hướng đối tượng
+SV0481,Dương Phương Thịnh,CNTT02,Cấu trúc dữ liệu
+SV0482,Đỗ Văn Châu,TOAN05,Toán rời rạc nâng cao
+SV0482,Đỗ Văn Châu,TOAN04,Phương trình vi phân
+SV0483,Lý Ngọc Phong,VLY01,Cơ học đại cương
+SV0483,Lý Ngọc Phong,VLY05,Vật lý nguyên tử
+SV0483,Lý Ngọc Phong,VLY06,Cơ học lượng tử
+SV0484,Hoàng Phương Trang,HOA01,Hóa đại cương 1
+SV0484,Hoàng Phương Trang,HOA07,Hóa phân tích 1
+SV0485,Trần Gia Nhật,ANH05,Ngữ âm thực hành
+SV0485,Trần Gia Nhật,ANH01,Nghe nói 1
+SV0485,Trần Gia Nhật,ANH03,Đọc viết 1
+SV0486,Đỗ Hoàng An,CNTT03,Lý thuyết đồ thị
+SV0486,Đỗ Hoàng An,CNTT06,Mạng máy tính
+SV0487,Dương Bảo An,TOAN03,Số học thuật toán
+SV0487,Dương Bảo An,TOAN01,Giải tích hàm
+SV0487,Dương Bảo An,TOAN04,Phương trình vi phân
+SV0488,Bùi Tuấn Trúc,VLY06,Cơ học lượng tử
+SV0488,Bùi Tuấn Trúc,VLY04,Quang học
+SV0489,Võ Minh Đạt,HOA04,Hóa vô cơ 2
+SV0489,Võ Minh Đạt,HOA03,Hóa vô cơ 1
+SV0490,Bùi Thanh Dũng,ANH03,Đọc viết 1
+SV0490,Bùi Thanh Dũng,ANH05,Ngữ âm thực hành
+SV0490,Bùi Thanh Dũng,ANH07,Dẫn luận ngôn ngữ học
+SV0490,Bùi Thanh Dũng,DC03,Đại số tuyến tính
+SV0491,Huỳnh Thành Nhi,CNTT03,Lý thuyết đồ thị
+SV0491,Huỳnh Thành Nhi,CNTT01,Nhập môn lập trình
+SV0492,Lý Thanh Nam,TOAN06,Quy hoạch tuyến tính
+SV0492,Lý Thanh Nam,TOAN01,Giải tích hàm
+SV0493,Đỗ Minh Uyên,VLY06,Cơ học lượng tử
+SV0493,Đỗ Minh Uyên,VLY04,Quang học
+SV0493,Đỗ Minh Uyên,VLY07,Vật lý chất rắn
+SV0494,Vũ Thanh Nhi,HOA07,Hóa phân tích 1
+SV0494,Vũ Thanh Nhi,HOA03,Hóa vô cơ 1
+SV0495,Trần Ngọc Thịnh,ANH07,Dẫn luận ngôn ngữ học
+SV0495,Trần Ngọc Thịnh,ANH06,Ngữ pháp nâng cao
+SV0496,Bùi Thành Trúc,CNTT04,Cơ sở dữ liệu
+SV0496,Bùi Thành Trúc,CNTT03,Lý thuyết đồ thị
+SV0497,Hồ Đức Huy,TOAN04,Phương trình vi phân
+SV0497,Hồ Đức Huy,TOAN07,Giải tích số
+SV0498,Bùi Phương Hà,VLY05,Vật lý nguyên tử
+SV0498,Bùi Phương Hà,VLY07,Vật lý chất rắn
+SV0499,Vũ Tuấn Sơn,HOA02,Hóa đại cương 2
+SV0499,Vũ Tuấn Sơn,HOA06,Hóa hữu cơ 2
+SV0500,Ngô Thanh Hà,ANH07,Dẫn luận ngôn ngữ học
+SV0500,Ngô Thanh Hà,ANH05,Ngữ âm thực hành
+SV0501,Phạm Minh Mai,CNTT01,Nhập môn lập trình
+SV0501,Phạm Minh Mai,CNTT07,Lập trình hướng đối tượng
+SV0502,Phan Phương Thảo,TOAN04,Phương trình vi phân
+SV0502,Phan Phương Thảo,TOAN06,Quy hoạch tuyến tính
+SV0502,Phan Phương Thảo,TOAN07,Giải tích số
+SV0503,Lê Thành Phong,VLY07,Vật lý chất rắn
+SV0503,Lê Thành Phong,VLY01,Cơ học đại cương
+SV0503,Lê Thành Phong,VLY05,Vật lý nguyên tử
+SV0504,Đặng Minh An,HOA07,Hóa phân tích 1
+SV0504,Đặng Minh An,HOA01,Hóa đại cương 1
+SV0504,Đặng Minh An,HOA06,Hóa hữu cơ 2
+SV0505,Lý Đức Nhi,ANH07,Dẫn luận ngôn ngữ học
+SV0505,Lý Đức Nhi,ANH03,Đọc viết 1
+SV0506,Lý Ngọc Thảo,CNTT07,Lập trình hướng đối tượng
+SV0506,Lý Ngọc Thảo,CNTT03,Lý thuyết đồ thị
+SV0507,Dương Tuấn Vinh,TOAN01,Giải tích hàm
+SV0507,Dương Tuấn Vinh,TOAN03,Số học thuật toán
+SV0507,Dương Tuấn Vinh,TOAN06,Quy hoạch tuyến tính
+SV0508,Đỗ Tuấn Trang,VLY07,Vật lý chất rắn
+SV0508,Đỗ Tuấn Trang,VLY04,Quang học
+SV0508,Đỗ Tuấn Trang,CNTT03,Lý thuyết đồ thị
+SV0509,Võ Thị Giang,HOA02,Hóa đại cương 2
+SV0509,Võ Thị Giang,HOA07,Hóa phân tích 1
+SV0510,Trần Ngọc Sơn,ANH04,Đọc viết 2
+SV0510,Trần Ngọc Sơn,ANH05,Ngữ âm thực hành
+SV0510,Trần Ngọc Sơn,ANH02,Nghe nói 2
+SV0511,Nguyễn Phương Thịnh,CNTT06,Mạng máy tính
+SV0511,Nguyễn Phương Thịnh,CNTT07,Lập trình hướng đối tượng
+SV0511,Nguyễn Phương Thịnh,CNTT04,Cơ sở dữ liệu
+SV0512,Ngô Thị Quân,TOAN06,Quy hoạch tuyến tính
+SV0512,Ngô Thị Quân,TOAN01,Giải tích hàm
+SV0513,Hồ Ngọc Linh,VLY03,Điện từ học
+SV0513,Hồ Ngọc Linh,VLY01,Cơ học đại cương
+SV0514,Đỗ Văn Nam,HOA04,Hóa vô cơ 2
+SV0514,Đỗ Văn Nam,HOA02,Hóa đại cương 2
+SV0515,Ngô Anh Trúc,ANH03,Đọc viết 1
+SV0515,Ngô Anh Trúc,ANH01,Nghe nói 1
+SV0516,Nguyễn Quốc Châu,CNTT03,Lý thuyết đồ thị
+SV0516,Nguyễn Quốc Châu,CNTT01,Nhập môn lập trình
+SV0516,Nguyễn Quốc Châu,CNTT04,Cơ sở dữ liệu
+SV0517,Ngô Anh Quân,TOAN02,Đại số đại cương
+SV0517,Ngô Anh Quân,TOAN05,Toán rời rạc nâng cao
+SV0517,Ngô Anh Quân,TOAN04,Phương trình vi phân
+SV0517,Ngô Anh Quân,ANH06,Ngữ pháp nâng cao
+SV0518,Nguyễn Quốc Vinh,VLY06,Cơ học lượng tử
+SV0518,Nguyễn Quốc Vinh,VLY04,Quang học
+SV0518,Nguyễn Quốc Vinh,VLY07,Vật lý chất rắn
+SV0519,Nguyễn Hải Phong,HOA07,Hóa phân tích 1
+SV0519,Nguyễn Hải Phong,HOA02,Hóa đại cương 2
+SV0520,Lý Phương Dũng,ANH01,Nghe nói 1
+SV0520,Lý Phương Dũng,ANH02,Nghe nói 2
+SV0520,Lý Phương Dũng,ANH07,Dẫn luận ngôn ngữ học
+SV0521,Ngô Minh Ngân,CNTT04,Cơ sở dữ liệu
+SV0521,Ngô Minh Ngân,CNTT06,Mạng máy tính
+SV0522,Ngô Ngọc Khoa,TOAN04,Phương trình vi phân
+SV0522,Ngô Ngọc Khoa,TOAN05,Toán rời rạc nâng cao
+SV0523,Vũ Tuấn Ngân,VLY04,Quang học
+SV0523,Vũ Tuấn Ngân,VLY06,Cơ học lượng tử
+SV0524,Bùi Phương Nhi,HOA06,Hóa hữu cơ 2
+SV0524,Bùi Phương Nhi,HOA05,Hóa hữu cơ 1
+SV0524,Bùi Phương Nhi,HOA02,Hóa đại cương 2
+SV0525,Phạm Văn Đạt,ANH05,Ngữ âm thực hành
+SV0525,Phạm Văn Đạt,ANH06,Ngữ pháp nâng cao
+SV0525,Phạm Văn Đạt,ANH02,Nghe nói 2
+SV0526,Nguyễn Quốc Quân,CNTT04,Cơ sở dữ liệu
+SV0526,Nguyễn Quốc Quân,CNTT02,Cấu trúc dữ liệu
+SV0527,Bùi Minh Nhi,TOAN04,Phương trình vi phân
+SV0527,Bùi Minh Nhi,TOAN05,Toán rời rạc nâng cao
+SV0528,Huỳnh Văn Ngân,VLY01,Cơ học đại cương
+SV0528,Huỳnh Văn Ngân,VLY04,Quang học
+SV0528,Huỳnh Văn Ngân,VLY02,Nhiệt học
+SV0529,Phạm Thanh Ngân,HOA01,Hóa đại cương 1
+SV0529,Phạm Thanh Ngân,HOA05,Hóa hữu cơ 1
+SV0529,Phạm Thanh Ngân,HOA04,Hóa vô cơ 2
+SV0530,Huỳnh Tuấn Hà,ANH03,Đọc viết 1
+SV0530,Huỳnh Tuấn Hà,ANH02,Nghe nói 2
+SV0531,Đặng Phương Trúc,CNTT04,Cơ sở dữ liệu
+SV0531,Đặng Phương Trúc,CNTT07,Lập trình hướng đối tượng
+SV0531,Đặng Phương Trúc,CNTT02,Cấu trúc dữ liệu
+SV0532,Võ Thành Nam,TOAN02,Đại số đại cương
+SV0532,Võ Thành Nam,TOAN06,Quy hoạch tuyến tính
+SV0532,Võ Thành Nam,TOAN07,Giải tích số
+SV0533,Ngô Anh Quân,VLY04,Quang học
+SV0533,Ngô Anh Quân,VLY05,Vật lý nguyên tử
+SV0534,Võ Minh Ngân,HOA07,Hóa phân tích 1
+SV0534,Võ Minh Ngân,HOA02,Hóa đại cương 2
+SV0534,Võ Minh Ngân,HOA04,Hóa vô cơ 2
+SV0535,Dương Thị Hà,ANH01,Nghe nói 1
+SV0535,Dương Thị Hà,ANH03,Đọc viết 1
+SV0535,Dương Thị Hà,ANH04,Đọc viết 2
+SV0536,Lý Hoàng Hiếu,CNTT04,Cơ sở dữ liệu
+SV0536,Lý Hoàng Hiếu,CNTT02,Cấu trúc dữ liệu
+SV0536,Lý Hoàng Hiếu,CNTT01,Nhập môn lập trình
+SV0537,Lê Quốc Huy,TOAN02,Đại số đại cương
+SV0537,Lê Quốc Huy,TOAN03,Số học thuật toán
+SV0537,Lê Quốc Huy,TOAN01,Giải tích hàm
+SV0538,Võ Minh Châu,VLY04,Quang học
+SV0538,Võ Minh Châu,VLY05,Vật lý nguyên tử
+SV0538,Võ Minh Châu,VLY06,Cơ học lượng tử
+SV0539,Nguyễn Khánh Quân,HOA05,Hóa hữu cơ 1
+SV0539,Nguyễn Khánh Quân,HOA04,Hóa vô cơ 2
+SV0540,Bùi Thị Nam,ANH02,Nghe nói 2
+SV0540,Bùi Thị Nam,ANH07,Dẫn luận ngôn ngữ học
+SV0541,Nguyễn Thị Phúc,CNTT01,Nhập môn lập trình
+SV0541,Nguyễn Thị Phúc,CNTT07,Lập trình hướng đối tượng
+SV0541,Nguyễn Thị Phúc,CNTT02,Cấu trúc dữ liệu
+SV0542,Lý Thị Khoa,TOAN03,Số học thuật toán
+SV0542,Lý Thị Khoa,TOAN02,Đại số đại cương
+SV0542,Lý Thị Khoa,HOA02,Hóa đại cương 2
+SV0543,Lê Văn Nhi,VLY05,Vật lý nguyên tử
+SV0543,Lê Văn Nhi,VLY02,Nhiệt học
+SV0543,Lê Văn Nhi,VLY01,Cơ học đại cương
+SV0544,Lê Minh Quỳnh,HOA06,Hóa hữu cơ 2
+SV0544,Lê Minh Quỳnh,HOA04,Hóa vô cơ 2
+SV0544,Lê Minh Quỳnh,HOA07,Hóa phân tích 1
+SV0545,Phan Khánh An,ANH02,Nghe nói 2
+SV0545,Phan Khánh An,ANH04,Đọc viết 2
+SV0545,Phan Khánh An,ANH03,Đọc viết 1
+SV0545,Phan Khánh An,CNTT01,Nhập môn lập trình
+SV0546,Trần Quốc Đạt,CNTT03,Lý thuyết đồ thị
+SV0546,Trần Quốc Đạt,CNTT07,Lập trình hướng đối tượng
+SV0547,Hồ Bảo Long,TOAN02,Đại số đại cương
+SV0547,Hồ Bảo Long,TOAN03,Số học thuật toán
+SV0547,Hồ Bảo Long,TOAN06,Quy hoạch tuyến tính
+SV0548,Dương Hải An,VLY06,Cơ học lượng tử
+SV0548,Dương Hải An,VLY03,Điện từ học
+SV0549,Trần Hoàng Dũng,HOA05,Hóa hữu cơ 1
+SV0549,Trần Hoàng Dũng,HOA06,Hóa hữu cơ 2
+SV0549,Trần Hoàng Dũng,HOA07,Hóa phân tích 1
+SV0550,Vũ Thị Bình,ANH03,Đọc viết 1
+SV0550,Vũ Thị Bình,ANH07,Dẫn luận ngôn ngữ học
+SV0550,Vũ Thị Bình,ANH06,Ngữ pháp nâng cao
+SV0551,Lê Thành Hải,CNTT03,Lý thuyết đồ thị
+SV0551,Lê Thành Hải,CNTT04,Cơ sở dữ liệu
+SV0551,Lê Thành Hải,CNTT05,Hệ điều hành
+SV0551,Lê Thành Hải,VLY04,Quang học
+SV0552,Phạm Bảo Tú,TOAN01,Giải tích hàm
+SV0552,Phạm Bảo Tú,TOAN07,Giải tích số
+SV0552,Phạm Bảo Tú,TOAN03,Số học thuật toán
+SV0553,Lý Thanh Tâm,VLY04,Quang học
+SV0553,Lý Thanh Tâm,VLY03,Điện từ học
+SV0553,Lý Thanh Tâm,VLY01,Cơ học đại cương
+SV0554,Đỗ Anh Hiếu,HOA04,Hóa vô cơ 2
+SV0554,Đỗ Anh Hiếu,HOA07,Hóa phân tích 1
+SV0555,Hoàng Thị Uyên,ANH02,Nghe nói 2
+SV0555,Hoàng Thị Uyên,ANH03,Đọc viết 1
+SV0556,Lý Bảo Khoa,CNTT03,Lý thuyết đồ thị
+SV0556,Lý Bảo Khoa,CNTT05,Hệ điều hành
+SV0556,Lý Bảo Khoa,CNTT07,Lập trình hướng đối tượng
+SV0557,Dương Khánh Trang,TOAN06,Quy hoạch tuyến tính
+SV0557,Dương Khánh Trang,TOAN01,Giải tích hàm
+SV0558,Lý Văn Hải,VLY06,Cơ học lượng tử
+SV0558,Lý Văn Hải,VLY07,Vật lý chất rắn
+SV0559,Vũ Bảo Giang,HOA05,Hóa hữu cơ 1
+SV0559,Vũ Bảo Giang,HOA03,Hóa vô cơ 1
+SV0560,Lê Minh Mai,ANH04,Đọc viết 2
+SV0560,Lê Minh Mai,ANH01,Nghe nói 1
+SV0560,Lê Minh Mai,ANH05,Ngữ âm thực hành
+SV0561,Võ Ngọc Khánh,CNTT04,Cơ sở dữ liệu
+SV0561,Võ Ngọc Khánh,CNTT01,Nhập môn lập trình
+SV0561,Võ Ngọc Khánh,CNTT02,Cấu trúc dữ liệu
+SV0562,Hồ Quốc Châu,TOAN01,Giải tích hàm
+SV0562,Hồ Quốc Châu,TOAN02,Đại số đại cương
+SV0562,Hồ Quốc Châu,TOAN04,Phương trình vi phân
+SV0563,Bùi Anh Phong,VLY07,Vật lý chất rắn
+SV0563,Bùi Anh Phong,VLY03,Điện từ học
+SV0564,Nguyễn Bảo Trúc,HOA02,Hóa đại cương 2
+SV0564,Nguyễn Bảo Trúc,HOA04,Hóa vô cơ 2
+SV0565,Vũ Khánh Vinh,ANH05,Ngữ âm thực hành
+SV0565,Vũ Khánh Vinh,ANH03,Đọc viết 1
+SV0566,Võ Thanh Dũng,CNTT06,Mạng máy tính
+SV0566,Võ Thanh Dũng,CNTT07,Lập trình hướng đối tượng
+SV0567,Võ Bảo Dũng,TOAN04,Phương trình vi phân
+SV0567,Võ Bảo Dũng,TOAN03,Số học thuật toán
+SV0567,Võ Bảo Dũng,TOAN06,Quy hoạch tuyến tính
+SV0568,Phan Đức Dũng,VLY01,Cơ học đại cương
+SV0568,Phan Đức Dũng,VLY04,Quang học
+SV0568,Phan Đức Dũng,VLY03,Điện từ học
+SV0569,Đỗ Gia Trúc,HOA06,Hóa hữu cơ 2
+SV0569,Đỗ Gia Trúc,HOA05,Hóa hữu cơ 1
+SV0569,Đỗ Gia Trúc,DC02,Giải tích 2
+SV0570,Hoàng Thành Nam,ANH04,Đọc viết 2
+SV0570,Hoàng Thành Nam,ANH03,Đọc viết 1
+SV0570,Hoàng Thành Nam,ANH02,Nghe nói 2
+SV0570,Hoàng Thành Nam,DC04,Xác suất thống kê
+SV0571,Trần Phương Trang,CNTT03,Lý thuyết đồ thị
+SV0571,Trần Phương Trang,CNTT01,Nhập môn lập trình
+SV0571,Trần Phương Trang,CNTT04,Cơ sở dữ liệu
+SV0572,Hồ Đức Linh,TOAN07,Giải tích số
+SV0572,Hồ Đức Linh,TOAN03,Số học thuật toán
+SV0572,Hồ Đức Linh,DC03,Đại số tuyến tính
+SV0573,Đặng Đức Mai,VLY03,Điện từ học
+SV0573,Đặng Đức Mai,VLY07,Vật lý chất rắn
+SV0573,Đặng Đức Mai,VLY04,Quang học
+SV0574,Lê Văn Khánh,HOA05,Hóa hữu cơ 1
+SV0574,Lê Văn Khánh,HOA06,Hóa hữu cơ 2
+SV0575,Trần Hoàng Thảo,ANH06,Ngữ pháp nâng cao
+SV0575,Trần Hoàng Thảo,ANH04,Đọc viết 2
+SV0575,Trần Hoàng Thảo,ANH03,Đọc viết 1
+SV0576,Lê Tuấn Quân,CNTT07,Lập trình hướng đối tượng
+SV0576,Lê Tuấn Quân,CNTT01,Nhập môn lập trình
+SV0576,Lê Tuấn Quân,CNTT03,Lý thuyết đồ thị
+SV0577,Dương Phương Khoa,TOAN07,Giải tích số
+SV0577,Dương Phương Khoa,TOAN05,Toán rời rạc nâng cao
+SV0578,Võ Tuấn Dũng,VLY03,Điện từ học
+SV0578,Võ Tuấn Dũng,VLY04,Quang học
+SV0579,Trần Anh Phúc,HOA02,Hóa đại cương 2
+SV0579,Trần Anh Phúc,HOA01,Hóa đại cương 1
+SV0580,Ngô Minh Uyên,ANH05,Ngữ âm thực hành
+SV0580,Ngô Minh Uyên,ANH06,Ngữ pháp nâng cao
+SV0581,Hoàng Quốc Nam,CNTT04,Cơ sở dữ liệu
+SV0581,Hoàng Quốc Nam,CNTT03,Lý thuyết đồ thị
+SV0582,Phạm Văn Tú,TOAN05,Toán rời rạc nâng cao
+SV0582,Phạm Văn Tú,TOAN07,Giải tích số
+SV0582,Phạm Văn Tú,TOAN04,Phương trình vi phân
+SV0583,Ngô Minh Châu,VLY07,Vật lý chất rắn
+SV0583,Ngô Minh Châu,VLY01,Cơ học đại cương
+SV0584,Đặng Quốc Mai,HOA04,Hóa vô cơ 2
+SV0584,Đặng Quốc Mai,HOA06,Hóa hữu cơ 2
+SV0585,Hoàng Ngọc Hà,ANH07,Dẫn luận ngôn ngữ học
+SV0585,Hoàng Ngọc Hà,ANH01,Nghe nói 1
+SV0585,Hoàng Ngọc Hà,ANH02,Nghe nói 2
+SV0586,Trần Quốc Vinh,CNTT03,Lý thuyết đồ thị
+SV0586,Trần Quốc Vinh,CNTT06,Mạng máy tính
+SV0587,Bùi Ngọc Linh,TOAN05,Toán rời rạc nâng cao
+SV0587,Bùi Ngọc Linh,TOAN06,Quy hoạch tuyến tính
+SV0587,Bùi Ngọc Linh,TOAN07,Giải tích số
+SV0588,Đặng Minh Bình,VLY03,Điện từ học
+SV0588,Đặng Minh Bình,VLY06,Cơ học lượng tử
+SV0588,Đặng Minh Bình,VLY02,Nhiệt học
+SV0589,Dương Anh Long,HOA06,Hóa hữu cơ 2
+SV0589,Dương Anh Long,HOA01,Hóa đại cương 1
+SV0590,Dương Tuấn An,ANH06,Ngữ pháp nâng cao
+SV0590,Dương Tuấn An,ANH05,Ngữ âm thực hành
+SV0590,Dương Tuấn An,ANH01,Nghe nói 1
+SV0591,Trần Gia Quỳnh,CNTT06,Mạng máy tính
+SV0591,Trần Gia Quỳnh,CNTT05,Hệ điều hành
+SV0591,Trần Gia Quỳnh,CNTT04,Cơ sở dữ liệu
+SV0592,Võ Bảo Ngân,TOAN03,Số học thuật toán
+SV0592,Võ Bảo Ngân,TOAN01,Giải tích hàm
+SV0592,Võ Bảo Ngân,TOAN04,Phương trình vi phân
+SV0593,Lê Anh Quỳnh,VLY02,Nhiệt học
+SV0593,Lê Anh Quỳnh,VLY07,Vật lý chất rắn
+SV0594,Ngô Thanh Hải,HOA02,Hóa đại cương 2
+SV0594,Ngô Thanh Hải,HOA04,Hóa vô cơ 2
+SV0595,Đỗ Khánh Long,ANH07,Dẫn luận ngôn ngữ học
+SV0595,Đỗ Khánh Long,ANH06,Ngữ pháp nâng cao
+SV0595,Đỗ Khánh Long,ANH04,Đọc viết 2
+SV0596,Hồ Minh Hải,CNTT04,Cơ sở dữ liệu
+SV0596,Hồ Minh Hải,CNTT01,Nhập môn lập trình
+SV0596,Hồ Minh Hải,CNTT03,Lý thuyết đồ thị
+SV0597,Lý Quốc Quỳnh,TOAN02,Đại số đại cương
+SV0597,Lý Quốc Quỳnh,TOAN07,Giải tích số
+SV0598,Trần Quốc Khoa,VLY05,Vật lý nguyên tử
+SV0598,Trần Quốc Khoa,VLY04,Quang học
+SV0599,Lê Thành Giang,HOA01,Hóa đại cương 1
+SV0599,Lê Thành Giang,HOA03,Hóa vô cơ 1
+SV0599,Lê Thành Giang,HOA05,Hóa hữu cơ 1
+SV0600,Đỗ Hải Khoa,ANH05,Ngữ âm thực hành
+SV0600,Đỗ Hải Khoa,ANH01,Nghe nói 1
+SV0601,Nguyễn Hải Ngân,CNTT02,Cấu trúc dữ liệu
+SV0601,Nguyễn Hải Ngân,CNTT05,Hệ điều hành
+SV0601,Nguyễn Hải Ngân,CNTT01,Nhập môn lập trình
+SV0602,Võ Minh Uyên,TOAN02,Đại số đại cương
+SV0602,Võ Minh Uyên,TOAN06,Quy hoạch tuyến tính
+SV0603,Phan Văn Bình,VLY05,Vật lý nguyên tử
+SV0603,Phan Văn Bình,VLY03,Điện từ học
+SV0603,Phan Văn Bình,VLY02,Nhiệt học
+SV0604,Lý Khánh Tâm,HOA05,Hóa hữu cơ 1
+SV0604,Lý Khánh Tâm,HOA07,Hóa phân tích 1
+SV0605,Võ Quốc Sơn,ANH03,Đọc viết 1
+SV0605,Võ Quốc Sơn,ANH02,Nghe nói 2
+SV0605,Võ Quốc Sơn,ANH07,Dẫn luận ngôn ngữ học
+SV0606,Lý Đức Huy,CNTT02,Cấu trúc dữ liệu
+SV0606,Lý Đức Huy,CNTT07,Lập trình hướng đối tượng
+SV0607,Lê Bảo Dũng,TOAN06,Quy hoạch tuyến tính
+SV0607,Lê Bảo Dũng,TOAN05,Toán rời rạc nâng cao
+SV0608,Nguyễn Ngọc Huy,VLY02,Nhiệt học
+SV0608,Nguyễn Ngọc Huy,VLY01,Cơ học đại cương
+SV0609,Huỳnh Hải Khánh,HOA04,Hóa vô cơ 2
+SV0609,Huỳnh Hải Khánh,HOA06,Hóa hữu cơ 2
+SV0609,Huỳnh Hải Khánh,HOA05,Hóa hữu cơ 1
+SV0610,Trần Minh Phúc,ANH05,Ngữ âm thực hành
+SV0610,Trần Minh Phúc,ANH07,Dẫn luận ngôn ngữ học
+SV0610,Trần Minh Phúc,ANH01,Nghe nói 1
+SV0611,Đỗ Khánh Đạt,CNTT05,Hệ điều hành
+SV0611,Đỗ Khánh Đạt,CNTT04,Cơ sở dữ liệu
+SV0612,Phan Bảo Khánh,TOAN01,Giải tích hàm
+SV0612,Phan Bảo Khánh,TOAN06,Quy hoạch tuyến tính
+SV0613,Đặng Phương Thảo,VLY04,Quang học
+SV0613,Đặng Phương Thảo,VLY01,Cơ học đại cương
+SV0614,Phạm Ngọc Uyên,HOA07,Hóa phân tích 1
+SV0614,Phạm Ngọc Uyên,HOA03,Hóa vô cơ 1
+SV0614,Phạm Ngọc Uyên,HOA01,Hóa đại cương 1
+SV0615,Phạm Khánh Khoa,ANH07,Dẫn luận ngôn ngữ học
+SV0615,Phạm Khánh Khoa,ANH06,Ngữ pháp nâng cao
+SV0615,Phạm Khánh Khoa,ANH05,Ngữ âm thực hành
+SV0616,Võ Hải Hiếu,CNTT06,Mạng máy tính
+SV0616,Võ Hải Hiếu,CNTT01,Nhập môn lập trình
+SV0616,Võ Hải Hiếu,CNTT03,Lý thuyết đồ thị
+SV0617,Phan Đức Uyên,TOAN04,Phương trình vi phân
+SV0617,Phan Đức Uyên,TOAN06,Quy hoạch tuyến tính
+SV0618,Hồ Quốc Đạt,VLY02,Nhiệt học
+SV0618,Hồ Quốc Đạt,VLY07,Vật lý chất rắn
+SV0618,Hồ Quốc Đạt,VLY05,Vật lý nguyên tử
+SV0619,Huỳnh Thanh Quỳnh,HOA02,Hóa đại cương 2
+SV0619,Huỳnh Thanh Quỳnh,HOA03,Hóa vô cơ 1
+SV0619,Huỳnh Thanh Quỳnh,HOA06,Hóa hữu cơ 2
+SV0619,Huỳnh Thanh Quỳnh,DC02,Giải tích 2
+SV0620,Dương Anh Linh,ANH07,Dẫn luận ngôn ngữ học
+SV0620,Dương Anh Linh,ANH03,Đọc viết 1
+SV0620,Dương Anh Linh,ANH02,Nghe nói 2
+SV0621,Phạm Phương Huy,CNTT06,Mạng máy tính
+SV0621,Phạm Phương Huy,CNTT05,Hệ điều hành
+SV0622,Phạm Bảo Thảo,TOAN03,Số học thuật toán
+SV0622,Phạm Bảo Thảo,TOAN04,Phương trình vi phân
+SV0622,Phạm Bảo Thảo,TOAN01,Giải tích hàm
+SV0623,Lê Tuấn Quỳnh,VLY01,Cơ học đại cương
+SV0623,Lê Tuấn Quỳnh,VLY06,Cơ học lượng tử
+SV0623,Lê Tuấn Quỳnh,VLY04,Quang học
+SV0624,Đỗ Văn Mai,HOA06,Hóa hữu cơ 2
+SV0624,Đỗ Văn Mai,HOA07,Hóa phân tích 1
+SV0624,Đỗ Văn Mai,HOA02,Hóa đại cương 2
+SV0625,Đỗ Ngọc Hà,ANH02,Nghe nói 2
+SV0625,Đỗ Ngọc Hà,ANH06,Ngữ pháp nâng cao
+SV0625,Đỗ Ngọc Hà,ANH05,Ngữ âm thực hành
+SV0626,Ngô Ngọc Giang,CNTT04,Cơ sở dữ liệu
+SV0626,Ngô Ngọc Giang,CNTT07,Lập trình hướng đối tượng
+SV0627,Huỳnh Khánh Thịnh,TOAN01,Giải tích hàm
+SV0627,Huỳnh Khánh Thịnh,TOAN03,Số học thuật toán
+SV0628,Ngô Thanh Giang,VLY05,Vật lý nguyên tử
+SV0628,Ngô Thanh Giang,VLY01,Cơ học đại cương
+SV0629,Huỳnh Gia Thảo,HOA07,Hóa phân tích 1
+SV0629,Huỳnh Gia Thảo,HOA03,Hóa vô cơ 1
+SV0630,Vũ Quốc Thịnh,ANH03,Đọc viết 1
+SV0630,Vũ Quốc Thịnh,ANH02,Nghe nói 2
+SV0631,Ngô Thanh Tâm,CNTT05,Hệ điều hành
+SV0631,Ngô Thanh Tâm,CNTT02,Cấu trúc dữ liệu
+SV0631,Ngô Thanh Tâm,CNTT06,Mạng máy tính
+SV0632,Bùi Minh Linh,TOAN05,Toán rời rạc nâng cao
+SV0632,Bùi Minh Linh,TOAN01,Giải tích hàm
+SV0633,Trần Hoàng Ngân,VLY05,Vật lý nguyên tử
+SV0633,Trần Hoàng Ngân,VLY02,Nhiệt học
+SV0634,Hoàng Tuấn Mai,HOA03,Hóa vô cơ 1
+SV0634,Hoàng Tuấn Mai,HOA01,Hóa đại cương 1
+SV0634,Hoàng Tuấn Mai,HOA06,Hóa hữu cơ 2
+SV0635,Phạm Văn Bình,ANH06,Ngữ pháp nâng cao
+SV0635,Phạm Văn Bình,ANH05,Ngữ âm thực hành
+SV0635,Phạm Văn Bình,DC02,Giải tích 2
+SV0636,Dương Anh Uyên,CNTT03,Lý thuyết đồ thị
+SV0636,Dương Anh Uyên,CNTT01,Nhập môn lập trình
+SV0636,Dương Anh Uyên,CNTT04,Cơ sở dữ liệu
+SV0637,Lê Gia Nhi,TOAN07,Giải tích số
+SV0637,Lê Gia Nhi,TOAN02,Đại số đại cương
+SV0637,Lê Gia Nhi,TOAN03,Số học thuật toán
+SV0638,Hồ Tuấn Khánh,VLY03,Điện từ học
+SV0638,Hồ Tuấn Khánh,VLY05,Vật lý nguyên tử
+SV0639,Huỳnh Thị Đạt,HOA02,Hóa đại cương 2
+SV0639,Huỳnh Thị Đạt,HOA05,Hóa hữu cơ 1
+SV0640,Huỳnh Minh Hà,ANH03,Đọc viết 1
+SV0640,Huỳnh Minh Hà,ANH02,Nghe nói 2
+SV0641,Đỗ Văn Bình,CNTT04,Cơ sở dữ liệu
+SV0641,Đỗ Văn Bình,CNTT03,Lý thuyết đồ thị
+SV0641,Đỗ Văn Bình,CNTT06,Mạng máy tính
+SV0642,Nguyễn Thành Châu,TOAN06,Quy hoạch tuyến tính
+SV0642,Nguyễn Thành Châu,TOAN04,Phương trình vi phân
+SV0642,Nguyễn Thành Châu,TOAN05,Toán rời rạc nâng cao
+SV0643,Phan Đức Khánh,VLY06,Cơ học lượng tử
+SV0643,Phan Đức Khánh,VLY07,Vật lý chất rắn
+SV0644,Huỳnh Thành Linh,HOA01,Hóa đại cương 1
+SV0644,Huỳnh Thành Linh,HOA02,Hóa đại cương 2
+SV0644,Huỳnh Thành Linh,VLY04,Quang học
+SV0645,Phan Khánh Khánh,ANH07,Dẫn luận ngôn ngữ học
+SV0645,Phan Khánh Khánh,ANH05,Ngữ âm thực hành
+SV0645,Phan Khánh Khánh,ANH04,Đọc viết 2
+SV0646,Lý Thanh Vinh,CNTT02,Cấu trúc dữ liệu
+SV0646,Lý Thanh Vinh,CNTT07,Lập trình hướng đối tượng
+SV0647,Lý Phương Khánh,TOAN06,Quy hoạch tuyến tính
+SV0647,Lý Phương Khánh,TOAN02,Đại số đại cương
+SV0648,Lê Ngọc Thịnh,VLY01,Cơ học đại cương
+SV0648,Lê Ngọc Thịnh,VLY06,Cơ học lượng tử
+SV0648,Lê Ngọc Thịnh,VLY04,Quang học
+SV0649,Phạm Khánh Phúc,HOA05,Hóa hữu cơ 1
+SV0649,Phạm Khánh Phúc,HOA04,Hóa vô cơ 2
+SV0649,Phạm Khánh Phúc,TOAN05,Toán rời rạc nâng cao
+SV0650,Đỗ Hoàng Quỳnh,ANH06,Ngữ pháp nâng cao
+SV0650,Đỗ Hoàng Quỳnh,ANH05,Ngữ âm thực hành
+SV0650,Đỗ Hoàng Quỳnh,ANH02,Nghe nói 2
+SV0651,Võ Thanh Ngân,CNTT05,Hệ điều hành
+SV0651,Võ Thanh Ngân,CNTT07,Lập trình hướng đối tượng
+SV0652,Phạm Ngọc Tâm,TOAN01,Giải tích hàm
+SV0652,Phạm Ngọc Tâm,TOAN05,Toán rời rạc nâng cao
+SV0653,Hoàng Thị Uyên,VLY05,Vật lý nguyên tử
+SV0653,Hoàng Thị Uyên,VLY01,Cơ học đại cương
+SV0653,Hoàng Thị Uyên,VLY03,Điện từ học
+SV0654,Huỳnh Anh Phúc,HOA03,Hóa vô cơ 1
+SV0654,Huỳnh Anh Phúc,HOA04,Hóa vô cơ 2
+SV0655,Hoàng Bảo Dũng,ANH02,Nghe nói 2
+SV0655,Hoàng Bảo Dũng,ANH03,Đọc viết 1
+SV0655,Hoàng Bảo Dũng,ANH05,Ngữ âm thực hành
+SV0656,Trần Khánh Châu,CNTT02,Cấu trúc dữ liệu
+SV0656,Trần Khánh Châu,CNTT01,Nhập môn lập trình
+SV0657,Dương Hoàng Nam,TOAN02,Đại số đại cương
+SV0657,Dương Hoàng Nam,TOAN04,Phương trình vi phân
+SV0657,Dương Hoàng Nam,TOAN01,Giải tích hàm
+SV0658,Vũ Tuấn Long,VLY03,Điện từ học
+SV0658,Vũ Tuấn Long,VLY07,Vật lý chất rắn
+SV0659,Đặng Thanh Châu,HOA02,Hóa đại cương 2
+SV0659,Đặng Thanh Châu,HOA01,Hóa đại cương 1
+SV0660,Huỳnh Hải Hải,ANH05,Ngữ âm thực hành
+SV0660,Huỳnh Hải Hải,ANH07,Dẫn luận ngôn ngữ học
+SV0660,Huỳnh Hải Hải,ANH06,Ngữ pháp nâng cao
+SV0661,Dương Gia Giang,CNTT05,Hệ điều hành
+SV0661,Dương Gia Giang,CNTT02,Cấu trúc dữ liệu
+SV0661,Dương Gia Giang,CNTT03,Lý thuyết đồ thị
+SV0662,Lý Gia Bình,TOAN04,Phương trình vi phân
+SV0662,Lý Gia Bình,TOAN05,Toán rời rạc nâng cao
+SV0662,Lý Gia Bình,TOAN02,Đại số đại cương
+SV0663,Vũ Ngọc Hà,VLY01,Cơ học đại cương
+SV0663,Vũ Ngọc Hà,VLY06,Cơ học lượng tử
+SV0664,Võ Khánh Châu,HOA06,Hóa hữu cơ 2
+SV0664,Võ Khánh Châu,HOA02,Hóa đại cương 2
+SV0664,Võ Khánh Châu,HOA07,Hóa phân tích 1
+SV0665,Bùi Thành Uyên,ANH06,Ngữ pháp nâng cao
+SV0665,Bùi Thành Uyên,ANH02,Nghe nói 2
+SV0666,Trần Thanh Nhật,CNTT06,Mạng máy tính
+SV0666,Trần Thanh Nhật,CNTT01,Nhập môn lập trình
+SV0667,Hồ Phương Nam,TOAN07,Giải tích số
+SV0667,Hồ Phương Nam,TOAN06,Quy hoạch tuyến tính
+SV0667,Hồ Phương Nam,TOAN03,Số học thuật toán
+SV0668,Ngô Tuấn Ngân,VLY02,Nhiệt học
+SV0668,Ngô Tuấn Ngân,VLY01,Cơ học đại cương
+SV0669,Bùi Gia Châu,HOA04,Hóa vô cơ 2
+SV0669,Bùi Gia Châu,HOA05,Hóa hữu cơ 1
+SV0670,Ngô Bảo Vinh,ANH01,Nghe nói 1
+SV0670,Ngô Bảo Vinh,ANH03,Đọc viết 1
+SV0670,Ngô Bảo Vinh,ANH06,Ngữ pháp nâng cao
+SV0671,Nguyễn Gia Khánh,CNTT07,Lập trình hướng đối tượng
+SV0671,Nguyễn Gia Khánh,CNTT01,Nhập môn lập trình
+SV0672,Bùi Gia Quỳnh,TOAN07,Giải tích số
+SV0672,Bùi Gia Quỳnh,TOAN02,Đại số đại cương
+SV0672,Bùi Gia Quỳnh,TOAN03,Số học thuật toán
+SV0673,Ngô Gia Nhật,VLY04,Quang học
+SV0673,Ngô Gia Nhật,VLY03,Điện từ học
+SV0673,Ngô Gia Nhật,VLY01,Cơ học đại cương
+SV0674,Phạm Hải Trúc,HOA07,Hóa phân tích 1
+SV0674,Phạm Hải Trúc,HOA03,Hóa vô cơ 1
+SV0674,Phạm Hải Trúc,HOA04,Hóa vô cơ 2
+SV0675,Phan Bảo Tú,ANH02,Nghe nói 2
+SV0675,Phan Bảo Tú,ANH07,Dẫn luận ngôn ngữ học
+SV0676,Vũ Ngọc Bình,CNTT01,Nhập môn lập trình
+SV0676,Vũ Ngọc Bình,CNTT06,Mạng máy tính
+SV0676,Vũ Ngọc Bình,CNTT03,Lý thuyết đồ thị
+SV0677,Huỳnh Quốc Phong,TOAN07,Giải tích số
+SV0677,Huỳnh Quốc Phong,TOAN02,Đại số đại cương
+SV0677,Huỳnh Quốc Phong,TOAN01,Giải tích hàm
+SV0678,Vũ Khánh Trúc,VLY07,Vật lý chất rắn
+SV0678,Vũ Khánh Trúc,VLY03,Điện từ học
+SV0679,Phạm Phương Hải,HOA03,Hóa vô cơ 1
+SV0679,Phạm Phương Hải,HOA02,Hóa đại cương 2
+SV0679,Phạm Phương Hải,DC04,Xác suất thống kê
+SV0680,Huỳnh Văn Phong,ANH05,Ngữ âm thực hành
+SV0680,Huỳnh Văn Phong,ANH07,Dẫn luận ngôn ngữ học
+SV0680,Huỳnh Văn Phong,ANH03,Đọc viết 1
+SV0681,Trần Ngọc Khoa,CNTT04,Cơ sở dữ liệu
+SV0681,Trần Ngọc Khoa,CNTT06,Mạng máy tính
+SV0681,Trần Ngọc Khoa,CNTT01,Nhập môn lập trình
+SV0682,Dương Ngọc Thảo,TOAN02,Đại số đại cương
+SV0682,Dương Ngọc Thảo,TOAN01,Giải tích hàm
+SV0683,Đỗ Gia Tú,VLY02,Nhiệt học
+SV0683,Đỗ Gia Tú,VLY01,Cơ học đại cương
+SV0683,Đỗ Gia Tú,VLY03,Điện từ học
+SV0684,Võ Thanh Đạt,HOA01,Hóa đại cương 1
+SV0684,Võ Thanh Đạt,HOA07,Hóa phân tích 1
+SV0684,Võ Thanh Đạt,HOA06,Hóa hữu cơ 2
+SV0685,Dương Quốc Trúc,ANH07,Dẫn luận ngôn ngữ học
+SV0685,Dương Quốc Trúc,ANH06,Ngữ pháp nâng cao
+SV0685,Dương Quốc Trúc,ANH05,Ngữ âm thực hành
+SV0686,Hồ Ngọc Ngân,CNTT01,Nhập môn lập trình
+SV0686,Hồ Ngọc Ngân,CNTT02,Cấu trúc dữ liệu
+SV0687,Lý Hải Huy,TOAN01,Giải tích hàm
+SV0687,Lý Hải Huy,TOAN07,Giải tích số
+SV0687,Lý Hải Huy,TOAN02,Đại số đại cương
+SV0688,Võ Hoàng Hà,VLY05,Vật lý nguyên tử
+SV0688,Võ Hoàng Hà,VLY06,Cơ học lượng tử
+SV0689,Hồ Gia Linh,HOA07,Hóa phân tích 1
+SV0689,Hồ Gia Linh,HOA02,Hóa đại cương 2
+SV0689,Hồ Gia Linh,HOA06,Hóa hữu cơ 2
+SV0690,Trần Quốc Hiếu,ANH01,Nghe nói 1
+SV0690,Trần Quốc Hiếu,ANH04,Đọc viết 2
+SV0691,Hồ Tuấn Ngân,CNTT01,Nhập môn lập trình
+SV0691,Hồ Tuấn Ngân,CNTT06,Mạng máy tính
+SV0691,Hồ Tuấn Ngân,CNTT03,Lý thuyết đồ thị
+SV0692,Đỗ Gia Linh,TOAN02,Đại số đại cương
+SV0692,Đỗ Gia Linh,TOAN07,Giải tích số
+SV0693,Huỳnh Thanh Thịnh,VLY04,Quang học
+SV0693,Huỳnh Thanh Thịnh,VLY06,Cơ học lượng tử
+SV0693,Huỳnh Thanh Thịnh,VLY03,Điện từ học
+SV0694,Ngô Anh Huy,HOA07,Hóa phân tích 1
+SV0694,Ngô Anh Huy,HOA01,Hóa đại cương 1
+SV0694,Ngô Anh Huy,HOA02,Hóa đại cương 2
+SV0695,Phan Thành Phong,ANH05,Ngữ âm thực hành
+SV0695,Phan Thành Phong,ANH03,Đọc viết 1
+SV0695,Phan Thành Phong,ANH07,Dẫn luận ngôn ngữ học
+SV0696,Đỗ Phương Hiếu,CNTT01,Nhập môn lập trình
+SV0696,Đỗ Phương Hiếu,CNTT04,Cơ sở dữ liệu
+SV0696,Đỗ Phương Hiếu,CNTT02,Cấu trúc dữ liệu
+SV0697,Võ Thành Giang,TOAN06,Quy hoạch tuyến tính
+SV0697,Võ Thành Giang,TOAN01,Giải tích hàm
+SV0698,Hồ Bảo Phúc,VLY04,Quang học
+SV0698,Hồ Bảo Phúc,VLY06,Cơ học lượng tử
+SV0699,Lê Thành Thảo,HOA03,Hóa vô cơ 1
+SV0699,Lê Thành Thảo,HOA07,Hóa phân tích 1
+SV0699,Lê Thành Thảo,HOA01,Hóa đại cương 1
+SV0700,Phan Đức Dũng,ANH01,Nghe nói 1
+SV0700,Phan Đức Dũng,ANH03,Đọc viết 1
+SV0700,Phan Đức Dũng,ANH05,Ngữ âm thực hành
+SV0701,Phan Hải Hải,CNTT06,Mạng máy tính
+SV0701,Phan Hải Hải,CNTT03,Lý thuyết đồ thị
+SV0702,Huỳnh Văn Thảo,TOAN05,Toán rời rạc nâng cao
+SV0702,Huỳnh Văn Thảo,TOAN07,Giải tích số
+SV0702,Huỳnh Văn Thảo,TOAN03,Số học thuật toán
+SV0703,Trần Thành Đạt,VLY01,Cơ học đại cương
+SV0703,Trần Thành Đạt,VLY07,Vật lý chất rắn
+SV0704,Lê Đức Linh,HOA05,Hóa hữu cơ 1
+SV0704,Lê Đức Linh,HOA06,Hóa hữu cơ 2
+SV0705,Trần Quốc Phúc,ANH02,Nghe nói 2
+SV0705,Trần Quốc Phúc,ANH03,Đọc viết 1
+SV0706,Đặng Bảo Nhật,CNTT02,Cấu trúc dữ liệu
+SV0706,Đặng Bảo Nhật,CNTT07,Lập trình hướng đối tượng
+SV0706,Đặng Bảo Nhật,TOAN07,Giải tích số
+SV0707,Võ Hoàng Uyên,TOAN05,Toán rời rạc nâng cao
+SV0707,Võ Hoàng Uyên,TOAN06,Quy hoạch tuyến tính
+SV0708,Ngô Hoàng Thịnh,VLY06,Cơ học lượng tử
+SV0708,Ngô Hoàng Thịnh,VLY07,Vật lý chất rắn
+SV0708,Ngô Hoàng Thịnh,VLY04,Quang học
+SV0709,Phan Tuấn Phong,HOA01,Hóa đại cương 1
+SV0709,Phan Tuấn Phong,HOA07,Hóa phân tích 1
+SV0709,Phan Tuấn Phong,HOA05,Hóa hữu cơ 1
+SV0710,Vũ Tuấn Phúc,ANH01,Nghe nói 1
+SV0710,Vũ Tuấn Phúc,ANH04,Đọc viết 2
+SV0711,Hoàng Bảo Linh,CNTT05,Hệ điều hành
+SV0711,Hoàng Bảo Linh,CNTT06,Mạng máy tính
+SV0711,Hoàng Bảo Linh,CNTT01,Nhập môn lập trình
+SV0712,Bùi Minh Khoa,TOAN04,Phương trình vi phân
+SV0712,Bùi Minh Khoa,TOAN02,Đại số đại cương
+SV0713,Nguyễn Minh Đạt,VLY07,Vật lý chất rắn
+SV0713,Nguyễn Minh Đạt,VLY01,Cơ học đại cương
+SV0714,Võ Hoàng Khánh,HOA03,Hóa vô cơ 1
+SV0714,Võ Hoàng Khánh,HOA06,Hóa hữu cơ 2
+SV0714,Võ Hoàng Khánh,HOA01,Hóa đại cương 1
+SV0715,Lý Anh Thảo,ANH02,Nghe nói 2
+SV0715,Lý Anh Thảo,ANH07,Dẫn luận ngôn ngữ học
+SV0715,Lý Anh Thảo,ANH05,Ngữ âm thực hành
+SV0716,Ngô Đức Tú,CNTT01,Nhập môn lập trình
+SV0716,Ngô Đức Tú,CNTT05,Hệ điều hành
+SV0716,Ngô Đức Tú,CNTT02,Cấu trúc dữ liệu
+SV0717,Hoàng Bảo Nhi,TOAN04,Phương trình vi phân
+SV0717,Hoàng Bảo Nhi,TOAN02,Đại số đại cương
+SV0717,Hoàng Bảo Nhi,TOAN03,Số học thuật toán
+SV0718,Đỗ Bảo Hải,VLY03,Điện từ học
+SV0718,Đỗ Bảo Hải,VLY05,Vật lý nguyên tử
+SV0719,Đỗ Anh Giang,HOA07,Hóa phân tích 1
+SV0719,Đỗ Anh Giang,HOA03,Hóa vô cơ 1
+SV0720,Lê Bảo Sơn,ANH05,Ngữ âm thực hành
+SV0720,Lê Bảo Sơn,ANH07,Dẫn luận ngôn ngữ học
+SV0720,Lê Bảo Sơn,ANH03,Đọc viết 1
+SV0720,Lê Bảo Sơn,DC02,Giải tích 2
+SV0721,Huỳnh Hoàng Huy,CNTT07,Lập trình hướng đối tượng
+SV0721,Huỳnh Hoàng Huy,CNTT01,Nhập môn lập trình
+SV0722,Ngô Bảo Khoa,TOAN03,Số học thuật toán
+SV0722,Ngô Bảo Khoa,TOAN02,Đại số đại cương
+SV0723,Đỗ Văn Mai,VLY06,Cơ học lượng tử
+SV0723,Đỗ Văn Mai,VLY07,Vật lý chất rắn
+SV0723,Đỗ Văn Mai,VLY01,Cơ học đại cương
+SV0724,Đỗ Tuấn Phong,HOA03,Hóa vô cơ 1
+SV0724,Đỗ Tuấn Phong,HOA04,Hóa vô cơ 2
+SV0725,Đặng Phương Vinh,ANH05,Ngữ âm thực hành
+SV0725,Đặng Phương Vinh,ANH03,Đọc viết 1
+SV0725,Đặng Phương Vinh,ANH01,Nghe nói 1
+SV0726,Vũ Hải Ngân,CNTT04,Cơ sở dữ liệu
+SV0726,Vũ Hải Ngân,CNTT02,Cấu trúc dữ liệu
+SV0727,Vũ Văn Trang,TOAN06,Quy hoạch tuyến tính
+SV0727,Vũ Văn Trang,TOAN05,Toán rời rạc nâng cao
+SV0728,Hồ Ngọc Quân,VLY01,Cơ học đại cương
+SV0728,Hồ Ngọc Quân,VLY02,Nhiệt học
+SV0728,Hồ Ngọc Quân,VLY05,Vật lý nguyên tử
+SV0729,Ngô Đức Khoa,HOA07,Hóa phân tích 1
+SV0729,Ngô Đức Khoa,HOA05,Hóa hữu cơ 1
+SV0729,Ngô Đức Khoa,HOA03,Hóa vô cơ 1
+SV0730,Huỳnh Khánh Huy,ANH01,Nghe nói 1
+SV0730,Huỳnh Khánh Huy,ANH03,Đọc viết 1
+SV0730,Huỳnh Khánh Huy,ANH07,Dẫn luận ngôn ngữ học
+SV0731,Hồ Phương Thảo,CNTT06,Mạng máy tính
+SV0731,Hồ Phương Thảo,CNTT07,Lập trình hướng đối tượng
+SV0731,Hồ Phương Thảo,CNTT04,Cơ sở dữ liệu
+SV0732,Võ Thành Tú,TOAN02,Đại số đại cương
+SV0732,Võ Thành Tú,TOAN07,Giải tích số
+SV0732,Võ Thành Tú,TOAN06,Quy hoạch tuyến tính
+SV0732,Võ Thành Tú,DC01,Giải tích 1
+SV0733,Ngô Thị Khánh,VLY07,Vật lý chất rắn
+SV0733,Ngô Thị Khánh,VLY01,Cơ học đại cương
+SV0734,Hồ Phương Quỳnh,HOA05,Hóa hữu cơ 1
+SV0734,Hồ Phương Quỳnh,HOA01,Hóa đại cương 1
+SV0734,Hồ Phương Quỳnh,HOA06,Hóa hữu cơ 2
+SV0735,Phạm Đức Đạt,ANH01,Nghe nói 1
+SV0735,Phạm Đức Đạt,ANH02,Nghe nói 2
+SV0736,Phạm Bảo Mai,CNTT03,Lý thuyết đồ thị
+SV0736,Phạm Bảo Mai,CNTT04,Cơ sở dữ liệu
+SV0737,Đặng Phương Nam,TOAN04,Phương trình vi phân
+SV0737,Đặng Phương Nam,TOAN03,Số học thuật toán
+SV0737,Đặng Phương Nam,TOAN06,Quy hoạch tuyến tính
+SV0738,Ngô Thành Đạt,VLY06,Cơ học lượng tử
+SV0738,Ngô Thành Đạt,VLY02,Nhiệt học
+SV0739,Hồ Thị Châu,HOA05,Hóa hữu cơ 1
+SV0739,Hồ Thị Châu,HOA07,Hóa phân tích 1
+SV0740,Nguyễn Anh Bình,ANH02,Nghe nói 2
+SV0740,Nguyễn Anh Bình,ANH07,Dẫn luận ngôn ngữ học
+SV0740,Nguyễn Anh Bình,ANH05,Ngữ âm thực hành
+SV0741,Vũ Hải Linh,CNTT06,Mạng máy tính
+SV0741,Vũ Hải Linh,CNTT05,Hệ điều hành
+SV0742,Đặng Phương Mai,TOAN06,Quy hoạch tuyến tính
+SV0742,Đặng Phương Mai,TOAN04,Phương trình vi phân
+SV0743,Hoàng Ngọc Hà,VLY07,Vật lý chất rắn
+SV0743,Hoàng Ngọc Hà,VLY06,Cơ học lượng tử
+SV0743,Hoàng Ngọc Hà,VLY01,Cơ học đại cương
+SV0744,Lê Thành An,HOA06,Hóa hữu cơ 2
+SV0744,Lê Thành An,HOA05,Hóa hữu cơ 1
+SV0744,Lê Thành An,HOA04,Hóa vô cơ 2
+SV0745,Phan Phương Giang,ANH03,Đọc viết 1
+SV0745,Phan Phương Giang,ANH04,Đọc viết 2
+SV0746,Lý Minh Sơn,CNTT05,Hệ điều hành
+SV0746,Lý Minh Sơn,CNTT01,Nhập môn lập trình
+SV0747,Hoàng Thị Vinh,TOAN06,Quy hoạch tuyến tính
+SV0747,Hoàng Thị Vinh,TOAN04,Phương trình vi phân
+SV0747,Hoàng Thị Vinh,TOAN05,Toán rời rạc nâng cao
+SV0748,Ngô Thanh Khoa,VLY03,Điện từ học
+SV0748,Ngô Thanh Khoa,VLY01,Cơ học đại cương
+SV0749,Phan Thanh Trúc,HOA07,Hóa phân tích 1
+SV0749,Phan Thanh Trúc,HOA02,Hóa đại cương 2
+SV0750,Hoàng Minh Linh,ANH06,Ngữ pháp nâng cao
+SV0750,Hoàng Minh Linh,ANH07,Dẫn luận ngôn ngữ học
+SV0751,Nguyễn Văn Khánh,CNTT05,Hệ điều hành
+SV0751,Nguyễn Văn Khánh,CNTT06,Mạng máy tính
+SV0752,Huỳnh Minh Châu,TOAN03,Số học thuật toán
+SV0752,Huỳnh Minh Châu,TOAN05,Toán rời rạc nâng cao
+SV0753,Phan Thị Trúc,VLY04,Quang học
+SV0753,Phan Thị Trúc,VLY07,Vật lý chất rắn
+SV0754,Võ Đức Bình,HOA06,Hóa hữu cơ 2
+SV0754,Võ Đức Bình,HOA02,Hóa đại cương 2
+SV0754,Võ Đức Bình,HOA01,Hóa đại cương 1
+SV0755,Đỗ Ngọc Khánh,ANH05,Ngữ âm thực hành
+SV0755,Đỗ Ngọc Khánh,ANH04,Đọc viết 2
+SV0755,Đỗ Ngọc Khánh,ANH02,Nghe nói 2
+SV0756,Đỗ Minh Phúc,CNTT04,Cơ sở dữ liệu
+SV0756,Đỗ Minh Phúc,CNTT02,Cấu trúc dữ liệu
+SV0756,Đỗ Minh Phúc,CNTT03,Lý thuyết đồ thị
+SV0757,Nguyễn Khánh Trang,TOAN07,Giải tích số
+SV0757,Nguyễn Khánh Trang,TOAN05,Toán rời rạc nâng cao
+SV0757,Nguyễn Khánh Trang,TOAN02,Đại số đại cương
+SV0758,Lê Khánh Hải,VLY04,Quang học
+SV0758,Lê Khánh Hải,VLY05,Vật lý nguyên tử
+SV0758,Lê Khánh Hải,VLY07,Vật lý chất rắn
+SV0758,Lê Khánh Hải,TOAN02,Đại số đại cương
+SV0759,Võ Đức Sơn,HOA05,Hóa hữu cơ 1
+SV0759,Võ Đức Sơn,HOA04,Hóa vô cơ 2
+SV0760,Phạm Minh Bình,ANH02,Nghe nói 2
+SV0760,Phạm Minh Bình,ANH01,Nghe nói 1
+SV0760,Phạm Minh Bình,ANH06,Ngữ pháp nâng cao
+SV0761,Võ Quốc Châu,CNTT05,Hệ điều hành
+SV0761,Võ Quốc Châu,CNTT02,Cấu trúc dữ liệu
+SV0762,Trần Thanh Khoa,TOAN03,Số học thuật toán
+SV0762,Trần Thanh Khoa,TOAN02,Đại số đại cương
+SV0763,Ngô Quốc Bình,VLY03,Điện từ học
+SV0763,Ngô Quốc Bình,VLY06,Cơ học lượng tử
+SV0764,Hồ Văn An,HOA01,Hóa đại cương 1
+SV0764,Hồ Văn An,HOA03,Hóa vô cơ 1
+SV0764,Hồ Văn An,HOA07,Hóa phân tích 1
+SV0765,Võ Tuấn Tâm,ANH01,Nghe nói 1
+SV0765,Võ Tuấn Tâm,ANH05,Ngữ âm thực hành
+SV0766,Hồ Hoàng Long,CNTT04,Cơ sở dữ liệu
+SV0766,Hồ Hoàng Long,CNTT02,Cấu trúc dữ liệu
+SV0766,Hồ Hoàng Long,CNTT05,Hệ điều hành
+SV0767,Hồ Thành An,TOAN05,Toán rời rạc nâng cao
+SV0767,Hồ Thành An,TOAN07,Giải tích số
+SV0768,Lý Thành Bình,VLY01,Cơ học đại cương
+SV0768,Lý Thành Bình,VLY04,Quang học
+SV0768,Lý Thành Bình,VLY02,Nhiệt học
+SV0769,Phạm Hải Phong,HOA07,Hóa phân tích 1
+SV0769,Phạm Hải Phong,HOA02,Hóa đại cương 2
+SV0769,Phạm Hải Phong,HOA05,Hóa hữu cơ 1
+SV0770,Huỳnh Tuấn An,ANH07,Dẫn luận ngôn ngữ học
+SV0770,Huỳnh Tuấn An,ANH02,Nghe nói 2
+SV0771,Trần Thị Khánh,CNTT02,Cấu trúc dữ liệu
+SV0771,Trần Thị Khánh,CNTT01,Nhập môn lập trình
+SV0772,Vũ Thanh Nhi,TOAN06,Quy hoạch tuyến tính
+SV0772,Vũ Thanh Nhi,TOAN03,Số học thuật toán
+SV0773,Vũ Ngọc Vinh,VLY03,Điện từ học
+SV0773,Vũ Ngọc Vinh,VLY07,Vật lý chất rắn
+SV0774,Dương Gia Bình,HOA01,Hóa đại cương 1
+SV0774,Dương Gia Bình,HOA02,Hóa đại cương 2
+SV0775,Lê Hoàng Huy,ANH04,Đọc viết 2
+SV0775,Lê Hoàng Huy,ANH07,Dẫn luận ngôn ngữ học
+SV0775,Lê Hoàng Huy,ANH03,Đọc viết 1
+SV0776,Đỗ Bảo Dũng,CNTT07,Lập trình hướng đối tượng
+SV0776,Đỗ Bảo Dũng,CNTT04,Cơ sở dữ liệu
+SV0776,Đỗ Bảo Dũng,CNTT05,Hệ điều hành
+SV0776,Đỗ Bảo Dũng,DC05,Triết học Mác - Lênin
+SV0777,Võ Thị Châu,TOAN05,Toán rời rạc nâng cao
+SV0777,Võ Thị Châu,TOAN01,Giải tích hàm
+SV0778,Lê Văn Long,VLY04,Quang học
+SV0778,Lê Văn Long,VLY03,Điện từ học
+SV0779,Ngô Anh Huy,HOA04,Hóa vô cơ 2
+SV0779,Ngô Anh Huy,HOA02,Hóa đại cương 2
+SV0779,Ngô Anh Huy,HOA06,Hóa hữu cơ 2
+SV0780,Hoàng Gia Quỳnh,ANH04,Đọc viết 2
+SV0780,Hoàng Gia Quỳnh,ANH02,Nghe nói 2
+SV0781,Lê Hoàng Phong,CNTT01,Nhập môn lập trình
+SV0781,Lê Hoàng Phong,CNTT07,Lập trình hướng đối tượng
+SV0782,Hồ Thanh Sơn,TOAN07,Giải tích số
+SV0782,Hồ Thanh Sơn,TOAN06,Quy hoạch tuyến tính
+SV0783,Võ Thị Khánh,VLY02,Nhiệt học
+SV0783,Võ Thị Khánh,VLY06,Cơ học lượng tử
+SV0783,Võ Thị Khánh,VLY03,Điện từ học
+SV0784,Lê Phương Sơn,HOA04,Hóa vô cơ 2
+SV0784,Lê Phương Sơn,HOA02,Hóa đại cương 2
+SV0784,Lê Phương Sơn,VLY05,Vật lý nguyên tử
+SV0785,Bùi Hải Khoa,ANH07,Dẫn luận ngôn ngữ học
+SV0785,Bùi Hải Khoa,ANH06,Ngữ pháp nâng cao
+SV0785,Bùi Hải Khoa,ANH01,Nghe nói 1
+SV0786,Dương Tuấn Ngân,CNTT07,Lập trình hướng đối tượng
+SV0786,Dương Tuấn Ngân,CNTT06,Mạng máy tính
+SV0786,Dương Tuấn Ngân,CNTT02,Cấu trúc dữ liệu
+SV0787,Đặng Hải Nhật,TOAN03,Số học thuật toán
+SV0787,Đặng Hải Nhật,TOAN06,Quy hoạch tuyến tính
+SV0787,Đặng Hải Nhật,TOAN04,Phương trình vi phân
+SV0788,Đỗ Tuấn Đạt,VLY01,Cơ học đại cương
+SV0788,Đỗ Tuấn Đạt,VLY06,Cơ học lượng tử
+SV0788,Đỗ Tuấn Đạt,VLY05,Vật lý nguyên tử
+SV0789,Phạm Bảo Vinh,HOA01,Hóa đại cương 1
+SV0789,Phạm Bảo Vinh,HOA03,Hóa vô cơ 1
+SV0789,Phạm Bảo Vinh,HOA06,Hóa hữu cơ 2
+SV0790,Đỗ Anh Nhật,ANH05,Ngữ âm thực hành
+SV0790,Đỗ Anh Nhật,ANH03,Đọc viết 1
+SV0791,Bùi Ngọc Phong,CNTT02,Cấu trúc dữ liệu
+SV0791,Bùi Ngọc Phong,CNTT03,Lý thuyết đồ thị
+SV0791,Bùi Ngọc Phong,CNTT05,Hệ điều hành
+SV0792,Nguyễn Minh Hải,TOAN03,Số học thuật toán
+SV0792,Nguyễn Minh Hải,TOAN02,Đại số đại cương
+SV0792,Nguyễn Minh Hải,TOAN07,Giải tích số
+SV0792,Nguyễn Minh Hải,CNTT04,Cơ sở dữ liệu
+SV0793,Phạm Thành Uyên,VLY03,Điện từ học
+SV0793,Phạm Thành Uyên,VLY01,Cơ học đại cương
+SV0794,Phan Hoàng Khoa,HOA01,Hóa đại cương 1
+SV0794,Phan Hoàng Khoa,HOA05,Hóa hữu cơ 1
+SV0794,Phan Hoàng Khoa,HOA02,Hóa đại cương 2
+SV0795,Dương Hải Huy,ANH03,Đọc viết 1
+SV0795,Dương Hải Huy,ANH01,Nghe nói 1
+SV0796,Huỳnh Anh Phúc,CNTT01,Nhập môn lập trình
+SV0796,Huỳnh Anh Phúc,CNTT04,Cơ sở dữ liệu
+SV0796,Huỳnh Anh Phúc,CNTT06,Mạng máy tính
+SV0797,Lý Đức Hiếu,TOAN01,Giải tích hàm
+SV0797,Lý Đức Hiếu,TOAN06,Quy hoạch tuyến tính
+SV0798,Phan Thị Hiếu,VLY04,Quang học
+SV0798,Phan Thị Hiếu,VLY01,Cơ học đại cương
+SV0798,Phan Thị Hiếu,VLY05,Vật lý nguyên tử
+SV0799,Phạm Tuấn Ngân,HOA01,Hóa đại cương 1
+SV0799,Phạm Tuấn Ngân,HOA07,Hóa phân tích 1
+SV0799,Phạm Tuấn Ngân,HOA03,Hóa vô cơ 1
+SV0800,Trần Hải Linh,ANH05,Ngữ âm thực hành
+SV0800,Trần Hải Linh,ANH02,Nghe nói 2
