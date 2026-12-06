@@ -1,0 +1,162 @@
+mssv,ho_ten,ma_mon,ten_mon
+SV0026,Võ Ngọc Hải,GT1,Giải tích 1
+SV0003,Phạm Gia Mai,DSTT,Đại số tuyến tính
+SV0001,Trần Minh Nhi,NMLT,Nhập môn lập trình
+SV0001,Trần Minh Nhi,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0003,Phạm Gia Mai,LTDT,Lý thuyết đồ thị
+SV0002,Nguyễn Thanh Nhi,CSDL,Cơ sở dữ liệu
+SV0004,Phạm Ngọc Châu,LTHDT,Lập trình hướng đối tượng
+SV0005,Hoàng Thanh Trúc,XSTK,Xác suất thống kê
+SV0005,Hoàng Thanh Trúc,MMT,Mạng máy tính
+SV0008,Trần Gia Phúc,HDH,Hệ điều hành
+SV0004,Phạm Ngọc Châu,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0005,Hoàng Thanh Trúc,CSDL,Cơ sở dữ liệu
+SV0006,Huỳnh Thị Linh,DSTT,Đại số tuyến tính
+SV0007,Huỳnh Gia Đạt,NMLT,Nhập môn lập trình
+SV0007,Huỳnh Gia Đạt,LTHDT,Lập trình hướng đối tượng
+SV0008,Trần Gia Phúc,MMT,Mạng máy tính
+SV0009,Vũ Văn Uyên,DSTT,Đại số tuyến tính
+SV0010,Nguyễn Anh Châu,NMLT,Nhập môn lập trình
+SV0010,Nguyễn Anh Châu,LTHDT,Lập trình hướng đối tượng
+SV0011,Ngô Hải Dũng,CSDL,Cơ sở dữ liệu
+SV0011,Ngô Hải Dũng,MMT,Mạng máy tính
+SV0012,Lý Anh Huy,DSTT,Đại số tuyến tính
+SV0013,Đặng Tuấn Đạt,LTHDT,Lập trình hướng đối tượng
+SV0013,Đặng Tuấn Đạt,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0014,Võ Ngọc Tâm,CSDL,Cơ sở dữ liệu
+SV0015,Đỗ Gia Ngân,DSTT,Đại số tuyến tính
+SV0016,Đỗ Thành Thịnh,NMLT,Nhập môn lập trình
+SV0017,Hoàng Thành Châu,MMT,Mạng máy tính
+SV0017,Hoàng Thành Châu,HDH,Hệ điều hành
+SV0018,Ngô Minh Sơn,LTDT,Lý thuyết đồ thị
+SV0019,Phạm Hải Vinh,NMLT,Nhập môn lập trình
+SV0020,Phan Hoàng Ngân,CSDL,Cơ sở dữ liệu
+SV0020,Phan Hoàng Ngân,HDH,Hệ điều hành
+SV0021,Lý Thành Phúc,LTDT,Lý thuyết đồ thị
+SV0022,Đỗ Quốc Giang,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0023,Đặng Minh Vinh,HDH,Hệ điều hành
+SV0024,Phạm Khánh Nam,DSTT,Đại số tuyến tính
+SV0025,Huỳnh Văn Khánh,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0025,Huỳnh Văn Khánh,DSTT,Đại số tuyến tính
+SV0026,Võ Ngọc Hải,HDH,Hệ điều hành
+SV0027,Phan Anh Hà,DSTT,Đại số tuyến tính
+SV0027,Phan Anh Hà,LTDT,Lý thuyết đồ thị
+SV0028,Hoàng Thị Uyên,LTHDT,Lập trình hướng đối tượng
+SV0028,Hoàng Thị Uyên,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0029,Phạm Ngọc Khoa,MMT,Mạng máy tính
+SV0030,Phạm Tuấn Nam,DSTT,Đại số tuyến tính
+SV0030,Phạm Tuấn Nam,XSTK,Xác suất thống kê
+SV0031,Dương Khánh Dũng,LTHDT,Lập trình hướng đối tượng
+SV0032,Hồ Thành Thịnh,HDH,Hệ điều hành
+SV0033,Vũ Ngọc Nhi,DSTT,Đại số tuyến tính
+SV0033,Vũ Ngọc Nhi,LTDT,Lý thuyết đồ thị
+SV0033,Vũ Ngọc Nhi,GT1,Giải tích 1
+SV0034,Lê Bảo Phong,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0035,Đỗ Gia Châu,HDH,Hệ điều hành
+SV0036,Trần Hoàng Trang,DSTT,Đại số tuyến tính
+SV0037,Đỗ Tuấn Mai,LTHDT,Lập trình hướng đối tượng
+SV0038,Đỗ Ngọc Nam,CSDL,Cơ sở dữ liệu
+SV0038,Đỗ Ngọc Nam,HDH,Hệ điều hành
+SV0039,Lê Hoàng Giang,LTDT,Lý thuyết đồ thị
+SV0040,Trần Quốc Trang,NMLT,Nhập môn lập trình
+SV0041,Dương Bảo Ngân,CSDL,Cơ sở dữ liệu
+SV0041,Dương Bảo Ngân,XSTK,Xác suất thống kê
+SV0042,Lê Thanh Quân,LTDT,Lý thuyết đồ thị
+SV0043,Vũ Ngọc Sơn,NMLT,Nhập môn lập trình
+SV0043,Vũ Ngọc Sơn,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0044,Lê Hoàng Tú,HDH,Hệ điều hành
+SV0045,Vũ Quốc Vinh,LTDT,Lý thuyết đồ thị
+SV0045,Vũ Quốc Vinh,DSTT,Đại số tuyến tính
+SV0046,Huỳnh Thị Linh,NMLT,Nhập môn lập trình
+SV0047,Dương Đức Giang,MMT,Mạng máy tính
+SV0047,Dương Đức Giang,HDH,Hệ điều hành
+SV0048,Lý Anh Nam,DSTT,Đại số tuyến tính
+SV0049,Phạm Tuấn An,LTHDT,Lập trình hướng đối tượng
+SV0050,Trần Bảo Châu,HDH,Hệ điều hành
+SV0051,Hồ Hải Uyên,LTDT,Lý thuyết đồ thị
+SV0052,Huỳnh Đức Dũng,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0053,Phan Phương Mai,CSDL,Cơ sở dữ liệu
+SV0053,Phan Phương Mai,MMT,Mạng máy tính
+SV0054,Đỗ Gia Hà,LTDT,Lý thuyết đồ thị
+SV0054,Đỗ Gia Hà,DSTT,Đại số tuyến tính
+SV0055,Đặng Phương An,LTHDT,Lập trình hướng đối tượng
+SV0055,Đặng Phương An,NMLT,Nhập môn lập trình
+SV0056,Trần Hoàng Huy,CSDL,Cơ sở dữ liệu
+SV0057,Huỳnh Anh Quỳnh,DSTT,Đại số tuyến tính
+SV0057,Huỳnh Anh Quỳnh,LTDT,Lý thuyết đồ thị
+SV0057,Huỳnh Anh Quỳnh,GT1,Giải tích 1
+SV0058,Lý Tuấn Ngân,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0058,Lý Tuấn Ngân,LTHDT,Lập trình hướng đối tượng
+SV0059,Hồ Gia Hiếu,HDH,Hệ điều hành
+SV0060,Vũ Tuấn Tú,DSTT,Đại số tuyến tính
+SV0061,Huỳnh Thành Quân,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0061,Huỳnh Thành Quân,LTHDT,Lập trình hướng đối tượng
+SV0062,Trần Thị Bình,CSDL,Cơ sở dữ liệu
+SV0062,Trần Thị Bình,MMT,Mạng máy tính
+SV0063,Nguyễn Thanh Trúc,DSTT,Đại số tuyến tính
+SV0064,Trần Văn Nhi,NMLT,Nhập môn lập trình
+SV0065,Phạm Thanh Giang,HDH,Hệ điều hành
+SV0065,Phạm Thanh Giang,CSDL,Cơ sở dữ liệu
+SV0066,Hồ Thị Trúc,LTDT,Lý thuyết đồ thị
+SV0067,Võ Anh Sơn,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0068,Ngô Bảo Nhật,HDH,Hệ điều hành
+SV0069,Võ Tuấn Khánh,LTDT,Lý thuyết đồ thị
+SV0070,Trần Đức Dũng,LTHDT,Lập trình hướng đối tượng
+SV0070,Trần Đức Dũng,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0071,Đặng Hải Châu,HDH,Hệ điều hành
+SV0071,Đặng Hải Châu,MMT,Mạng máy tính
+SV0072,Ngô Khánh Hà,LTDT,Lý thuyết đồ thị
+SV0072,Ngô Khánh Hà,DSTT,Đại số tuyến tính
+SV0073,Trần Quốc Linh,LTHDT,Lập trình hướng đối tượng
+SV0073,Trần Quốc Linh,NMLT,Nhập môn lập trình
+SV0074,Phạm Gia Khoa,MMT,Mạng máy tính
+SV0074,Phạm Gia Khoa,CSDL,Cơ sở dữ liệu
+SV0074,Phạm Gia Khoa,GT1,Giải tích 1
+SV0075,Nguyễn Quốc Long,LTDT,Lý thuyết đồ thị
+SV0076,Vũ Hải Long,LTHDT,Lập trình hướng đối tượng
+SV0076,Vũ Hải Long,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0077,Nguyễn Ngọc Quỳnh,HDH,Hệ điều hành
+SV0077,Nguyễn Ngọc Quỳnh,MMT,Mạng máy tính
+SV0078,Ngô Thanh Phúc,DSTT,Đại số tuyến tính
+SV0078,Ngô Thanh Phúc,GT1,Giải tích 1
+SV0079,Phan Phương Uyên,LTHDT,Lập trình hướng đối tượng
+SV0080,Lý Minh Đạt,CSDL,Cơ sở dữ liệu
+SV0080,Lý Minh Đạt,HDH,Hệ điều hành
+SV0080,Lý Minh Đạt,GT1,Giải tích 1
+SV0081,Lý Thành Khánh,LTDT,Lý thuyết đồ thị
+SV0081,Lý Thành Khánh,GT1,Giải tích 1
+SV0082,Đỗ Tuấn Thảo,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0082,Đỗ Tuấn Thảo,LTHDT,Lập trình hướng đối tượng
+SV0083,Hồ Hoàng Phong,CSDL,Cơ sở dữ liệu
+SV0084,Lê Thành Uyên,DSTT,Đại số tuyến tính
+SV0084,Lê Thành Uyên,LTDT,Lý thuyết đồ thị
+SV0084,Lê Thành Uyên,XSTK,Xác suất thống kê
+SV0085,Nguyễn Bảo Vinh,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0086,Võ Bảo Nhi,HDH,Hệ điều hành
+SV0087,Phạm Văn Long,LTDT,Lý thuyết đồ thị
+SV0087,Phạm Văn Long,DSTT,Đại số tuyến tính
+SV0087,Phạm Văn Long,XSTK,Xác suất thống kê
+SV0088,Lê Ngọc Quỳnh,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0089,Hoàng Khánh Nhật,HDH,Hệ điều hành
+SV0089,Hoàng Khánh Nhật,MMT,Mạng máy tính
+SV0089,Hoàng Khánh Nhật,XSTK,Xác suất thống kê
+SV0090,Phan Đức Mai,LTDT,Lý thuyết đồ thị
+SV0090,Phan Đức Mai,DSTT,Đại số tuyến tính
+SV0091,Huỳnh Thị Mai,NMLT,Nhập môn lập trình
+SV0091,Huỳnh Thị Mai,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0092,Phạm Thanh Nhật,MMT,Mạng máy tính
+SV0092,Phạm Thanh Nhật,CSDL,Cơ sở dữ liệu
+SV0093,Vũ Thành Uyên,LTDT,Lý thuyết đồ thị
+SV0093,Vũ Thành Uyên,DSTT,Đại số tuyến tính
+SV0094,Hoàng Khánh Tâm,NMLT,Nhập môn lập trình
+SV0095,Bùi Minh Nhật,MMT,Mạng máy tính
+SV0096,Lý Văn Ngân,LTDT,Lý thuyết đồ thị
+SV0096,Lý Văn Ngân,DSTT,Đại số tuyến tính
+SV0097,Nguyễn Đức Quỳnh,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0097,Nguyễn Đức Quỳnh,LTHDT,Lập trình hướng đối tượng
+SV0098,Huỳnh Ngọc Khoa,HDH,Hệ điều hành
+SV0098,Huỳnh Ngọc Khoa,MMT,Mạng máy tính
+SV0099,Phạm Ngọc Tú,DSTT,Đại số tuyến tính
+SV0099,Phạm Ngọc Tú,LTDT,Lý thuyết đồ thị
+SV0100,Vũ Ngọc Quỳnh,CTDL,Cấu trúc dữ liệu và giải thuật
+SV0100,Vũ Ngọc Quỳnh,LTHDT,Lập trình hướng đối tượng
