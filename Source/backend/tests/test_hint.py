@@ -66,6 +66,28 @@ class HintTests(unittest.TestCase):
         self.assertEqual(h.type, "need_new_slot")
         self.assertEqual(h.actions, [])
 
+    def test_unassigned_fixed_subject_is_suggested_its_locked_slot(self):
+        # Ví dụ Nhật nêu: C có bậc cao nhất (3), bị khóa ở Ca 3 (color_id = 2) -> phải gợi ý Ca 3 chứ không phải Ca 1.
+        g = example_graph()
+        h = Hint.model_validate(suggest_next_hint(g, {}, k=3, fixed={"C": 2}))
+        self.assertEqual(h.type, "assign")
+        self.assertEqual(h.actions[0].subject_id, "C")
+        self.assertEqual(h.actions[0].to_color, 2)
+
+        # Nếu A đang chiếm Ca 3 của C (khóa ở Ca 3), nhánh swap chỉ được dời A để nhường đúng Ca 3 cho C.
+        h_swap = Hint.model_validate(suggest_next_hint(g, {"A": 2}, k=3, fixed={"C": 2}))
+        self.assertEqual(h_swap.type, "swap")
+        self.assertEqual(h_swap.actions[0].subject_id, "A")
+        self.assertEqual(h_swap.actions[1].subject_id, "C")
+        self.assertEqual(h_swap.actions[1].to_color, 2)
+
+    def test_assignment_or_fixed_outside_k_range_raises(self):
+        g = example_graph()
+        with self.assertRaises(ValueError):
+            suggest_next_hint(g, {"A": 5}, k=3)
+        with self.assertRaises(ValueError):
+            suggest_next_hint(g, {}, k=2, fixed={"C": 2})
+
 
 if __name__ == "__main__":
     unittest.main()

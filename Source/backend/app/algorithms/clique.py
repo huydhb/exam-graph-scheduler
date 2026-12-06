@@ -23,7 +23,7 @@ def find_max_clique(graph: Graph, step_limit: int = 200_000) -> tuple[list[str],
         return [], True
 
     adj_sets = {v: set(graph.adj[v]) for v in graph.order}
-    best: set[str] = set()
+    best: set[str] = {graph.order[0]}  # một đỉnh luôn là clique hợp lệ kích thước 1
     calls = 0
     hit_limit = False
 
@@ -73,8 +73,8 @@ def analyze_lower_bound(graph: Graph, step_limit: int = 200_000) -> dict:
 
     if lower_bound == 0:
         explanation = "Đồ thị rỗng nên không cần ca thi nào."
-    elif lower_bound == 1:
-        explanation = f"Không có cặp môn nào trùng sinh viên; chỉ cần 1 ca là tối ưu."
+    elif lower_bound == 1 and ds_optimal and wp_optimal:
+        explanation = "Không có cặp môn nào trùng sinh viên; chỉ cần 1 ca là tối ưu."
     else:
         explanation = (
             f"Cần ít nhất {lower_bound} ca vì {lower_bound} môn ({', '.join(clique)}) "

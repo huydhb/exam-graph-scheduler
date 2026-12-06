@@ -23,6 +23,12 @@ def suggest_next_hint(
     for sid in (*assignment.keys(), *fixed.keys()):
         if sid not in graph.index:
             raise ValueError(f"Môn không tồn tại trong đồ thị: {sid}")
+    for sid, cid in assignment.items():
+        if not 0 <= cid < k:
+            raise ValueError(f"Môn {sid} đang ở Ca {cid + 1}, vượt ngoài phạm vi {k} ca.")
+    for sid, cid in fixed.items():
+        if not 0 <= cid < k:
+            raise ValueError(f"Môn khóa {sid} ở Ca {cid + 1}, vượt ngoài phạm vi {k} ca.")
 
     conflicts = _find_conflicts(graph, assignment)
     if conflicts:
@@ -41,19 +47,37 @@ def suggest_next_hint(
     top = candidates[0]
     pick = top["subject_id"]
     top_candidates = candidates[:5]
-    free_slot = _smallest_valid_slot(graph, assignment, pick, k)
+
+    if pick in fixed:
+        locked = fixed[pick]
+        blocked = {assignment[u] for u in graph.adj[pick] if u in assignment}
+        free_slot = locked if locked not in blocked else None
+        allowed_slots: list[int] = [locked]
+    else:
+        free_slot = _smallest_valid_slot(graph, assignment, pick, k)
+        allowed_slots = list(range(k))
+
     if free_slot is not None:
+        if pick in fixed:
+            explanation = (
+                f"Nên xếp {pick} (d_sat = {top['dsat']}, bậc {top['degree']}) vào Ca {free_slot + 1} "
+                f"theo đúng ca khóa cố định đã thiết lập."
+            )
+        else:
+            explanation = (
+                f"Nên xếp {pick} trước vì d_sat = {top['dsat']} (bậc {top['degree']}). "
+                f"Ca {free_slot + 1} là ca nhỏ nhất còn trống không trùng các môn kề."
+            )
         return {
             "type": "assign",
             "actions": [{"subject_id": pick, "from_color": None, "to_color": free_slot}],
-            "explanation": (
-                f"Nên xếp {pick} trước vì d_sat = {top['dsat']} (bậc {top['degree']}). "
-                f"Ca {free_slot + 1} là ca nhỏ nhất còn trống không trùng các môn kề."
-            ),
+            "explanation": explanation,
             "candidates": top_candidates,
         }
 
-    swap_actions, swap_text = _try_single_blocker_swap(graph, assignment, pick, k, fixed)
+    swap_actions, swap_text = _try_single_blocker_swap(
+        graph, assignment, pick, k, fixed, allowed_slots
+    )
     if swap_actions:
         return {
             "type": "swap",
@@ -62,13 +86,20 @@ def suggest_next_hint(
             "candidates": top_candidates,
         }
 
+    if pick in fixed:
+        need_text = (
+            f"Ca khóa cố định Ca {fixed[pick] + 1} của môn {pick} đang bị các môn kề chiếm "
+            f"và không đổi chỗ đơn lẻ được. Hãy di chuyển môn kề hoặc tăng K."
+        )
+    else:
+        need_text = (
+            f"Môn {pick} đã bị các môn kề chiếm kín cả {k} ca hiện có và không đổi chỗ đơn lẻ được. "
+            f"Cần mở thêm Ca {k + 1} (tăng K)."
+        )
     return {
         "type": "need_new_slot",
         "actions": [],
-        "explanation": (
-            f"Môn {pick} đã bị các môn kề chiếm kín cả {k} ca hiện có và không đổi chỗ đơn lẻ được. "
-            f"Cần mở thêm Ca {k + 1} (tăng K)."
-        ),
+        "explanation": need_text,
         "candidates": top_candidates,
     }
 
@@ -144,9 +175,10 @@ def _try_single_blocker_swap(
     pick: str,
     k: int,
     fixed: dict[str, int],
+    allowed_slots: list[int],
 ) -> tuple[list[dict], str]:
-    """Tìm ca s < K chỉ bị đúng 1 môn kề Y (không khóa) chặn và Y chuyển sang được ca t < K."""
-    for s in range(k):
+    """Tìm ca s thuộc allowed_slots chỉ bị đúng 1 môn kề Y (không khóa) chặn và Y chuyển sang được ca t < K."""
+    for s in allowed_slots:
         blockers = [u for u in graph.neighbors(pick) if assignment.get(u) == s]
         if len(blockers) != 1:
             continue

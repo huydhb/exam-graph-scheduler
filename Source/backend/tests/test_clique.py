@@ -57,7 +57,14 @@ class CliqueTests(unittest.TestCase):
         g = random_graph(9, subjects=30, students=200)
         clique, is_exact = find_max_clique(g, step_limit=2)
         self.assertFalse(is_exact)
+        self.assertGreaterEqual(len(clique), 1)
         self.assertTrue(is_valid_clique(g, clique))
+
+        # Ngay cả khi step_limit = 1 trên đồ thị không rỗng, lower_bound tối thiểu bằng 1 (không báo "Đồ thị rỗng").
+        tiny = analyze_lower_bound(example_graph(), step_limit=1)
+        self.assertFalse(tiny["is_exact"])
+        self.assertGreaterEqual(tiny["lower_bound"], 1)
+        self.assertNotIn("Đồ thị rỗng", tiny["explanation"])
 
     def test_empty_and_edgeless_graphs(self):
         self.assertEqual(analyze_lower_bound(build_graph([], []))["lower_bound"], 0)
