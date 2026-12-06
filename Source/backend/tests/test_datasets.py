@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 from openpyxl import load_workbook
@@ -88,11 +89,23 @@ class DatasetTests(unittest.TestCase):
                         f"Nội dung CSV lệch khi chạy lại script: {rel}",
                     )
                 else:
-                    self.assertEqual(
-                        committed.read_bytes(),
-                        regenerated.read_bytes(),
-                        f"Nội dung XLSX lệch khi chạy lại script: {rel}",
-                    )
+                    # So sánh danh sách entry và nội dung XML đã giải nén thay vì raw bytes nén
+                    # để tránh lệch vài byte do khác phiên bản zlib giữa Python 3.11/3.12 và 3.14.
+                    with (
+                        zipfile.ZipFile(committed, "r") as z1,
+                        zipfile.ZipFile(regenerated, "r") as z2,
+                    ):
+                        self.assertEqual(
+                            z1.namelist(),
+                            z2.namelist(),
+                            f"Cấu trúc XLSX lệch khi chạy lại script: {rel}",
+                        )
+                        for member in z1.namelist():
+                            self.assertEqual(
+                                z1.read(member),
+                                z2.read(member),
+                                f"Nội dung {member} trong {rel} bị lệch khi chạy lại script",
+                            )
 
     def test_xlsx_and_csv_match_across_templates_and_samples(self):
         folders = [
