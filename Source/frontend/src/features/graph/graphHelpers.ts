@@ -139,6 +139,7 @@ export function toCytoscapeElements(input: CytoscapeElementsInput): cytoscape.El
   const conflictSet = resolveEdgeSet(edges, conflictEdges);
   const selectedNeighbors = new Set<string>();
   const selectedIncidentEdges = new Set<string>();
+  const highlightedEndpoints = new Set<string>();
 
   if (selectedNodeId) {
     selectedNeighbors.add(selectedNodeId);
@@ -151,6 +152,17 @@ export function toCytoscapeElements(input: CytoscapeElementsInput): cytoscape.El
     }
   }
 
+  if (highlightedSet.size > 0) {
+    for (const edge of edges) {
+      if (highlightedSet.has(canonicalEdgeId(edge.source, edge.target))) {
+        highlightedEndpoints.add(edge.source);
+        highlightedEndpoints.add(edge.target);
+      }
+    }
+  }
+
+  const hasFocusFilter = Boolean(selectedNodeId) || cliqueSet.size > 0;
+
   for (const node of nodes) {
     const colorId = showColors ? node.color_id : null;
     const isColored = colorId !== null;
@@ -161,7 +173,12 @@ export function toCytoscapeElements(input: CytoscapeElementsInput): cytoscape.El
 
     if (node.id === activeNode) classes.push('active');
     if (cliqueSet.has(node.id)) classes.push('clique');
-    if (selectedNodeId && !selectedNeighbors.has(node.id) && node.id !== activeNode && !cliqueSet.has(node.id)) {
+    const isFocusedNode =
+      node.id === activeNode ||
+      cliqueSet.has(node.id) ||
+      selectedNeighbors.has(node.id) ||
+      highlightedEndpoints.has(node.id);
+    if (hasFocusFilter && !isFocusedNode) {
       classes.push('dimmed');
     }
 
@@ -191,10 +208,11 @@ export function toCytoscapeElements(input: CytoscapeElementsInput): cytoscape.El
     const id = canonicalEdgeId(edge.source, edge.target);
     const classes: string[] = [];
     const inClique = cliqueSet.has(edge.source) && cliqueSet.has(edge.target);
-    if (highlightedSet.has(id) || selectedIncidentEdges.has(id)) classes.push('highlighted');
+    const isHighlighted = highlightedSet.has(id) || selectedIncidentEdges.has(id);
+    if (isHighlighted) classes.push('highlighted');
     if (inClique) classes.push('clique');
     if (conflictSet.has(id)) classes.push('conflict');
-    if (selectedNodeId && !selectedIncidentEdges.has(id) && !conflictSet.has(id) && !inClique) {
+    if (hasFocusFilter && !isHighlighted && !inClique && !conflictSet.has(id)) {
       classes.push('dimmed');
     }
 
@@ -213,6 +231,115 @@ export function toCytoscapeElements(input: CytoscapeElementsInput): cytoscape.El
   return elements;
 }
 
+export interface PositionedGridNode {
+  id: string;
+  x: number;
+  y: number;
+  radius: number;
+}
+
+export interface GridEdgeEndpoints {
+  id: string;
+  source: string;
+  target: string;
+}
+
+/**
+ * Tính độ lệch đường cong `unbundled-bezier` cho bố cục Lưới để cạnh không đi xuyên qua
+ * đỉnh trung gian làm khuất số trọng số và không chồng nhãn trọng số tại cùng trung điểm.
+ */
+export function computeGridEdgeCurveOffsets(
+  nodes: readonly PositionedGridNode[],
+  edges: readonly GridEdgeEndpoints[],
+): Map<string, number> {
+  const offsets = new Map<string, number>();
+  if (nodes.length < 3 || edges.length === 0) return offsets;
+
+  const nodeById = new Map(nodes.map(node => [node.id, node]));
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (const node of nodes) {
+    if (node.x < minX) minX = node.x;
+    if (node.x > maxX) maxX = node.x;
+    if (node.y < minY) minY = node.y;
+    if (node.y > maxY) maxY = node.y;
+  }
+  const centerX = (minX + maxX) / 2;
+  const centerY = (minY + maxY) / 2;
+
+  const straightMids: { id: string; midX: number; midY: number }[] = [];
+
+  edges.forEach((edge, edgeIdx) => {
+    const u = nodeById.get(edge.source);
+    const v = nodeById.get(edge.target);
+    if (!u || !v) return;
+
+    const dx = v.x - u.x;
+    const dy = v.y - u.y;
+    const len = Math.hypot(dx, dy);
+    if (len < 1) return;
+
+    let blockedCount = 0;
+    for (const w of nodes) {
+      if (w.id === u.id || w.id === v.id) continue;
+      const t = ((w.x - u.x) * dx + (w.y - u.y) * dy) / (len * len);
+      if (t <= 0.05 || t >= 0.95) continue;
+      const perpDist = Math.hypot(w.x - (u.x + t * dx), w.y - (u.y + t * dy));
+      if (perpDist < w.radius + 14) {
+        blockedCount += 1;
+      }
+    }
+
+    const midX = (u.x + v.x) / 2;
+    const midY = (u.y + v.y) / 2;
+
+    if (blockedCount > 0) {
+      let ox = 0;
+      let oy = 0;
+      if (Math.abs(dy) <= Math.abs(dx)) {
+        oy = midY < centerY ? -1 : midY > centerY ? 1 : (edgeIdx % 2 === 0 ? -1 : 1);
+      } else {
+        ox = midX < centerX ? -1 : midX > centerX ? 1 : (edgeIdx % 2 === 0 ? -1 : 1);
+      }
+      const nx = -dy / len;
+      const ny = dx / len;
+      const sign = ox * nx + oy * ny >= 0 ? 1 : -1;
+      const magnitude = Math.min(200, 48 + blockedCount * 48);
+      offsets.set(edge.id, sign * magnitude);
+    } else {
+      straightMids.push({ id: edge.id, midX, midY });
+    }
+  });
+
+  // Pass 2: tách các cạnh thẳng có trung điểm trùng hoặc quá gần nhau để tránh đè nhãn.
+  const visited = new Set<string>();
+  for (let i = 0; i < straightMids.length; i += 1) {
+    const seed = straightMids[i];
+    if (visited.has(seed.id)) continue;
+    const group = [seed];
+    visited.add(seed.id);
+    for (let j = i + 1; j < straightMids.length; j += 1) {
+      const other = straightMids[j];
+      if (visited.has(other.id)) continue;
+      if (Math.hypot(other.midX - seed.midX, other.midY - seed.midY) <= 24) {
+        group.push(other);
+        visited.add(other.id);
+      }
+    }
+    if (group.length >= 2) {
+      group.forEach((item, idx) => {
+        const tier = Math.floor(idx / 2) + 1;
+        const sign = idx % 2 === 0 ? 1 : -1;
+        offsets.set(item.id, sign * tier * 44);
+      });
+    }
+  }
+
+  return offsets;
+}
+
 /** Cấu hình layout Cytoscape hỗ trợ tùy chọn giảm chuyển động và đồ thị > 100 đỉnh. */
 export function buildLayoutOptions(
   layout: GraphLayout,
@@ -226,7 +353,17 @@ export function buildLayoutOptions(
     return { name: 'circle', animate, animationDuration: animate ? 280 : 0, fit: true, padding };
   }
   if (layout === 'grid') {
-    return { name: 'grid', animate, animationDuration: animate ? 280 : 0, fit: true, padding, condense: true };
+    // Chạy đồng bộ tránh rớt sự kiện `layoutstop` khi ngắt hoạt ảnh lúc bật/tắt Xem theo cụm.
+    return {
+      name: 'grid',
+      animate: false,
+      fit: true,
+      padding,
+      condense: false,
+      avoidOverlap: true,
+      avoidOverlapPadding: isLarge ? 16 : 36,
+      spacingFactor: isLarge ? 1.05 : 1.35,
+    };
   }
   const n = options.nodeCount;
   // Chạy đồng bộ tránh lỗi RAF của CoseLayout gọi renderer.notify sau khi component unmount.

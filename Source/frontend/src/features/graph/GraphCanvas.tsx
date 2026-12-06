@@ -8,7 +8,13 @@ import {
   useState,
 } from 'react';
 import { slotColor } from '../../components/ui/slotColors';
-import { buildLayoutOptions, canonicalEdgeId, toCytoscapeElements } from './graphHelpers';
+import {
+  LARGE_GRAPH_THRESHOLD,
+  buildLayoutOptions,
+  canonicalEdgeId,
+  computeGridEdgeCurveOffsets,
+  toCytoscapeElements,
+} from './graphHelpers';
 import { buildGraphStyle } from './graphStyle';
 import type {
   ConflictEdge,
@@ -98,6 +104,7 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
   const appliedStructureRef = useRef<string>('');
   const appliedLayoutRef = useRef<GraphLayout | null>(null);
   const activeLayoutRef = useRef<cytoscape.Layouts | null>(null);
+  const gridCurveOffsetsRef = useRef<Map<string, number>>(new Map());
 
   useEffect(() => {
     const container = containerRef.current;
@@ -142,15 +149,31 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
     cy.on('pan zoom', () => setTooltip(null));
 
     let prevWidth = container.clientWidth;
+    let resizeRafId = 0;
+    let pendingFit = false;
     const observer = new ResizeObserver(() => {
-      cy.resize();
       const nextWidth = container.clientWidth;
-      if (prevWidth === 0 && nextWidth > 0) cy.fit(undefined, 36);
+      if (nextWidth > 0 && nextWidth !== prevWidth) {
+        pendingFit = true;
+      }
       prevWidth = nextWidth;
+      window.cancelAnimationFrame(resizeRafId);
+      resizeRafId = window.requestAnimationFrame(() => {
+        if (cy.destroyed()) return;
+        const shouldFit = pendingFit;
+        pendingFit = false;
+        cy.resize();
+        if (shouldFit && cy.elements().length > 0) {
+          cy.stop(true, false);
+          cy.fit(undefined, 36);
+        }
+        cy.forceRender();
+      });
     });
     observer.observe(container);
 
     return () => {
+      window.cancelAnimationFrame(resizeRafId);
       activeLayoutRef.current?.stop();
       cy.stop(true, false);
       observer.disconnect();
@@ -158,14 +181,15 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
       cyRef.current = null;
       appliedStructureRef.current = '';
       appliedLayoutRef.current = null;
+      gridCurveOffsetsRef.current = new Map();
     };
   }, []);
 
   useEffect(() => {
     const cy = cyRef.current;
     if (!cy) return;
-    cy.style(buildGraphStyle(nodes.length, groupByComponent));
-  }, [nodes.length, groupByComponent]);
+    cy.style(buildGraphStyle(nodes.length, groupByComponent, layout));
+  }, [nodes.length, groupByComponent, layout]);
 
   useEffect(() => {
     const cy = cyRef.current;
@@ -187,20 +211,59 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
     const structureChanged = appliedStructureRef.current !== structureKey;
     const layoutChanged = appliedLayoutRef.current !== layout;
 
+    const applyGridCurves = () => {
+      if (layout === 'grid' && nodes.length <= LARGE_GRAPH_THRESHOLD) {
+        const positionedNodes = cy.nodes('node.subject').map(node => ({
+          id: node.id(),
+          x: node.position('x'),
+          y: node.position('y'),
+          radius: node.outerWidth() / 2,
+        }));
+        const edgeList = cy.edges().map(edge => ({
+          id: edge.id(),
+          source: edge.source().id(),
+          target: edge.target().id(),
+        }));
+        const offsets = computeGridEdgeCurveOffsets(positionedNodes, edgeList);
+        gridCurveOffsetsRef.current = offsets;
+        cy.batch(() => {
+          cy.edges().forEach(edge => {
+            const offset = offsets.get(edge.id());
+            if (offset !== undefined) {
+              edge.data('curveOffset', offset);
+              edge.addClass('grid-curved');
+            } else {
+              edge.removeClass('grid-curved');
+            }
+          });
+        });
+      } else {
+        gridCurveOffsetsRef.current = new Map();
+        cy.edges().removeClass('grid-curved');
+      }
+    };
+
     const runLayout = () => {
       activeLayoutRef.current?.stop();
+      cy.stop(true, false);
+      gridCurveOffsetsRef.current = new Map();
+      cy.edges().removeClass('grid-curved');
       const instance = cy.layout(
         buildLayoutOptions(layout, { animate: !reducedMotion, nodeCount: nodes.length }),
       );
       activeLayoutRef.current = instance;
       instance.one('layoutstop', () => {
-        if (!cy.destroyed()) cy.fit(undefined, 36);
+        if (cy.destroyed()) return;
+        applyGridCurves();
+        cy.fit(undefined, 36);
       });
       instance.run();
     };
 
     if (structureChanged) {
       setTooltip(null);
+      activeLayoutRef.current?.stop();
+      cy.stop(true, false);
       cy.batch(() => {
         cy.elements().remove();
         if (elements.length > 0) cy.add(elements);
@@ -219,6 +282,12 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
           if (target.length === 0) continue;
           target.data(ele.data);
           target.classes(typeof ele.classes === 'string' ? ele.classes : '');
+          const curveOffset =
+            layout === 'grid' && !layoutChanged ? gridCurveOffsetsRef.current.get(id) : undefined;
+          if (curveOffset !== undefined) {
+            target.data('curveOffset', curveOffset);
+            target.addClass('grid-curved');
+          }
         }
         if (selected) cy.$id(selected.id).select();
       });
@@ -247,6 +316,8 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
     const stepZoom = (factor: number) => {
       const cy = cyRef.current;
       if (!cy) return;
+      cy.stop(true, false);
+      cy.resize();
       const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, cy.zoom() * factor));
       const renderedPosition = { x: cy.width() / 2, y: cy.height() / 2 };
       if (reducedMotion) {
@@ -260,6 +331,8 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
       fit: () => {
         const cy = cyRef.current;
         if (!cy) return;
+        cy.stop(true, false);
+        cy.resize();
         if (reducedMotion || nodes.length > 100) {
           cy.fit(undefined, 36);
         } else {
@@ -274,10 +347,12 @@ const GraphCanvas = forwardRef<GraphCanvasHandle, GraphCanvasProps>(function Gra
         const idSet = new Set(nodeIds);
         const collection = cy.nodes().filter(node => idSet.has(node.id()));
         if (collection.length === 0) return;
+        cy.stop(true, false);
+        cy.resize();
         if (reducedMotion || nodes.length > 100) {
-          cy.fit(collection, 48);
+          cy.fit(collection, 64);
         } else {
-          cy.animate({ fit: { eles: collection, padding: 48 } }, { duration: 260 });
+          cy.animate({ fit: { eles: collection, padding: 64 } }, { duration: 260 });
         }
       },
       highlightConflict: (edgeIds: string[]) => setImperativeConflicts(edgeIds),

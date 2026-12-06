@@ -1,4 +1,4 @@
-import { Layers, Maximize2, Palette, ZoomIn, ZoomOut } from 'lucide-react';
+import { Maximize2, ZoomIn, ZoomOut } from 'lucide-react';
 import { Button } from '../../components/ui/Button';
 import { SelectInput } from '../../components/ui/FormField';
 import type { GraphLayout } from './types';
@@ -33,16 +33,16 @@ export default function GraphToolbar({
 }: GraphToolbarProps) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-2">
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="flex flex-wrap items-center gap-1.5">
         <label htmlFor="graph-layout-select" className="text-[13px] font-semibold text-ink-muted">
           Bố cục
         </label>
-        <div className="w-36">
+        <div className="w-[108px]">
           <SelectInput
+            compact
             id="graph-layout-select"
             value={layout}
             onChange={event => onLayoutChange(event.target.value as GraphLayout)}
-            className="h-8 text-[13px]"
           >
             <option value="cose">Tự động</option>
             <option value="circle">Vòng tròn</option>
@@ -56,7 +56,6 @@ export default function GraphToolbar({
           aria-pressed={groupByComponent}
           onClick={onToggleGroupByComponent}
         >
-          <Layers size={14} aria-hidden="true" />
           Xem theo cụm ({componentCount})
         </Button>
 
@@ -67,22 +66,20 @@ export default function GraphToolbar({
             aria-pressed={showColors}
             onClick={onToggleShowColors}
           >
-            <Palette size={14} aria-hidden="true" />
             {showColors ? 'Đang tô màu ca' : 'Chưa tô màu'}
           </Button>
         )}
       </div>
 
       <div className="flex items-center gap-1.5">
-        <Button compact aria-label="Phóng to đồ thị" title="Phóng to" onClick={onZoomIn}>
+        <Button compact iconOnly aria-label="Phóng to đồ thị" title="Phóng to" onClick={onZoomIn}>
           <ZoomIn size={14} aria-hidden="true" />
         </Button>
-        <Button compact aria-label="Thu nhỏ đồ thị" title="Thu nhỏ" onClick={onZoomOut}>
+        <Button compact iconOnly aria-label="Thu nhỏ đồ thị" title="Thu nhỏ" onClick={onZoomOut}>
           <ZoomOut size={14} aria-hidden="true" />
         </Button>
-        <Button compact onClick={onFit}>
+        <Button compact iconOnly aria-label="Vừa khung đồ thị" title="Vừa khung" onClick={onFit}>
           <Maximize2 size={14} aria-hidden="true" />
-          Vừa khung
         </Button>
       </div>
     </div>
