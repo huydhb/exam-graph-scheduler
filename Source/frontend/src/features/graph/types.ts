@@ -3,10 +3,17 @@ import type {
   ConflictEdge,
   GraphMetrics,
   GraphResponse,
+  LowerBound,
   SubjectNode,
 } from '../../types';
 
-export type { Algorithm, ConflictEdge, GraphMetrics, GraphResponse, SubjectNode };
+export type { Algorithm, ConflictEdge, GraphMetrics, GraphResponse, LowerBound, SubjectNode };
+
+export interface CliqueAnalysis {
+  expectedPairs: number;
+  edgeIds: string[];
+  isPairwiseAdjacent: boolean;
+}
 
 export type GraphLayout = 'cose' | 'circle' | 'grid';
 
