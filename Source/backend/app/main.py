@@ -7,6 +7,7 @@ from app.api.config import router as config_router
 from app.api.datasets import router as datasets_router
 from app.api.graph import router as graph_router
 from app.api.health import router as health_router
+from app.api.practice import router as practice_router
 from app.api.runs import router as runs_router
 from app.api.schedule import router as schedule_router
 from app.services.common import DomainValidationError, NotFoundError
@@ -30,3 +31,4 @@ app.include_router(config_router, prefix="/api")
 app.include_router(graph_router, prefix="/api")
 app.include_router(runs_router, prefix="/api")
 app.include_router(schedule_router, prefix="/api")
+app.include_router(practice_router, prefix="/api")
