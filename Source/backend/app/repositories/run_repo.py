@@ -106,3 +106,48 @@ def load_run_allocations(conn: sqlite3.Connection, run_id: str) -> list[sqlite3.
         "FROM room_allocations WHERE run_id = ? ORDER BY color_id ASC, allocation_id ASC",
         (run_id,),
     ).fetchall()
+
+
+def update_subject_color(
+    conn: sqlite3.Connection,
+    *,
+    run_id: str,
+    subject_id: str,
+    to_color: int,
+    colors_used: int,
+    total_conflicts: int,
+    is_valid: bool,
+) -> None:
+    """Cập nhật ca thi mới của một môn và đồng bộ chỉ số tổng hợp của lần chạy."""
+    conn.execute(
+        "UPDATE run_assignments SET color_id = ? WHERE run_id = ? AND subject_id = ?",
+        (to_color, run_id, subject_id),
+    )
+    conn.execute(
+        "UPDATE algorithm_runs SET colors_used = ?, total_conflicts = ?, is_valid = ? WHERE run_id = ?",
+        (colors_used, total_conflicts, 1 if is_valid else 0, run_id),
+    )
+
+
+def load_student_exams(
+    conn: sqlite3.Connection, *, run_id: str, dataset_id: str, mssv: str
+) -> list[sqlite3.Row]:
+    """Lấy danh sách môn thi, ca thi và phòng ngồi (nếu có) của một sinh viên trong một lần chạy."""
+    return conn.execute(
+        "SELECT e.subject_id, COALESCE(s.subject_name, e.subject_id) AS subject_name, "
+        "       ra.color_id, alloc.room_id "
+        "FROM enrollments AS e "
+        "JOIN subjects AS s "
+        "  ON s.dataset_id = e.dataset_id AND s.subject_id = e.subject_id "
+        "JOIN run_assignments AS ra "
+        "  ON ra.run_id = ? AND ra.dataset_id = e.dataset_id AND ra.subject_id = e.subject_id "
+        "LEFT JOIN ( "
+        "    SELECT ss.mssv, ralloc.subject_id, ralloc.room_id "
+        "    FROM student_seats AS ss "
+        "    JOIN room_allocations AS ralloc ON ralloc.allocation_id = ss.allocation_id "
+        "    WHERE ralloc.run_id = ? AND ss.dataset_id = ? AND ss.mssv = ? "
+        ") AS alloc ON alloc.mssv = e.mssv AND alloc.subject_id = e.subject_id "
+        "WHERE e.dataset_id = ? AND e.mssv = ? "
+        "ORDER BY ra.color_id ASC, e.subject_id ASC",
+        (run_id, run_id, dataset_id, mssv, dataset_id, mssv),
+    ).fetchall()

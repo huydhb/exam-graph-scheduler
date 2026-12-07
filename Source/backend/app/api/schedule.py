@@ -7,7 +7,7 @@ import sqlite3
 from fastapi import APIRouter, Depends, Query
 
 from app.api.deps import get_db
-from app.schemas.schedule import Schedule
+from app.schemas.schedule import MoveRequest, MoveResponse, Schedule, StudentSchedule
 from app.services import schedule_service
 
 router = APIRouter(tags=["Schedule"])
@@ -29,3 +29,23 @@ def allocate_schedule_rooms(
     conn: sqlite3.Connection = Depends(get_db),
 ) -> Schedule:
     return schedule_service.reallocate_rooms(conn, dataset_id=dataset_id, run_id=run_id)
+
+
+@router.post("/schedule/move", response_model=MoveResponse)
+def move_schedule_subject(
+    payload: MoveRequest,
+    dataset_id: str | None = Query(default=None),
+    run_id: str | None = Query(default=None),
+    conn: sqlite3.Connection = Depends(get_db),
+) -> MoveResponse:
+    return schedule_service.move_subject(conn, payload, dataset_id=dataset_id, run_id=run_id)
+
+
+@router.get("/students/{mssv}/schedule", response_model=StudentSchedule)
+def read_student_schedule(
+    mssv: str,
+    dataset_id: str | None = Query(default=None),
+    run_id: str | None = Query(default=None),
+    conn: sqlite3.Connection = Depends(get_db),
+) -> StudentSchedule:
+    return schedule_service.get_student_schedule(conn, mssv, dataset_id=dataset_id, run_id=run_id)
