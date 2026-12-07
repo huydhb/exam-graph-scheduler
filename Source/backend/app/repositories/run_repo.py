@@ -145,9 +145,9 @@ def load_student_exams(
         "    SELECT ss.mssv, ralloc.subject_id, ralloc.room_id "
         "    FROM student_seats AS ss "
         "    JOIN room_allocations AS ralloc ON ralloc.allocation_id = ss.allocation_id "
-        "    WHERE ralloc.run_id = ? AND ss.dataset_id = ? "
+        "    WHERE ralloc.run_id = ? AND ss.dataset_id = ? AND ss.mssv = ? "
         ") AS alloc ON alloc.mssv = e.mssv AND alloc.subject_id = e.subject_id "
         "WHERE e.dataset_id = ? AND e.mssv = ? "
         "ORDER BY ra.color_id ASC, e.subject_id ASC",
-        (run_id, run_id, dataset_id, dataset_id, mssv),
+        (run_id, run_id, dataset_id, mssv, dataset_id, mssv),
     ).fetchall()

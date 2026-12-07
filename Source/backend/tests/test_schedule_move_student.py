@@ -140,6 +140,124 @@ class ScheduleMoveAndStudentTests(unittest.TestCase):
         self.assertEqual(a1_exam["date"], "2026-12-15")
         self.assertIsNotNone(a1_exam["room_id"])
 
+    def test_valid_dry_run_does_not_mutate_db_and_reports_heavy_students(self) -> None:
+        run = self.client.post(
+            "/api/runs", json={"algorithm": "dsatur", "dataset_id": "counterexample"}
+        ).json()
+        # DSATUR xếp A1 (ca 0) và B2 (ca 1) cùng ngày 2026-12-14 -> SVB001 thi 2 môn/ngày (>= max_exams_per_day = 2).
+        # Chuyển thử A1 sang Ca 4 (color_id = 3, ngày 2026-12-15) với dry_run = True:
+        # phải trả ok = True, SVB001 không còn trong heavy_students, và DB vẫn giữ nguyên A1 ở ca cũ.
+        old_color = next(n["color_id"] for n in run["nodes"] if n["id"] == "A1")
+        dry_ok = self.client.post(
+            "/api/schedule/move?dataset_id=counterexample",
+            json={"subject_id": "A1", "to_color": 3, "dry_run": True, "force": False},
+        )
+        self.assertEqual(dry_ok.status_code, 200)
+        dry_body = dry_ok.json()
+        self.assertTrue(dry_body["ok"])
+        self.assertEqual(dry_body["conflicts"], [])
+        self.assertFalse(any(h["mssv"] == "SVB001" for h in dry_body["heavy_students"]))
+
+        conn = sqlite3.connect(os.environ["EXAMGRAPH_DB_PATH"])
+        try:
+            stored = conn.execute(
+                "SELECT color_id FROM run_assignments WHERE run_id = ? AND subject_id = 'A1'",
+                (run["run_id"],),
+            ).fetchone()
+        finally:
+            conn.close()
+        self.assertEqual(stored[0], old_color)
+
+        # Lưu thật sang ngày 2026-12-15 (hết thi dồn), rồi chuyển ngược về Ca 3 ngày 2026-12-14 (phát sinh thi dồn).
+        commit_off = self.client.post(
+            "/api/schedule/move?dataset_id=counterexample",
+            json={"subject_id": "A1", "to_color": 3, "dry_run": False, "force": False},
+        ).json()
+        self.assertFalse(any(h["mssv"] == "SVB001" for h in commit_off["heavy_students"]))
+
+        commit_on = self.client.post(
+            "/api/schedule/move?dataset_id=counterexample",
+            json={"subject_id": "A1", "to_color": 2, "dry_run": False, "force": False},
+        ).json()
+        self.assertTrue(any(h["mssv"] == "SVB001" and h["date"] == "2026-12-14" for h in commit_on["heavy_students"]))
+
+    def test_move_to_color_out_of_date_range_and_exceeding_max_slots(self) -> None:
+        run = self.client.post(
+            "/api/runs", json={"algorithm": "dsatur", "dataset_id": "counterexample"}
+        ).json()
+
+        # to_color quá lớn vượt phạm vi tính ngày -> HTTP 400 (không 500).
+        huge = self.client.post(
+            "/api/schedule/move?dataset_id=counterexample",
+            json={"subject_id": "A1", "to_color": 50000, "dry_run": True, "force": False},
+        )
+        self.assertEqual(huge.status_code, 400)
+
+        # Chuyển sang to_color >= max_slots (mặc định max_slots = 6) -> is_valid trong DB chuyển về 0.
+        over_k = self.client.post(
+            "/api/schedule/move?dataset_id=counterexample",
+            json={"subject_id": "A1", "to_color": 6, "dry_run": False, "force": False},
+        )
+        self.assertEqual(over_k.status_code, 200)
+        conn = sqlite3.connect(os.environ["EXAMGRAPH_DB_PATH"])
+        try:
+            is_valid = conn.execute(
+                "SELECT is_valid FROM algorithm_runs WHERE run_id = ?", (run["run_id"],)
+            ).fetchone()[0]
+        finally:
+            conn.close()
+        self.assertEqual(is_valid, 0)
+
+    def test_student_schedule_isolates_by_run_id_and_handles_missing_room(self) -> None:
+        # Tạo 2 lần chạy khác nhau trên cùng dataset: run1 (DSATUR: 2 ca) và run2 (WP: 4 ca).
+        run1 = self.client.post(
+            "/api/runs", json={"algorithm": "dsatur", "dataset_id": "counterexample"}
+        ).json()
+        run2 = self.client.post(
+            "/api/runs", json={"algorithm": "welsh_powell", "dataset_id": "counterexample"}
+        ).json()
+        # Chuyển A1 ở run2 sang Ca 5 (color_id = 4) để tạo khác biệt rõ rệt với run1.
+        self.client.post(
+            f"/api/schedule/move?dataset_id=counterexample&run_id={run2['run_id']}",
+            json={"subject_id": "A1", "to_color": 4, "dry_run": False, "force": False},
+        )
+        s1 = self.client.get(
+            f"/api/students/SVB001/schedule?dataset_id=counterexample&run_id={run1['run_id']}"
+        ).json()
+        s2 = self.client.get(
+            f"/api/students/SVB001/schedule?dataset_id=counterexample&run_id={run2['run_id']}"
+        ).json()
+        c1 = next(e["color_id"] for e in s1["exams"] if e["subject_id"] == "A1")
+        c2 = next(e["color_id"] for e in s2["exams"] if e["subject_id"] == "A1")
+        self.assertNotEqual(c1, c2)
+        self.assertEqual(c2, 4)
+
+        # Tắt hết phòng rồi phân phòng lại -> sinh viên tra cứu vẫn ra đủ môn nhưng room_id = None.
+        cfg = self.client.get("/api/config?dataset_id=counterexample").json()
+        for r in cfg["rooms"]:
+            r["active"] = False
+        self.assertEqual(self.client.put("/api/config?dataset_id=counterexample", json=cfg).status_code, 200)
+        unseated = self.client.get(
+            f"/api/students/SVB001/schedule?dataset_id=counterexample&run_id={run2['run_id']}"
+        ).json()
+        self.assertTrue(all(e["room_id"] is None for e in unseated["exams"]))
+
+    def test_move_edge_errors_no_run_and_unknown_subject(self) -> None:
+        # Chưa có lần chạy nào -> HTTP 400.
+        no_run = self.client.post(
+            "/api/schedule/move?dataset_id=small",
+            json={"subject_id": "M01", "to_color": 0, "dry_run": True, "force": False},
+        )
+        self.assertEqual(no_run.status_code, 400)
+
+        # Đã có lần chạy nhưng subject_id không tồn tại -> HTTP 404.
+        self.client.post("/api/runs", json={"algorithm": "dsatur", "dataset_id": "small"})
+        missing = self.client.post(
+            "/api/schedule/move?dataset_id=small",
+            json={"subject_id": "KHONG_CO", "to_color": 0, "dry_run": True, "force": False},
+        )
+        self.assertEqual(missing.status_code, 404)
+
 
 if __name__ == "__main__":
     unittest.main()

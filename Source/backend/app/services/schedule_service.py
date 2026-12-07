@@ -170,6 +170,12 @@ def move_subject(
             f"Môn {subject_id} đang bị khóa cố định ở Ca {fixed_map[subject_id] + 1}, không thể kéo đổi ca."
         )
 
+    slot_times = [(s.start, s.end) for s in config.slot_times]
+    try:
+        slot_window(config.start_date, config.days_off, slot_times, payload.to_color)
+    except ValueError as exc:
+        raise DomainValidationError(str(exc)) from exc
+
     graph, enrollments = load_graph(conn, ds_id)
     students_of = group_students_by_subject(enrollments)
     moving_students = set(students_of.get(subject_id, []))
