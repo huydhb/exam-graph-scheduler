@@ -191,6 +191,12 @@ class PracticeApiIntegrationTests(unittest.TestCase):
         )
         self.assertEqual(hit_locked_neighbor.status_code, 400)
 
+        # color_id vượt biên ngày → 400 (nhất quán với /api/validate và /api/practice/save)
+        huge_slot = self.client.post(
+            "/api/practice/auto-complete", json={"assignment": {"B1": 50000}}
+        )
+        self.assertEqual(huge_slot.status_code, 400)
+
     def test_save_practice_schedule_validation_persistence_and_active_state(self) -> None:
         self._activate_counterexample()
         cfg = self.client.get("/api/config?dataset_id=counterexample").json()

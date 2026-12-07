@@ -49,11 +49,6 @@ def _normalize_assignment(graph: Graph, raw: dict[str, int]) -> dict[str, int]:
     return normalized
 
 
-def _load_fixed_map(conn: sqlite3.Connection, dataset_id: str) -> dict[str, int]:
-    config = config_repo.get_exam_config(conn, dataset_id)
-    return {lk.subject_id.upper(): lk.color_id for lk in config.fixed_assignments}
-
-
 def _check_fixed_mismatch(assignment: dict[str, int], fixed_map: dict[str, int]) -> None:
     """Ném DomainValidationError nếu assignment đặt môn bị khóa sang ca khác ca khóa F11."""
     for sid, locked_color in fixed_map.items():
@@ -159,8 +154,15 @@ def auto_complete_practice(
     """POST /api/practice/auto-complete — chạy DSATUR điền tiếp các môn chưa xếp."""
     ds_id = resolve_dataset_id(conn, dataset_id)
     graph, _ = load_graph(conn, ds_id)
-    fixed_map = _load_fixed_map(conn, ds_id)
+    config = config_repo.get_exam_config(conn, ds_id)
+    fixed_map = {lk.subject_id.upper(): lk.color_id for lk in config.fixed_assignments}
     assignment = _normalize_assignment(graph, payload.assignment)
+
+    for cid in set(assignment.values()):
+        try:
+            exam_date_for_slot(config.start_date, config.days_off, config.slots_per_day, cid)
+        except ValueError as exc:
+            raise DomainValidationError(str(exc)) from exc
 
     _check_fixed_mismatch(assignment, fixed_map)
     conflicts = find_coloring_conflicts(graph, assignment)
