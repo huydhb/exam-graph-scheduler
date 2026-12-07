@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import re
 import sqlite3
 import unittest
 
@@ -291,9 +292,125 @@ class ExcelReaderTests(unittest.TestCase):
         # Kiểm tra helper chống công thức khi xuất file
         self.assertTrue(is_formula_cell("=1+1"))
         self.assertTrue(is_formula_cell("\tABC"))
+        self.assertTrue(is_formula_cell(" \t=CMD|calc"))
+        self.assertTrue(is_formula_cell("   \n+1+1"))
+        self.assertFalse(is_formula_cell("   CTDL  "))
         self.assertFalse(is_formula_cell("A2-201"))
         self.assertEqual(sanitize_excel_text("=SUM(A1:A2)"), "'=SUM(A1:A2)")
+        self.assertEqual(sanitize_excel_text(" \t=CMD|calc"), "' \t=CMD|calc")
         self.assertEqual(sanitize_excel_text("Toán - Tin"), "Toán - Tin")
+
+    def test_formula_bypass_with_space_before_control_char_is_blocked(self):
+        """[P1] Ô có dấu cách trước \\t/\\n/\\r rồi tới =/+/-/@ không được lọt qua bộ lọc."""
+        csv_data = (
+            "mssv,ho_ten,ma_mon,ten_mon\n"
+            'SV0001," \t=CMD|calc",CTDL,Cấu trúc dữ liệu\n'
+            'SV0002,"  \n+1+1",LTDT,Lý thuyết đồ thị\n'
+            'SV0003," \r@SUM(1,2)",CSDL,Cơ sở dữ liệu\n'
+        ).encode("utf-8")
+        parsed = parse_import_bytes(csv_data, "bypass.csv")
+        res = parsed.result
+
+        self.assertFalse(res.can_use)
+        self.assertEqual(parsed.students, [])
+        self.assertEqual(parsed.enrollments, [])
+        self.assertEqual([e.row for e in res.errors], [2, 3, 4])
+        self.assertEqual([p.result for p in res.preview], ["formula_blocked"] * 3)
+
+    def test_csv_field_limit_and_nul_byte_return_error_instead_of_crash(self):
+        """[P1] Ô CSV vượt giới hạn 128 KB hoặc chứa ký tự NUL phải trả ImportResult(can_use=False)."""
+        huge_name = "A" * 140_000  # < 5 MB tổng nhưng > 131.072 byte/ô của csv.reader
+        huge_csv = f"mssv,ho_ten,ma_mon,ten_mon\nSV0001,{huge_name},CTDL,CTDL\n".encode("utf-8")
+        res_huge = parse_import_bytes(huge_csv, "o_qua_dai.csv").result
+        self.assertFalse(res_huge.can_use)
+        self.assertEqual(len(res_huge.errors), 1)
+        self.assertEqual(res_huge.errors[0].file, "registration")
+
+        nul_csv = b"mssv,ma_mon\nSV0001,CT\x00DL\n"
+        res_nul = parse_import_bytes(nul_csv, "nul.csv").result
+        self.assertFalse(res_nul.can_use)
+        self.assertEqual(len(res_nul.errors), 1)
+
+    def test_default_dataset_id_has_random_hex_suffix_avoiding_same_second_collision(self):
+        """[P2] Hai lần upload liên tiếp trong cùng một giây sinh dataset_id khác nhau."""
+        reg_csv = b"mssv,ma_mon\nSV0001,CTDL\n"
+        p1 = parse_import_bytes(reg_csv, "a.csv")
+        p2 = parse_import_bytes(reg_csv, "b.csv")
+        pattern = r"^upload-\d{8}-\d{6}-[0-9a-f]{6}$"
+        self.assertRegex(p1.result.dataset_id, pattern)
+        self.assertRegex(p2.result.dataset_id, pattern)
+        self.assertNotEqual(p1.result.dataset_id, p2.result.dataset_id)
+
+    def test_empty_rooms_sheet_or_rooms_file_is_rejected(self):
+        """[P2] Có gửi sheet/file phòng nhưng không có dòng phòng nào phải báo can_use=False."""
+        xlsx_empty_rooms = _make_xlsx_bytes(
+            {
+                "dang_ky": [["mssv", "ma_mon"], ["SV0001", "CTDL"]],
+                "phong": [["ma_phong", "suc_chua", "toa_nha"]],
+            }
+        )
+        res_xlsx = parse_import_bytes(xlsx_empty_rooms, "phong_rong.xlsx").result
+        self.assertFalse(res_xlsx.can_use)
+        self.assertTrue(
+            any(
+                e.file == "rooms" and "Không tìm thấy dòng phòng thi hợp lệ" in e.message
+                for e in res_xlsx.errors
+            )
+        )
+
+        reg_csv = b"mssv,ma_mon\nSV0001,CTDL\n"
+        empty_rooms_csv = b"ma_phong,suc_chua,toa_nha\n"
+        res_csv = parse_import_bytes(
+            reg_csv,
+            "dang_ky.csv",
+            rooms_bytes=empty_rooms_csv,
+            rooms_filename="phong.csv",
+        ).result
+        self.assertFalse(res_csv.can_use)
+        self.assertTrue(
+            any(
+                e.file == "rooms" and "Không tìm thấy dòng phòng thi hợp lệ" in e.message
+                for e in res_csv.errors
+            )
+        )
+
+    def test_case_insensitive_sheet_names_and_duplicate_column_headers(self):
+        """[P3] Khớp tên sheet không phân biệt hoa thường và chặn cột tiêu đề bị trùng tên."""
+        mixed_case_xlsx = _make_xlsx_bytes(
+            {
+                "Dang_Ky": [["mssv", "ma_mon"], ["SV0001", "CTDL"]],
+                "PHONG": [["ma_phong", "suc_chua"], ["A1-101", 60]],
+            }
+        )
+        res_ok = parse_import_bytes(mixed_case_xlsx, "hoa_thuong.xlsx").result
+        self.assertTrue(res_ok.can_use)
+        self.assertEqual(res_ok.summary.enrollments, 1)
+        self.assertEqual(res_ok.summary.rooms, 1)
+
+        dup_reg_csv = b"mssv,ma_mon,ma_mon\nSV0001,CTDL,LTDT\n"
+        res_dup_reg = parse_import_bytes(dup_reg_csv, "trung_cot.csv").result
+        self.assertFalse(res_dup_reg.can_use)
+        self.assertTrue(
+            any(
+                e.file == "registration" and e.row == 1 and e.column == "ma_mon"
+                for e in res_dup_reg.errors
+            )
+        )
+
+        dup_room_csv = b"ma_phong,suc_chua,suc_chua\nA1-101,50,60\n"
+        res_dup_room = parse_import_bytes(
+            b"mssv,ma_mon\nSV0001,CTDL\n",
+            "dang_ky.csv",
+            rooms_bytes=dup_room_csv,
+            rooms_filename="phong_trung_cot.csv",
+        ).result
+        self.assertFalse(res_dup_room.can_use)
+        self.assertTrue(
+            any(
+                e.file == "rooms" and e.row == 1 and e.column == "suc_chua"
+                for e in res_dup_room.errors
+            )
+        )
 
     # ------------------------------------------------------------------
     # 6. Ngoại lệ file (sai định dạng, quá 5 MB, file hỏng, xem trước 20 dòng)

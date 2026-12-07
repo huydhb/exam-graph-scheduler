@@ -16,6 +16,7 @@ import csv
 import datetime as dt
 import io
 import re
+import uuid
 import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -63,9 +64,13 @@ def is_formula_cell(value: Any, *, allow_leading_minus: bool = False) -> bool:
         return False
     if value[0] in CONTROL_PREFIXES:
         return True
-    stripped = value.lstrip(" ")
+    stripped = value.lstrip()
     if not stripped:
         return False
+    # Chặn cả trường hợp có dấu cách đứng trước ký tự điều khiển (\t, \r, \n) như " \t=CMD".
+    leading = value[: len(value) - len(stripped)]
+    if any(ch in CONTROL_PREFIXES for ch in leading):
+        return True
     prefixes = ("=", "+", "@") if allow_leading_minus else FORMULA_PREFIXES
     return stripped[0] in prefixes
 
@@ -123,7 +128,20 @@ def _is_empty_row(row: list[Any]) -> bool:
 
 def _default_dataset_id() -> str:
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%d-%H%M%S")
-    return f"upload-{stamp}"
+    return f"upload-{stamp}-{uuid.uuid4().hex[:6]}"
+
+
+def _find_duplicate_headers(header: list[str]) -> list[str]:
+    """Trả về danh sách tên cột tiêu đề (khác rỗng) bị lặp lại trong cùng một bảng."""
+    seen: set[str] = set()
+    duplicates: list[str] = []
+    for col in header:
+        if not col:
+            continue
+        if col in seen and col not in duplicates:
+            duplicates.append(col)
+        seen.add(col)
+    return duplicates
 
 
 def _read_csv_rows(
@@ -144,6 +162,15 @@ def _read_csv_rows(
         )
         return None
 
+    if "\x00" in text:
+        errors.append(
+            ImportIssue(
+                file=file_kind,  # type: ignore[arg-type]
+                message="File CSV chứa ký tự NUL không hợp lệ.",
+            )
+        )
+        return None
+
     lines = [line for line in text.splitlines() if line.strip() != ""]
     if not lines:
         errors.append(
@@ -160,15 +187,24 @@ def _read_csv_rows(
     reader = csv.reader(io.StringIO(text), delimiter=delimiter)
     header: list[str] | None = None
     data_rows: list[tuple[int, list[str]]] = []
-    for row_num, raw_row in enumerate(reader, start=1):
-        if header is None:
+    try:
+        for row_num, raw_row in enumerate(reader, start=1):
+            if header is None:
+                if _is_empty_row(raw_row):
+                    continue
+                header = [_normalize_header_name(cell) for cell in raw_row]
+                continue
             if _is_empty_row(raw_row):
                 continue
-            header = [_normalize_header_name(cell) for cell in raw_row]
-            continue
-        if _is_empty_row(raw_row):
-            continue
-        data_rows.append((row_num, raw_row))
+            data_rows.append((row_num, raw_row))
+    except csv.Error:
+        errors.append(
+            ImportIssue(
+                file=file_kind,  # type: ignore[arg-type]
+                message="File CSV không hợp lệ hoặc có ô vượt quá giới hạn độ dài cho phép.",
+            )
+        )
+        return None
 
     if header is None:
         errors.append(
@@ -188,7 +224,11 @@ def _read_xlsx_sheet_rows(
     file_kind: str,
     errors: list[ImportIssue],
 ) -> tuple[list[str], list[tuple[int, list[Any]]]] | None:
-    if sheet_name not in wb.sheetnames:
+    matched_sheet = next(
+        (name for name in wb.sheetnames if name.strip().lower() == sheet_name.lower()),
+        None,
+    )
+    if matched_sheet is None:
         errors.append(
             ImportIssue(
                 file=file_kind,  # type: ignore[arg-type]
@@ -197,7 +237,7 @@ def _read_xlsx_sheet_rows(
         )
         return None
 
-    ws = wb[sheet_name]
+    ws = wb[matched_sheet]
     header: list[str] | None = None
     data_rows: list[tuple[int, list[Any]]] = []
     for row_num, raw_tuple in enumerate(ws.iter_rows(values_only=True), start=1):
@@ -260,6 +300,19 @@ def _validate_registrations(
     list[tuple[str, str]],
     list[PreviewRow],
 ]:
+    duplicate_headers = _find_duplicate_headers(header)
+    if duplicate_headers:
+        for col in duplicate_headers:
+            errors.append(
+                ImportIssue(
+                    file="registration",
+                    row=1,
+                    column=col,
+                    message=f"Cột tiêu đề '{col}' bị trùng lặp trong dữ liệu đăng ký thi.",
+                )
+            )
+        return [], [], [], []
+
     col_index = {name: i for i, name in enumerate(header) if name}
     missing = [col for col in REQUIRED_REG_COLUMNS if col not in col_index]
     if missing:
@@ -409,6 +462,19 @@ def _validate_rooms(
     errors: list[ImportIssue],
     warnings: list[ImportIssue],
 ) -> list[tuple[str, int, str | None]]:
+    duplicate_headers = _find_duplicate_headers(header)
+    if duplicate_headers:
+        for col in duplicate_headers:
+            errors.append(
+                ImportIssue(
+                    file="rooms",
+                    row=1,
+                    column=col,
+                    message=f"Cột tiêu đề '{col}' bị trùng lặp trong danh sách phòng.",
+                )
+            )
+        return []
+
     col_index = {name: i for i, name in enumerate(header) if name}
     missing = [col for col in REQUIRED_ROOM_COLUMNS if col not in col_index]
     if missing:
@@ -498,6 +564,13 @@ def _validate_rooms(
             ImportIssue(
                 file="rooms",
                 message=f"Đã bỏ {duplicate_rooms} dòng trùng mã phòng.",
+            )
+        )
+    if not rooms and not errors:
+        errors.append(
+            ImportIssue(
+                file="rooms",
+                message="Không tìm thấy dòng phòng thi hợp lệ nào.",
             )
         )
     return rooms
