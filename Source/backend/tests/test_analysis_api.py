@@ -66,9 +66,12 @@ class AnalysisApiIntegrationTests(unittest.TestCase):
         self.assertLessEqual(body["best"], body["mean"])
         self.assertLessEqual(body["mean"], body["worst"])
 
-        # n vượt ngoài [1, 1000] → FastAPI validation 422
+        # n vượt ngoài [1, 1000] → FastAPI validation 422; dataset không tồn tại → 404
         self.assertEqual(self.client.get("/api/random-orders?n=0").status_code, 422)
         self.assertEqual(self.client.get("/api/random-orders?n=1001").status_code, 422)
+        self.assertEqual(
+            self.client.get("/api/random-orders?dataset_id=khong-ton-tai").status_code, 404
+        )
 
     def test_benchmark_compares_welsh_powell_and_dsatur_and_respects_config(self) -> None:
         self.assertEqual(
