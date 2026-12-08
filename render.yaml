@@ -1,0 +1,21 @@
+# Render Blueprint cho Backend FastAPI của ExamGraph (Tuần 5 - Deploy)
+# Tạo dịch vụ trên Render: New -> Blueprint -> chọn repo huydhb/exam-graph-scheduler.
+
+services:
+  - type: web
+    name: examgraph-api
+    runtime: python
+    plan: free
+    rootDir: Source/backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.8"
+      - key: EXAMGRAPH_DB_PATH
+        value: /tmp/examgraph.db
+      # Điền đúng tên miền frontend Vercel (không có dấu / cuối, không dùng *),
+      # ví dụ: https://examgraph-scheduler.vercel.app
+      - key: EXAMGRAPH_CORS_ORIGINS
+        sync: false
