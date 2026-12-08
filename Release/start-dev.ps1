@@ -1,4 +1,4 @@
-param(
+﻿param(
     [switch]$NoBrowser
 )
 
@@ -58,6 +58,8 @@ try {
 
     Push-Location -LiteralPath $frontendPath
     try {
+        # Mặc định tắt chế độ mock để Frontend nối thẳng Backend :8000 dù máy chưa có .env.local.
+        if (-not $env:VITE_USE_MOCK) { $env:VITE_USE_MOCK = 'false' }
         & npm.cmd run dev
     } finally {
         Pop-Location
@@ -68,6 +70,7 @@ try {
         Remove-Job -Job $browserJob -Force -ErrorAction SilentlyContinue
     }
     if (-not $backend.HasExited) {
-        Stop-Process -Id $backend.Id -ErrorAction SilentlyContinue
+        # Dùng taskkill /T /F để diệt trọn cây tiến trình con python.exe của venv, tránh giữ cổng 8000.
+        & taskkill /PID $backend.Id /T /F 2>$null | Out-Null
     }
 }

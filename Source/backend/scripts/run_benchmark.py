@@ -109,6 +109,8 @@ def _measure_median_ms(
     repeats: int = BENCHMARK_REPEATS,
 ) -> tuple[ColoringResult, float]:
     """Chạy thuật toán lặp `repeats` lần với `record_steps=False`, trả về (kết quả, trung vị ms)."""
+    if repeats < 1:
+        raise ValueError("Số lần lặp đo benchmark (repeats) phải >= 1.")
     samples_ms: list[float] = []
     last_result: ColoringResult | None = None
     for _ in range(repeats):
@@ -308,13 +310,16 @@ def render_markdown_report(rows: list[DatasetBenchmarkRow]) -> str:
             f"{_optimality_note(r)} |"
         )
 
+    rand_n = rows[0].random_n if rows else RANDOM_ORDER_TRIALS
+    rand_seed = rows[0].random_seed if rows else RANDOM_ORDER_SEED
+
     lines.extend(
         [
             "",
-            "## 2. Đối chiếu phân phòng (FFD) và 100 thứ tự đỉnh ngẫu nhiên (F14)",
+            f"## 2. Đối chiếu phân phòng (FFD) và {rand_n} thứ tự đỉnh ngẫu nhiên (F14)",
             "",
             f"| Bộ dữ liệu | Phòng sẵn có | Tổng lượt gán phòng (WP / DS) | Thiếu chỗ | "
-            f"Ngẫu nhiên ({RANDOM_ORDER_TRIALS} lần, seed={RANDOM_ORDER_SEED}): Tốt nhất / TB / Tệ nhất | "
+            f"Ngẫu nhiên ({rand_n} lần, seed={rand_seed}): Tốt nhất / TB / Tệ nhất | "
             "Ca WP | Ca DSATUR |",
             "| :--- | ---: | :---: | :---: | :---: | ---: | ---: |",
         ]
@@ -330,21 +335,72 @@ def render_markdown_report(rows: list[DatasetBenchmarkRow]) -> str:
             f"{r.welsh_powell.colors_used} | {r.dsatur.colors_used} |"
         )
 
-    lines.extend(
-        [
-            "",
-            "## 3. Nhận xét chính phục vụ Chương 4",
-            "",
-            "- Cả hai thuật toán đều đạt **0 xung đột sinh viên**, **xếp đủ 100% môn** và **0 thiếu chỗ phòng thi** trên cả 4 bộ dữ liệu.",
-            "- Trên **Bộ Bẫy (Crown 8 đỉnh)**, Welsh–Powell dùng **4 ca** (bằng mức tệ nhất của thứ tự ngẫu nhiên), còn DSATUR chỉ dùng **2 ca** bằng đúng cận dưới $\\omega(G) = 2$ (đã tối ưu).",
-            "- Trên **Bộ Vừa (40 môn, mật độ 30.38%)** và **Bộ Lớn (150 môn, mật độ 30.02%)**, DSATUR đều dùng ít hơn Welsh–Powell **1 ca**; "
-            "riêng Bộ Lớn, DSATUR đạt đúng cận dưới $\\omega(G) = 28$ (chứng minh tối ưu).",
-            "- So với tô tham lam theo 100 thứ tự đỉnh ngẫu nhiên (F14), **DSATUR luôn đạt bằng mức tốt nhất** trên cả 4 bộ (4, 8, 28, 2 ca), "
-            "trong khi thứ tự ngẫu nhiên dao động rộng (lên tới 10 ca ở Bộ Vừa, 30 ca ở Bộ Lớn và 4 ca ở Bộ Bẫy). "
-            "Welsh–Powell chạy nhanh hơn một chút do chỉ sắp bậc tĩnh một lần, nhưng kém ổn định hơn về số ca so với DSATUR.",
-            "",
-        ]
+    by_id = {r.dataset_id: r for r in rows}
+    notes: list[str] = ["", "## 3. Nhận xét chính phục vụ Chương 4", ""]
+    all_clean = all(
+        r.welsh_powell.conflicts == 0
+        and r.dsatur.conflicts == 0
+        and r.welsh_powell.unassigned == 0
+        and r.dsatur.unassigned == 0
+        and r.welsh_powell.shortage == 0
+        and r.dsatur.shortage == 0
+        for r in rows
     )
+    if all_clean:
+        notes.append(
+            f"- Cả hai thuật toán đều đạt **0 xung đột sinh viên**, **xếp đủ 100% môn** và "
+            f"**0 thiếu chỗ phòng thi** trên cả {len(rows)} bộ dữ liệu."
+        )
+
+    if "counterexample" in by_id:
+        ce = by_id["counterexample"]
+        ce_opt = " (đã tối ưu)" if ce.dsatur.is_optimal else ""
+        notes.append(
+            f"- Trên **{ce.dataset_name}** ({ce.vertices} đỉnh), Welsh–Powell dùng "
+            f"**{ce.welsh_powell.colors_used} ca** (bằng mức tệ nhất {ce.random_worst} ca của thứ tự ngẫu nhiên), "
+            f"còn DSATUR chỉ dùng **{ce.dsatur.colors_used} ca** bằng đúng cận dưới "
+            f"$\\omega(G) = {ce.lower_bound}${ce_opt}."
+        )
+
+    if "medium" in by_id and "large" in by_id:
+        med = by_id["medium"]
+        lg = by_id["large"]
+        med_diff = med.welsh_powell.colors_used - med.dsatur.colors_used
+        lg_diff = lg.welsh_powell.colors_used - lg.dsatur.colors_used
+        lg_opt_note = (
+            f"; riêng {lg.dataset_name}, DSATUR đạt đúng cận dưới $\\omega(G) = {lg.lower_bound}$ (chứng minh tối ưu)"
+            if lg.dsatur.is_optimal
+            else ""
+        )
+        notes.append(
+            f"- Trên **{med.dataset_name}** ({med.vertices} môn, mật độ {med.density * 100:.2f}%) và "
+            f"**{lg.dataset_name}** ({lg.vertices} môn, mật độ {lg.density * 100:.2f}%), DSATUR dùng "
+            f"ít hơn Welsh–Powell lần lượt **{med_diff} ca** ({med.dsatur.colors_used} vs {med.welsh_powell.colors_used}) "
+            f"và **{lg_diff} ca** ({lg.dsatur.colors_used} vs {lg.welsh_powell.colors_used}){lg_opt_note}."
+        )
+
+    if rows:
+        ds_list = ", ".join(str(r.dsatur.colors_used) for r in rows)
+        worst_parts = ", ".join(
+            f"{r.random_worst} ca ở {r.dataset_name}"
+            for r in rows
+            if r.random_worst > r.dsatur.colors_used
+        )
+        spread_clause = f" (lên tới {worst_parts})" if worst_parts else ""
+        ds_matches_best = all(r.dsatur.colors_used <= r.random_best for r in rows)
+        ds_rand_phrase = (
+            f"**DSATUR đạt bằng mức tốt nhất** trên cả {len(rows)} bộ ({ds_list} ca)"
+            if ds_matches_best
+            else f"DSATUR cho số ca ổn định ({ds_list} ca)"
+        )
+        notes.append(
+            f"- So với tô tham lam theo {rand_n} thứ tự đỉnh ngẫu nhiên (F14, seed={rand_seed}), "
+            f"{ds_rand_phrase}, trong khi thứ tự ngẫu nhiên dao động rộng hơn{spread_clause}. "
+            "Welsh–Powell chạy nhanh hơn một chút do chỉ sắp bậc tĩnh một lần, nhưng kém ổn định hơn về số ca so với DSATUR."
+        )
+
+    notes.append("")
+    lines.extend(notes)
     return "\n".join(lines)
 
 

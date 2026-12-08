@@ -17,9 +17,10 @@ ExamGraph — Hướng dẫn chạy nhanh & đóng gói (Release/)
 3. Chạy ứng dụng bằng 1 lần bấm
    - Nhấp đúp file `Release\run_app.bat`.
    - Script tự kiểm tra cổng 8000/5173, khởi động Backend (http://127.0.0.1:8000),
-     khởi động Frontend (http://127.0.0.1:5173) và tự động mở trình duyệt khi sẵn sàng.
+     tự đặt `VITE_USE_MOCK=false` để Frontend (http://127.0.0.1:5173) gọi trực tiếp Backend thật
+     (không cần tạo `.env.local` thủ công) và tự động mở trình duyệt khi sẵn sàng.
    - Tài liệu API tương tác (Swagger UI): http://127.0.0.1:8000/docs
-   - Nhấn Ctrl+C tại cửa sổ lệnh để dừng sạch cả Frontend và Backend.
+   - Nhấn Ctrl+C tại cửa sổ lệnh để dừng sạch cả Frontend và toàn bộ tiến trình con Backend.
    - Nếu chạy không mở trình duyệt tự động:
        powershell -NoProfile -ExecutionPolicy Bypass -File Release\start-dev.ps1 -NoBrowser
 
