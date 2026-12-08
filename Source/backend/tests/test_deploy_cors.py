@@ -18,12 +18,27 @@ class DeployAndCorsTests(unittest.TestCase):
         self.assertEqual(parse_cors_origins(None), [])
         self.assertEqual(parse_cors_origins(""), [])
         self.assertEqual(parse_cors_origins("*"), [])
+        self.assertEqual(parse_cors_origins("https://*"), [])
+        self.assertEqual(parse_cors_origins("https://*.vercel.app"), [])
+        self.assertEqual(parse_cors_origins("https://examgraph.vercel.app/timetable"), [])
+        self.assertEqual(parse_cors_origins("https://examgraph.vercel.app?x=1"), [])
+        self.assertEqual(parse_cors_origins("https://examgraph.vercel.app#top"), [])
+        self.assertEqual(parse_cors_origins("https://user:pass@examgraph.vercel.app"), [])
+        self.assertEqual(parse_cors_origins("https://@examgraph.vercel.app"), [])
+        self.assertEqual(parse_cors_origins("https://examgraph.vercel.app:abc"), [])
         self.assertEqual(
-            parse_cors_origins(" https://examgraph.vercel.app/ , *, ftp://bad.test, https://examgraph.vercel.app "),
+            parse_cors_origins("HTTPS://EXAMGRAPH.VERCEL.APP"),
             ["https://examgraph.vercel.app"],
         )
         self.assertEqual(
-            parse_cors_origins("https://a.vercel.app/,http://127.0.0.1:5173/"),
+            parse_cors_origins(
+                " HTTPS://EXAMGRAPH.VERCEL.APP/ , *, https://*, ftp://bad.test, "
+                "https://examgraph.vercel.app/timetable, https://examgraph.vercel.app "
+            ),
+            ["https://examgraph.vercel.app"],
+        )
+        self.assertEqual(
+            parse_cors_origins("https://a.vercel.app/,HTTP://127.0.0.1:5173/"),
             ["https://a.vercel.app", "http://127.0.0.1:5173"],
         )
 

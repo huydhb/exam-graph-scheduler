@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from urllib.parse import urlsplit
 
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
@@ -23,21 +24,36 @@ EXPOSED_CORS_HEADERS = ["Content-Disposition", "X-Subject-Count"]
 
 
 def parse_cors_origins(raw: str | None) -> list[str]:
-    """Phân tách danh sách origin hợp lệ từ biến môi trường EXAMGRAPH_CORS_ORIGINS.
+    """Phân tách và kiểm tra chặt danh sách origin hợp lệ từ EXAMGRAPH_CORS_ORIGINS.
 
-    Theo file 06 mục 6: không bao giờ mở wildcard `*`; chỉ chấp nhận origin tường minh
-    bắt đầu bằng `http://` hoặc `https://` (ví dụ tên miền Vercel ghi trong Release/web-link.txt).
+    Theo file 06 mục 6: không bao giờ mở wildcard `*`; chỉ chấp nhận origin đúng chuẩn
+    `scheme://host[:port]` (http/https, không chứa `*`, không có user/pass, không có path/query/fragment),
+    chuẩn hóa chữ thường `scheme://netloc`.
     """
     if not raw:
         return []
     origins: list[str] = []
     seen: set[str] = set()
     for part in raw.split(","):
-        origin = part.strip().rstrip("/")
-        if not origin or origin == "*":
+        candidate = part.strip()
+        if not candidate or "*" in candidate or "?" in candidate or "#" in candidate:
             continue
-        if not (origin.startswith("https://") or origin.startswith("http://")):
+        parsed = urlsplit(candidate)
+        scheme = parsed.scheme.lower()
+        if scheme not in ("http", "https"):
             continue
+        if not parsed.netloc or not parsed.hostname or "@" in parsed.netloc:
+            continue
+        if parsed.username is not None or parsed.password is not None:
+            continue
+        if parsed.path not in ("", "/") or parsed.query or parsed.fragment:
+            continue
+        try:
+            _ = parsed.port
+        except ValueError:
+            continue
+
+        origin = f"{scheme}://{parsed.netloc.lower()}"
         if origin not in seen:
             seen.add(origin)
             origins.append(origin)
