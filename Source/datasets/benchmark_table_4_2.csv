@@ -1,0 +1,5 @@
+dataset_id,dataset_name,vertices,students,enrollments,edges,density,components,rooms,lower_bound,lower_bound_exact,wp_colors,dsatur_colors,wp_time_ms,dsatur_time_ms,wp_peak_rooms,dsatur_peak_rooms,wp_total_allocations,dsatur_total_allocations,wp_shortage,dsatur_shortage,wp_heavy_students,dsatur_heavy_students,random_best,random_mean,random_worst
+small,Bộ Nhỏ,10,100,161,18,0.4000,1,6,4,1,4,4,0.0238,0.0398,3,3,10,10,0,0,43,43,4,4.00,4
+medium,Bộ Vừa,40,800,2063,237,0.3038,1,14,7,1,9,8,0.2283,0.3893,7,7,40,40,0,0,434,406,8,9.02,10
+large,Bộ Lớn,150,3000,9665,3355,0.3002,1,40,28,1,29,28,3.8025,5.0570,12,9,150,150,0,0,822,848,28,28.55,30
+counterexample,Bộ Bẫy (Crown),8,80,152,12,0.4286,1,5,2,1,4,2,0.0192,0.0251,2,4,8,8,0,0,36,72,2,2.32,4
