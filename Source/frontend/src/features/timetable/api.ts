@@ -1,4 +1,4 @@
-import { requestJson, USE_MOCK } from '../../services/apiMode';
+import { apiUrl, requestJson, USE_MOCK } from '../../services/apiMode';
 import { mockAllocateRooms, mockExport, mockMove, mockSchedule, mockStudentSchedule } from './mockApi';
 import type { ExportInfo, MoveRequest, MoveResult, Schedule, StudentSchedule } from './types';
 
@@ -35,7 +35,7 @@ export async function exportSchedule(): Promise<ExportInfo> {
   if (USE_MOCK) {
     ({ info, blob } = await mockExport());
   } else {
-    const response = await fetch('/api/export/excel');
+    const response = await fetch(apiUrl('/api/export/excel'));
     if (!response.ok) throw new Error(`Máy chủ trả về lỗi ${response.status}.`);
     blob = await response.blob();
     const name = /filename="?([^";]+)"?/.exec(response.headers.get('Content-Disposition') ?? '')?.[1] ?? 'lich-thi-examgraph.xlsx';
