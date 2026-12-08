@@ -30,12 +30,23 @@ class CoreApiIntegrationTests(unittest.TestCase):
     def test_samples_and_activate_flow(self) -> None:
         res = self.client.get("/api/datasets/samples")
         self.assertEqual(res.status_code, 200)
-        ids = [item["dataset_id"] for item in res.json()]
+        samples = res.json()
+        ids = [item["dataset_id"] for item in samples]
         self.assertEqual(ids, ["small", "medium", "large", "counterexample"])
+        self.assertEqual(
+            [item["dataset_id"] for item in samples if item["is_active"]],
+            ["small"],
+        )
 
         act = self.client.post("/api/datasets/counterexample/activate")
         self.assertEqual(act.status_code, 200)
         self.assertEqual(act.json(), {"active_dataset_id": "counterexample"})
+
+        samples_after = self.client.get("/api/datasets/samples").json()
+        self.assertEqual(
+            [item["dataset_id"] for item in samples_after if item["is_active"]],
+            ["counterexample"],
+        )
 
         missing = self.client.post("/api/datasets/khong-ton-tai/activate")
         self.assertEqual(missing.status_code, 404)
@@ -89,16 +100,17 @@ class CoreApiIntegrationTests(unittest.TestCase):
         self.assertEqual(self.client.put("/api/config?dataset_id=small", json=bad_locks).status_code, 400)
 
         # Khóa hợp lệ 1 môn vào Ca 3 (color_id = 2) -> thuật toán phải tôn trọng và ghi bước đầu is_fixed = True
-        good_cfg = {**cfg, "fixed_assignments": [{"subject_id": "M01", "color_id": 2}]}
+        first_subject = graph["nodes"][0]["id"]
+        good_cfg = {**cfg, "fixed_assignments": [{"subject_id": first_subject, "color_id": 2}]}
         put_ok = self.client.put("/api/config?dataset_id=small", json=good_cfg)
         self.assertEqual(put_ok.status_code, 200)
 
         run = self.client.post("/api/runs", json={"algorithm": "dsatur", "dataset_id": "small"}).json()
         self.assertTrue(run["steps"][0]["is_fixed"])
-        self.assertEqual(run["steps"][0]["active_node"], "M01")
+        self.assertEqual(run["steps"][0]["active_node"], first_subject)
         self.assertEqual(run["steps"][0]["assigned_color"], 2)
-        m01 = next(n for n in run["nodes"] if n["id"] == "M01")
-        self.assertEqual(m01["color_id"], 2)
+        locked_node = next(n for n in run["nodes"] if n["id"] == first_subject)
+        self.assertEqual(locked_node["color_id"], 2)
 
     def test_schedule_updates_with_config_and_reallocate_rooms_warns_on_shortage(self) -> None:
         # Chưa chạy thuật toán -> danh sách ca rỗng
@@ -172,9 +184,10 @@ class CoreApiIntegrationTests(unittest.TestCase):
         # Tạo thêm 1 lần chạy cũ khác để kiểm chứng lần chạy lịch sử không bị mất môn khi xóa phòng.
         self.client.post("/api/runs", json={"algorithm": "welsh_powell", "dataset_id": "small"})
 
-        # Xóa phòng B202 khỏi cấu hình -> cả lần chạy hiện hành lẫn lần chạy trước đó đều phải giữ đủ 10 môn.
+        # Xóa 1 phòng khỏi cấu hình -> cả lần chạy hiện hành lẫn lần chạy trước đó đều phải giữ đủ 10 môn.
         cfg = self.client.get("/api/config?dataset_id=small").json()
-        cfg["rooms"] = [r for r in cfg["rooms"] if r["room_id"] != "B202"]
+        removed_room = cfg["rooms"][-1]["room_id"]
+        cfg["rooms"] = [r for r in cfg["rooms"] if r["room_id"] != removed_room]
         self.assertEqual(self.client.put("/api/config?dataset_id=small", json=cfg).status_code, 200)
 
         for url in ("/api/schedule?dataset_id=small", f"/api/schedule?run_id={first_run_id}"):

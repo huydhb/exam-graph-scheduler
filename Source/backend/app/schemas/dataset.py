@@ -63,3 +63,4 @@ class SampleDataset(BaseModel):
     edges: int
     rooms: int | None = None
     description: str | None = None
+    is_active: bool = False

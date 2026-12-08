@@ -1,31 +1,97 @@
-"""Khởi tạo các bộ dữ liệu mẫu cố định (F10) vào SQLite khi cơ sở dữ liệu mới trống.
+"""Khởi tạo 4 bộ dữ liệu mẫu cố định (F10) vào SQLite khi cơ sở dữ liệu mới trống.
 
-Tất cả MSSV và họ tên đều là dữ liệu giả lập có seed cố định để lặp lại kết quả.
-Khi Source/datasets/ có file Excel chính thức của Hiếu, dữ liệu sẽ được nạp từ đó.
+Ưu tiên đọc trực tiếp 4 file `.xlsx` chính thức tại `Source/datasets/{id}/dataset.xlsx`
+(qua `app.io.excel_reader.parse_import_files`) để số liệu trên web khớp 100% với Bảng 4.2
+trong báo cáo. Chỉ rơi về bộ sinh dự phòng nếu chạy trong môi trường không có thư mục `Source/datasets/`.
 """
 
 from __future__ import annotations
 
+import functools
 import random
 import sqlite3
+from pathlib import Path
 
-from app.repositories.dataset_repo import dataset_exists, get_active_state, save_dataset, set_active_dataset
+from app.repositories.dataset_repo import (
+    dataset_exists,
+    get_active_state,
+    save_dataset,
+    set_active_dataset,
+)
+
+OFFICIAL_DATASETS_DIR = Path(__file__).resolve().parents[3] / "datasets"
+
+SAMPLE_SPECS: tuple[tuple[str, str, int, int], ...] = (
+    ("small", "Bộ Nhỏ", 6, 42),
+    ("medium", "Bộ Vừa", 12, 42),
+    ("large", "Bộ Lớn", 30, 42),
+    ("counterexample", "Bộ Bẫy (Crown)", 6, 42),
+)
+
+
+@functools.lru_cache(maxsize=8)
+def _load_official_xlsx(
+    xlsx_path_str: str, dataset_id: str
+) -> tuple[
+    tuple[tuple[str, str], ...],
+    tuple[tuple[str, str | None], ...],
+    tuple[tuple[str, str], ...],
+    tuple[tuple[str, int, str | None], ...],
+]:
+    """Đọc và cache nội dung bất biến của file `.xlsx` mẫu để tránh parse lặp lại nhiều lần."""
+    from app.io.excel_reader import parse_import_files
+
+    parsed = parse_import_files(Path(xlsx_path_str), dataset_id=dataset_id)
+    if not parsed.result.can_use:
+        raise RuntimeError(
+            f"Bộ dữ liệu mẫu chính thức '{dataset_id}' không hợp lệ: {parsed.result.errors}"
+        )
+    return (
+        tuple(parsed.subjects),
+        tuple(parsed.students),
+        tuple(parsed.enrollments),
+        tuple(parsed.rooms),
+    )
+
+
+def _seed_from_official_xlsx(
+    conn: sqlite3.Connection,
+    *,
+    dataset_id: str,
+    name: str,
+    max_slots: int,
+    seed: int,
+) -> bool:
+    """Nạp bộ mẫu từ `Source/datasets/{dataset_id}/dataset.xlsx`; trả False nếu file không tồn tại."""
+    xlsx_path = OFFICIAL_DATASETS_DIR / dataset_id / "dataset.xlsx"
+    if not xlsx_path.is_file():
+        return False
+    subjects, students, enrollments, rooms = _load_official_xlsx(str(xlsx_path), dataset_id)
+    save_dataset(
+        conn,
+        dataset_id=dataset_id,
+        name=name,
+        source="sample",
+        subjects=list(subjects),
+        students=list(students),
+        enrollments=list(enrollments),
+        rooms=list(rooms),
+        seed=seed,
+        max_slots=max_slots,
+    )
+    return True
 
 
 def ensure_default_datasets(conn: sqlite3.Connection) -> None:
     """Đảm bảo 4 bộ mẫu cố định (small, medium, large, counterexample) luôn sẵn sàng trong SQLite."""
     changed = False
-    if not dataset_exists(conn, "small"):
-        _seed_small(conn)
-        changed = True
-    if not dataset_exists(conn, "medium"):
-        _seed_clustered(conn, "medium", "Bộ Vừa", n_subjects=40, n_students=800, n_rooms=16, max_slots=12, seed=2026)
-        changed = True
-    if not dataset_exists(conn, "large"):
-        _seed_clustered(conn, "large", "Bộ Lớn", n_subjects=150, n_students=3000, n_rooms=45, max_slots=24, seed=2027)
-        changed = True
-    if not dataset_exists(conn, "counterexample"):
-        _seed_crown_trap(conn)
+    for ds_id, ds_name, max_slots, seed in SAMPLE_SPECS:
+        if dataset_exists(conn, ds_id):
+            continue
+        if not _seed_from_official_xlsx(
+            conn, dataset_id=ds_id, name=ds_name, max_slots=max_slots, seed=seed
+        ):
+            _seed_fallback(conn, ds_id)
         changed = True
 
     active_ds, _ = get_active_state(conn)
@@ -36,7 +102,23 @@ def ensure_default_datasets(conn: sqlite3.Connection) -> None:
         conn.commit()
 
 
-def _seed_small(conn: sqlite3.Connection) -> None:
+def _seed_fallback(conn: sqlite3.Connection, dataset_id: str) -> None:
+    """Bộ sinh dự phòng chỉ dùng khi môi trường triển khai không kèm `Source/datasets/`."""
+    if dataset_id == "small":
+        _seed_small_fallback(conn)
+    elif dataset_id == "medium":
+        _seed_clustered_fallback(
+            conn, "medium", "Bộ Vừa", n_subjects=40, n_students=800, n_rooms=16, max_slots=12, seed=2026
+        )
+    elif dataset_id == "large":
+        _seed_clustered_fallback(
+            conn, "large", "Bộ Lớn", n_subjects=150, n_students=3000, n_rooms=45, max_slots=30, seed=2027
+        )
+    elif dataset_id == "counterexample":
+        _seed_crown_trap_fallback(conn)
+
+
+def _seed_small_fallback(conn: sqlite3.Connection) -> None:
     rng = random.Random(101)
     subjects = [
         ("M01", "Lý thuyết đồ thị"), ("M02", "Cơ sở dữ liệu"), ("M03", "Cấu trúc dữ liệu"),
@@ -63,11 +145,10 @@ def _seed_small(conn: sqlite3.Connection) -> None:
     )
 
 
-def _seed_clustered(
+def _seed_clustered_fallback(
     conn: sqlite3.Connection, dataset_id: str, name: str,
     *, n_subjects: int, n_students: int, n_rooms: int, max_slots: int, seed: int,
 ) -> None:
-    """Sinh dữ liệu chia theo khoa + môn đại cương dùng chung theo đúng mô tả F10."""
     rng = random.Random(seed)
     subjects = [(f"M{i:03d}", f"Học phần {i:03d}") for i in range(1, n_subjects + 1)]
     ids = [s[0] for s in subjects]
@@ -99,9 +180,7 @@ def _seed_clustered(
     )
 
 
-def _seed_crown_trap(conn: sqlite3.Connection) -> None:
-    """Bộ Bẫy (F10): đồ thị Crown 8 đỉnh xếp xen kẽ A1, B1, A2, B2, A3, B3, A4, B4.
-    Welsh–Powell dùng 4 ca, DSATUR dùng 2 ca."""
+def _seed_crown_trap_fallback(conn: sqlite3.Connection) -> None:
     order = [f"{side}{i}" for i in range(1, 5) for side in ("A", "B")]
     subjects = [(sid, f"Môn {sid}") for sid in order]
     students: list[tuple[str, str | None]] = []

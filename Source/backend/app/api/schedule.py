@@ -1,12 +1,14 @@
-"""Router xem thời khóa biểu và phân phòng lại (F05, F09)."""
+"""Router xem thời khóa biểu, phân phòng lại, kéo đổi ca, tra cứu MSSV và xuất Excel (F05, F09, F15)."""
 
 from __future__ import annotations
 
 import sqlite3
 
 from fastapi import APIRouter, Depends, Query
+from fastapi.responses import Response
 
 from app.api.deps import get_db
+from app.io.excel_writer import export_schedule_from_db
 from app.schemas.schedule import MoveRequest, MoveResponse, Schedule, StudentSchedule
 from app.services import schedule_service
 
@@ -49,3 +51,20 @@ def read_student_schedule(
     conn: sqlite3.Connection = Depends(get_db),
 ) -> StudentSchedule:
     return schedule_service.get_student_schedule(conn, mssv, dataset_id=dataset_id, run_id=run_id)
+
+
+@router.get("/export/excel")
+def export_schedule_excel(
+    dataset_id: str | None = Query(default=None),
+    run_id: str | None = Query(default=None),
+    conn: sqlite3.Connection = Depends(get_db),
+) -> Response:
+    exported = export_schedule_from_db(conn, dataset_id=dataset_id, run_id=run_id)
+    return Response(
+        content=exported.content,
+        media_type=exported.media_type,
+        headers={
+            "Content-Disposition": f'attachment; filename="{exported.filename}"',
+            "X-Subject-Count": str(exported.subject_count),
+        },
+    )
