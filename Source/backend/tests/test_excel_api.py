@@ -199,6 +199,44 @@ class ExcelApiAndOfficialSeedTests(unittest.TestCase):
         self.assertEqual(len(sched_rows) - 1, 8)   # 8 môn, mỗi môn 1 phòng trên Bộ Bẫy
         self.assertEqual(len(roster_rows) - 1, 152)  # 152 lượt đăng ký trên Bộ Bẫy
 
+    def test_import_prunes_old_inactive_uploads_but_preserves_active_and_latest_five(self) -> None:
+        reg_csv = b"mssv,ma_mon\nSV01,CTDL\nSV02,LTDT\n"
+        uploaded_ids: list[str] = []
+        for idx in range(7):
+            res = self.client.post(
+                "/api/datasets/import",
+                files={"file": (f"dot_{idx}.csv", reg_csv, "text/csv")},
+            )
+            self.assertEqual(res.status_code, 200)
+            self.assertTrue(res.json()["can_use"])
+            ds_id = res.json()["dataset_id"]
+            uploaded_ids.append(ds_id)
+            # Kích hoạt bản upload đầu tiên để kiểm chứng cơ chế dọn không bao giờ xóa bộ đang dùng.
+            if idx == 0:
+                self.assertEqual(
+                    self.client.post(f"/api/datasets/{ds_id}/activate").status_code, 200
+                )
+
+        # Tổng cộng 7 lần upload: giữ bản đầu (đang kích hoạt) + 5 bản mới nhất (uploaded_ids[2..6]);
+        # bản mồ côi uploaded_ids[1] phải bị xóa sạch khỏi SQLite.
+        conn = sqlite3.connect(self._db_path)
+        try:
+            remaining = {
+                row[0]
+                for row in conn.execute(
+                    "SELECT dataset_id FROM datasets WHERE source = 'upload'"
+                ).fetchall()
+            }
+        finally:
+            conn.close()
+
+        expected = {uploaded_ids[0], *uploaded_ids[-5:]}
+        self.assertEqual(remaining, expected)
+        self.assertNotIn(uploaded_ids[1], remaining)
+        self.assertEqual(
+            self.client.post(f"/api/datasets/{uploaded_ids[1]}/activate").status_code, 404
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

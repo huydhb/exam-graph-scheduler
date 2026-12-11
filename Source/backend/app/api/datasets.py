@@ -5,6 +5,7 @@ from __future__ import annotations
 import sqlite3
 
 from fastapi import APIRouter, Depends, File, UploadFile
+from starlette.concurrency import run_in_threadpool
 
 from app.api.deps import get_db
 from app.io.excel_reader import MAX_IMPORT_FILE_BYTES
@@ -39,7 +40,8 @@ async def import_dataset_files(
         if rooms_file is not None:
             await rooms_file.close()
 
-    return dataset_service.import_dataset(
+    return await run_in_threadpool(
+        dataset_service.import_dataset,
         conn,
         file_bytes=main_bytes,
         filename=file.filename or "dang_ky.xlsx",

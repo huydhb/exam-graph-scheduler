@@ -98,12 +98,9 @@ def import_dataset(
         enrollments=parsed.enrollments,
         rooms=rooms_to_save,
         max_slots=default_max_slots,
+        inactive_room_ids=inactive_room_ids,
     )
-    if inactive_room_ids:
-        conn.executemany(
-            "UPDATE rooms SET active = 0 WHERE dataset_id = ? AND room_id = ?",
-            [(parsed.result.dataset_id, rid) for rid in inactive_room_ids],
-        )
+    dataset_repo.prune_inactive_uploads(conn)
     conn.commit()
 
     if len(rooms_to_save) != parsed.result.summary.rooms:
