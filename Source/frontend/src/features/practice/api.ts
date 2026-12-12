@@ -1,7 +1,7 @@
 import { requestJson, USE_MOCK } from '../../services/apiMode';
 import { mockGraph } from './mockData';
-import { mockFeasibility, mockHint, mockLargeFeasibility, mockValidate } from './mockPractice';
-import type { Assignment, FeasibilityResult, GraphData, HintResult, ValidationResult } from './types';
+import { mockAutoComplete, mockFeasibility, mockHint, mockLargeFeasibility, mockSavePractice, mockValidate } from './mockPractice';
+import type { Assignment, AutoCompleteResult, FeasibilityResult, GraphData, HintResult, SavePracticeResult, ValidationResult } from './types';
 
 const post = <T>(url: string, body: unknown) => requestJson<T>(url, {
   method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
@@ -30,4 +30,16 @@ export async function checkFeasibility(assignment: Assignment, k: number, respec
 export async function requestHint(assignment: Assignment, k: number): Promise<HintResult> {
   if (USE_MOCK) return mockHint(mockGraph, assignment, k);
   return post<HintResult>('/api/hint', { assignment, k });
+}
+
+/** DSATUR điền tiếp các môn chưa xếp, giữ nguyên lịch đang xếp và khóa ca F11. */
+export async function autoCompletePractice(assignment: Assignment): Promise<AutoCompleteResult> {
+  if (USE_MOCK) return mockAutoComplete(mockGraph, assignment);
+  return post<AutoCompleteResult>('/api/practice/auto-complete', { assignment });
+}
+
+/** Lưu lịch tự xếp hoàn chỉnh làm lịch thi hiện hành (`algorithm = 'manual'`). */
+export async function savePracticeSchedule(assignment: Assignment): Promise<SavePracticeResult> {
+  if (USE_MOCK) return mockSavePractice(assignment);
+  return post<SavePracticeResult>('/api/practice/save', { assignment });
 }

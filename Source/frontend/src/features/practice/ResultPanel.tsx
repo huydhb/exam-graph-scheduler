@@ -1,5 +1,5 @@
 import Alert from '../../components/ui/Alert';
-import { Button } from '../../components/ui/Button';
+import { Button, ButtonLink } from '../../components/ui/Button';
 import Panel from '../../components/ui/Panel';
 import type { Practice } from './usePractice';
 
@@ -18,6 +18,11 @@ export default function ResultPanel({ practice }: { practice: Practice }) {
   if (panel.kind === 'result') {
     return <Panel title="Kết quả kiểm tra">
       <Alert tone={panel.tone}><strong className="block text-sm">{panel.title}</strong>{panel.text}</Alert>
+      {practice.savedRun && panel.tone === 'success' && (
+        <div className="mt-3">
+          <ButtonLink to="/timetable" compact>Xem trên Lịch thi</ButtonLink>
+        </div>
+      )}
     </Panel>;
   }
 

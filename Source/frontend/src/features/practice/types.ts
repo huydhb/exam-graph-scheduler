@@ -29,3 +29,14 @@ export interface FeasibilityResult {
   clique: string[];
   sample_assignment: Assignment | null;
 }
+
+export interface AutoCompleteResult {
+  assignment: Assignment;
+  colors_used: number;
+}
+
+export interface SavePracticeResult {
+  run_id: string;
+  algorithm: string;
+  metrics: { colors_used: number; total_conflicts: number; is_valid: boolean };
+}

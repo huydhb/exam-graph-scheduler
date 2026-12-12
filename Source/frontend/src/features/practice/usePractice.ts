@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useActiveDataset } from '../../components/layout/ActiveDatasetContext';
 import { fetchSettings } from '../exam-settings/api';
-import { checkFeasibility, fetchGraph, requestHint, validateAssignment } from './api';
-import type { Assignment, GraphData, HintResult, ValidationResult } from './types';
+import { autoCompletePractice, checkFeasibility, fetchGraph, requestHint, savePracticeSchedule, validateAssignment } from './api';
+import type { Assignment, GraphData, HintResult, SavePracticeResult, ValidationResult } from './types';
 
 export const MIN_K = 2;
 export const MAX_K = 20;
@@ -28,6 +28,7 @@ export function usePractice() {
   const [validation, setValidation] = useState<ValidationResult | null>(null);
   const [panel, setPanel] = useState<Panel>(HELP);
   const [lastPlaced, setLastPlaced] = useState<string | null>(null);
+  const [savedRun, setSavedRun] = useState<SavePracticeResult | null>(null);
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
@@ -52,6 +53,7 @@ export function usePractice() {
   const byId = useMemo(() => new Map(nodes.map(node => [node.id, node])), [nodes]);
   const unassigned = nodes.filter(node => assignment[node.id] === undefined);
   const conflictIds = useMemo(() => new Set((validation?.conflicts ?? []).flatMap(item => [item.a, item.b])), [validation]);
+  const canSave = nodes.length > 0 && unassigned.length === 0 && conflictIds.size === 0;
 
   /** Áp dụng lịch mới: lưu bước cũ để hoàn tác, rồi kiểm tra xung đột ngay (đánh dấu ngay khi thả). */
   async function commit(next: Assignment, placed: string | null, overrideK?: number) {
@@ -59,6 +61,7 @@ export function usePractice() {
     setHistory(list => [...list, assignment]);
     setAssignment(next);
     setLastPlaced(placed);
+    setSavedRun(null);
     setBusy(true);
     try {
       const result = await validateAssignment(next, activeK);
@@ -90,6 +93,7 @@ export function usePractice() {
     setHistory(list => list.slice(0, -1));
     setAssignment(previous);
     setLastPlaced(null);
+    setSavedRun(null);
     setPanel(HELP);
     void validateAssignment(previous, k).then(setValidation).catch(() => setValidation(null));
   }
@@ -100,6 +104,7 @@ export function usePractice() {
     setAssignment({ ...fixedMap });
     setValidation(null);
     setLastPlaced(null);
+    setSavedRun(null);
     setPanel(HELP);
   }
 
@@ -112,6 +117,7 @@ export function usePractice() {
     if (Object.keys(kept).length !== Object.keys(assignment).length) {
       setHistory(list => [...list, assignment]);
       setAssignment(kept);
+      setSavedRun(null);
       void validateAssignment(kept, clamped).then(setValidation).catch(() => setValidation(null));
     }
     setPanel(HELP);
@@ -172,9 +178,55 @@ export function usePractice() {
     void commit(next, lastAction.subject_id, neededK);
   }
 
+  async function autoComplete() {
+    setBusy(true);
+    setSavedRun(null);
+    try {
+      const res = await autoCompletePractice(assignment);
+      const maxSlot = Math.max(k, minK, ...Object.values(res.assignment).map(color => color + 1));
+      setHistory(list => [...list, assignment]);
+      setAssignment(res.assignment);
+      setLastPlaced(null);
+      if (maxSlot > k) setK(maxSlot);
+      const result = await validateAssignment(res.assignment, maxSlot);
+      setValidation(result);
+      setPanel({
+        kind: 'result',
+        tone: 'success',
+        title: `Đã xếp tự động (${res.colors_used} ca)`,
+        text: `DSATUR đã điền đủ ${nodes.length} môn với ${result.conflicts.length} xung đột.`,
+      });
+    } catch (reason) {
+      setPanel({ kind: 'result', tone: 'danger', title: 'Không thể xếp tự động', text: reason instanceof Error ? reason.message : 'Lỗi không xác định.' });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveSchedule() {
+    if (!canSave) return;
+    setBusy(true);
+    try {
+      const saved = await savePracticeSchedule(assignment);
+      setSavedRun(saved);
+      setPanel({
+        kind: 'result',
+        tone: 'success',
+        title: `Đã lưu lịch tự xếp (${saved.metrics.colors_used} ca)`,
+        text: saved.metrics.is_valid
+          ? 'Lịch đã được phân phòng và đặt làm lịch thi hiện hành.'
+          : 'Lịch đã được lưu làm lịch hiện hành, nhưng vượt giới hạn số ca K.',
+      });
+    } catch (reason) {
+      setPanel({ kind: 'result', tone: 'danger', title: 'Không thể lưu lịch thi', text: reason instanceof Error ? reason.message : 'Lỗi không xác định.' });
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return {
-    graph, loadError, k, minK, assignment, fixedIds, unassigned, byId, conflictIds, validation, panel, lastPlaced, busy,
-    canUndo: history.length > 0, closePanel: () => setPanel(HELP), place, undo, reset, changeK, check, hint, applyHint,
+    graph, loadError, k, minK, assignment, fixedIds, unassigned, byId, conflictIds, validation, panel, lastPlaced, savedRun, canSave, busy,
+    canUndo: history.length > 0, closePanel: () => setPanel(HELP), place, undo, reset, changeK, check, hint, applyHint, autoComplete, saveSchedule,
   };
 }
 
