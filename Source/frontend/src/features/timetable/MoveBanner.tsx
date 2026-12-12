@@ -1,5 +1,14 @@
 import Alert from '../../components/ui/Alert';
+import type { Conflict } from './types';
 import type { Timetable } from './useTimetable';
+
+function formatConflict(conflict: Conflict): string {
+  const count = conflict.student_ids.length;
+  if (count === 0) return conflict.with;
+  const sample = conflict.student_ids.slice(0, 5).join(', ');
+  const more = count > 5 ? `, +${count - 5} SV khác` : '';
+  return `${conflict.with} (${count} SV: ${sample}${more})`;
+}
 
 /** Thông báo trên đầu lưới: lịch đang ổn, kéo đổi ca bị trùng, đã đổi ca, hoặc lỗi. */
 export default function MoveBanner({ timetable }: { timetable: Timetable }) {
@@ -14,7 +23,7 @@ export default function MoveBanner({ timetable }: { timetable: Timetable }) {
     return <Alert tone="danger">
       <strong className="block text-sm">Không thể chuyển {notice.subject_id} sang {slotText(notice.to_color)}</strong>
       <span className="block">
-        {notice.subject_id} trùng với {notice.conflicts.map(conflict => conflict.with).join(', ')}. {from !== null && `${notice.subject_id} vẫn nằm ở ${slotText(from)}.`}
+        {notice.subject_id} trùng với {notice.conflicts.map(formatConflict).join('; ')}. {from !== null && `${notice.subject_id} vẫn nằm ở ${slotText(from)}.`}
       </span>
     </Alert>;
   }
