@@ -35,7 +35,7 @@ class ScheduleMoveAndStudentTests(unittest.TestCase):
         target_slot = colors["B2"]
         self.assertNotEqual(colors["A1"], target_slot)
 
-        # Kiểm tra thử chuyển A1 vào ca của B2 -> báo xung đột kèm đúng 5 MSSV.
+        # Kiểm tra thử chuyển A1 vào ca của B2 -> báo xung đột kèm đúng 6 MSSV chung (SV0009..SV0014).
         dry = self.client.post(
             "/api/schedule/move?dataset_id=counterexample",
             json={"subject_id": "A1", "to_color": target_slot, "dry_run": True, "force": False},
@@ -44,7 +44,7 @@ class ScheduleMoveAndStudentTests(unittest.TestCase):
         body = dry.json()
         self.assertFalse(body["ok"])
         conflict_b2 = next(c for c in body["conflicts"] if c["with"] == "B2")
-        self.assertEqual(len(conflict_b2["student_ids"]), 5)
+        self.assertEqual(len(conflict_b2["student_ids"]), 6)
 
         # DB không bị thay đổi khi dry_run=True hoặc khi bị từ chối xung đột.
         graph = self.client.get("/api/graph?dataset_id=counterexample").json()
@@ -98,21 +98,22 @@ class ScheduleMoveAndStudentTests(unittest.TestCase):
         self.assertEqual(metrics[1], 0)
 
     def test_move_rejects_locked_subject_with_http_400(self) -> None:
+        first_subject = self.client.get("/api/graph?dataset_id=small").json()["nodes"][0]["id"]
         cfg = self.client.get("/api/config?dataset_id=small").json()
-        cfg["fixed_assignments"] = [{"subject_id": "M01", "color_id": 0}]
+        cfg["fixed_assignments"] = [{"subject_id": first_subject, "color_id": 0}]
         self.assertEqual(self.client.put("/api/config?dataset_id=small", json=cfg).status_code, 200)
         self.client.post("/api/runs", json={"algorithm": "dsatur", "dataset_id": "small"})
 
         res = self.client.post(
             "/api/schedule/move?dataset_id=small",
-            json={"subject_id": "M01", "to_color": 3, "dry_run": False, "force": False},
+            json={"subject_id": first_subject, "to_color": 3, "dry_run": False, "force": False},
         )
         self.assertEqual(res.status_code, 400)
         self.assertIn("khóa cố định", res.json()["detail"])
 
     def test_student_schedule_lookup_and_updates_after_move(self) -> None:
         # Chưa chạy lịch thi -> 404 báo rõ ràng.
-        no_run = self.client.get("/api/students/SVB001/schedule?dataset_id=counterexample")
+        no_run = self.client.get("/api/students/SV0009/schedule?dataset_id=counterexample")
         self.assertEqual(no_run.status_code, 404)
 
         # MSSV không tồn tại -> 404 báo rõ ràng.
@@ -121,20 +122,20 @@ class ScheduleMoveAndStudentTests(unittest.TestCase):
         self.assertEqual(missing.status_code, 404)
         self.assertIn("Không tìm thấy sinh viên", missing.json()["detail"])
 
-        # SVB001 học A1 và B2 -> trả đủ 2 môn, đúng phòng và giờ thi.
-        ok = self.client.get("/api/students/SVB001/schedule?dataset_id=counterexample")
+        # SV0009 học A1 và B2 -> trả đủ 2 môn, đúng phòng và giờ thi.
+        ok = self.client.get("/api/students/SV0009/schedule?dataset_id=counterexample")
         self.assertEqual(ok.status_code, 200)
         data = ok.json()
-        self.assertEqual(data["mssv"], "SVB001")
+        self.assertEqual(data["mssv"], "SV0009")
         self.assertEqual({e["subject_id"] for e in data["exams"]}, {"A1", "B2"})
         self.assertTrue(all(e["room_id"] is not None for e in data["exams"]))
 
-        # Sau khi chuyển A1 sang Ca 4 (color_id = 3, sang ngày tiếp theo), lịch cá nhân của SVB001 tự cập nhật.
+        # Sau khi chuyển A1 sang Ca 4 (color_id = 3, sang ngày tiếp theo), lịch cá nhân của SV0009 tự cập nhật.
         self.client.post(
             "/api/schedule/move?dataset_id=counterexample",
             json={"subject_id": "A1", "to_color": 3, "dry_run": False, "force": False},
         )
-        after = self.client.get("/api/students/SVB001/schedule?dataset_id=counterexample").json()
+        after = self.client.get("/api/students/SV0009/schedule?dataset_id=counterexample").json()
         a1_exam = next(e for e in after["exams"] if e["subject_id"] == "A1")
         self.assertEqual(a1_exam["color_id"], 3)
         self.assertEqual(a1_exam["date"], "2026-12-15")
@@ -144,9 +145,9 @@ class ScheduleMoveAndStudentTests(unittest.TestCase):
         run = self.client.post(
             "/api/runs", json={"algorithm": "dsatur", "dataset_id": "counterexample"}
         ).json()
-        # DSATUR xếp A1 (ca 0) và B2 (ca 1) cùng ngày 2026-12-14 -> SVB001 thi 2 môn/ngày (>= max_exams_per_day = 2).
+        # DSATUR xếp A1 (ca 0) và B2 (ca 1) cùng ngày 2026-12-14 -> SV0009 thi 2 môn/ngày (>= max_exams_per_day = 2).
         # Chuyển thử A1 sang Ca 4 (color_id = 3, ngày 2026-12-15) với dry_run = True:
-        # phải trả ok = True, SVB001 không còn trong heavy_students, và DB vẫn giữ nguyên A1 ở ca cũ.
+        # phải trả ok = True, SV0009 không còn trong heavy_students, và DB vẫn giữ nguyên A1 ở ca cũ.
         old_color = next(n["color_id"] for n in run["nodes"] if n["id"] == "A1")
         dry_ok = self.client.post(
             "/api/schedule/move?dataset_id=counterexample",
@@ -156,7 +157,7 @@ class ScheduleMoveAndStudentTests(unittest.TestCase):
         dry_body = dry_ok.json()
         self.assertTrue(dry_body["ok"])
         self.assertEqual(dry_body["conflicts"], [])
-        self.assertFalse(any(h["mssv"] == "SVB001" for h in dry_body["heavy_students"]))
+        self.assertFalse(any(h["mssv"] == "SV0009" for h in dry_body["heavy_students"]))
 
         conn = sqlite3.connect(os.environ["EXAMGRAPH_DB_PATH"])
         try:
@@ -173,13 +174,13 @@ class ScheduleMoveAndStudentTests(unittest.TestCase):
             "/api/schedule/move?dataset_id=counterexample",
             json={"subject_id": "A1", "to_color": 3, "dry_run": False, "force": False},
         ).json()
-        self.assertFalse(any(h["mssv"] == "SVB001" for h in commit_off["heavy_students"]))
+        self.assertFalse(any(h["mssv"] == "SV0009" for h in commit_off["heavy_students"]))
 
         commit_on = self.client.post(
             "/api/schedule/move?dataset_id=counterexample",
             json={"subject_id": "A1", "to_color": 2, "dry_run": False, "force": False},
         ).json()
-        self.assertTrue(any(h["mssv"] == "SVB001" and h["date"] == "2026-12-14" for h in commit_on["heavy_students"]))
+        self.assertTrue(any(h["mssv"] == "SV0009" and h["date"] == "2026-12-14" for h in commit_on["heavy_students"]))
 
     def test_move_to_color_out_of_date_range_and_exceeding_max_slots(self) -> None:
         run = self.client.post(
@@ -222,10 +223,10 @@ class ScheduleMoveAndStudentTests(unittest.TestCase):
             json={"subject_id": "A1", "to_color": 4, "dry_run": False, "force": False},
         )
         s1 = self.client.get(
-            f"/api/students/SVB001/schedule?dataset_id=counterexample&run_id={run1['run_id']}"
+            f"/api/students/SV0009/schedule?dataset_id=counterexample&run_id={run1['run_id']}"
         ).json()
         s2 = self.client.get(
-            f"/api/students/SVB001/schedule?dataset_id=counterexample&run_id={run2['run_id']}"
+            f"/api/students/SV0009/schedule?dataset_id=counterexample&run_id={run2['run_id']}"
         ).json()
         c1 = next(e["color_id"] for e in s1["exams"] if e["subject_id"] == "A1")
         c2 = next(e["color_id"] for e in s2["exams"] if e["subject_id"] == "A1")
@@ -238,15 +239,16 @@ class ScheduleMoveAndStudentTests(unittest.TestCase):
             r["active"] = False
         self.assertEqual(self.client.put("/api/config?dataset_id=counterexample", json=cfg).status_code, 200)
         unseated = self.client.get(
-            f"/api/students/SVB001/schedule?dataset_id=counterexample&run_id={run2['run_id']}"
+            f"/api/students/SV0009/schedule?dataset_id=counterexample&run_id={run2['run_id']}"
         ).json()
         self.assertTrue(all(e["room_id"] is None for e in unseated["exams"]))
 
     def test_move_edge_errors_no_run_and_unknown_subject(self) -> None:
         # Chưa có lần chạy nào -> HTTP 400.
+        first_subject = self.client.get("/api/graph?dataset_id=small").json()["nodes"][0]["id"]
         no_run = self.client.post(
             "/api/schedule/move?dataset_id=small",
-            json={"subject_id": "M01", "to_color": 0, "dry_run": True, "force": False},
+            json={"subject_id": first_subject, "to_color": 0, "dry_run": True, "force": False},
         )
         self.assertEqual(no_run.status_code, 400)
 

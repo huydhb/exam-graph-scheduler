@@ -65,9 +65,11 @@ def save_dataset(
     rooms: list[tuple[str, int, str | None]],
     seed: int | None = None,
     max_slots: int = 6,
+    inactive_room_ids: set[str] | None = None,
 ) -> Dataset:
     """Lưu trọn bộ dữ liệu (môn giữ đúng input_order) và khởi tạo thiết lập F11 mặc định."""
     created_at = utc_now_iso()
+    inactive = inactive_room_ids or set()
     conn.execute("DELETE FROM datasets WHERE dataset_id = ?", (dataset_id,))
     conn.execute(
         "INSERT INTO datasets (dataset_id, name, source, seed, created_at) VALUES (?, ?, ?, ?, ?)",
@@ -86,8 +88,8 @@ def save_dataset(
         [(dataset_id, mssv, sid.upper()) for mssv, sid in enrollments],
     )
     conn.executemany(
-        "INSERT INTO rooms (dataset_id, room_id, capacity, building, active) VALUES (?, ?, ?, ?, 1)",
-        [(dataset_id, rid, cap, bld) for rid, cap, bld in rooms],
+        "INSERT INTO rooms (dataset_id, room_id, capacity, building, active) VALUES (?, ?, ?, ?, ?)",
+        [(dataset_id, rid, cap, bld, 0 if rid in inactive else 1) for rid, cap, bld in rooms],
     )
     conn.execute(
         "INSERT INTO exam_configs "
@@ -137,3 +139,18 @@ def list_sample_rows(conn: sqlite3.Connection) -> list[sqlite3.Row]:
         "  (SELECT COUNT(*) FROM rooms r WHERE r.dataset_id = d.dataset_id) AS rooms "
         "FROM datasets d WHERE d.source = 'sample' ORDER BY d.rowid ASC"
     ).fetchall()
+
+
+def prune_inactive_uploads(conn: sqlite3.Connection, *, keep_latest: int = 5) -> int:
+    """Giữ lại `keep_latest` bản upload gần nhất và bộ đang kích hoạt; xóa các bản upload mồ côi cũ hơn."""
+    active_ds, _ = get_active_state(conn)
+    cur = conn.execute(
+        "DELETE FROM datasets WHERE source = 'upload' "
+        "AND dataset_id != COALESCE(?, '') "
+        "AND dataset_id NOT IN ("
+        "  SELECT dataset_id FROM datasets WHERE source = 'upload' "
+        "  ORDER BY created_at DESC, rowid DESC LIMIT ?"
+        ")",
+        (active_ds, max(0, keep_latest)),
+    )
+    return cur.rowcount
