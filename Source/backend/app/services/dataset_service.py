@@ -8,8 +8,8 @@ from pathlib import Path
 from app.io.excel_reader import parse_import_bytes
 from app.repositories import config_repo, dataset_repo
 from app.repositories.seed_data import ensure_default_datasets
-from app.schemas.dataset import ImportResult, SampleDataset
-from app.services.common import NotFoundError, load_graph
+from app.schemas.dataset import ActiveDatasetInfo, ImportResult, SampleDataset
+from app.services.common import NotFoundError, load_graph, resolve_dataset_id
 
 SAMPLE_DESCRIPTIONS: dict[str, str] = {
     "small": "10 môn, 100 SV — minh họa từng bước và kiểm tra tay.",
@@ -39,6 +39,24 @@ def list_samples(conn: sqlite3.Connection) -> list[SampleDataset]:
             )
         )
     return samples
+
+
+def get_active_dataset(conn: sqlite3.Connection) -> ActiveDatasetInfo:
+    """Trả về thông tin bộ dữ liệu đang kích hoạt trong app_state (bao gồm cả bộ tải lên)."""
+    ds_id = resolve_dataset_id(conn, None)
+    row = dataset_repo.get_dataset_summary_row(conn, ds_id)
+    if row is None:
+        raise NotFoundError(f"Không tìm thấy bộ dữ liệu '{ds_id}'.")
+    graph, _ = load_graph(conn, ds_id)
+    return ActiveDatasetInfo(
+        dataset_id=row["dataset_id"],
+        name=row["name"],
+        source=row["source"],
+        subjects=row["subjects"],
+        students=row["students"],
+        edges=len(graph.edge_list()),
+        rooms=row["rooms"],
+    )
 
 
 def activate_dataset(conn: sqlite3.Connection, dataset_id: str) -> dict[str, str]:

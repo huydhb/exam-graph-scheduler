@@ -64,3 +64,15 @@ class SampleDataset(BaseModel):
     rooms: int | None = None
     description: str | None = None
     is_active: bool = False
+
+
+class ActiveDatasetInfo(BaseModel):
+    """Tóm tắt bộ dữ liệu đang kích hoạt trong app_state (GET /api/datasets/active)."""
+
+    dataset_id: str
+    name: str
+    source: DatasetSource
+    subjects: int
+    students: int
+    edges: int
+    rooms: int
