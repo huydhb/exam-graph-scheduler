@@ -1,5 +1,5 @@
 import { Play } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useActiveDataset } from '../../components/layout/ActiveDatasetContext';
 import Alert from '../../components/ui/Alert';
 import { Button } from '../../components/ui/Button';
@@ -12,29 +12,35 @@ import type { RandomOrdersResponse } from './types';
 
 /** Tab "Thứ tự ngẫu nhiên" (F14): phân bố số ca khi tô tham lam theo nhiều thứ tự đỉnh ngẫu nhiên. */
 export default function RandomOrdersTab() {
-  const { dataset } = useActiveDataset();
+  const { dataset, ready: datasetReady } = useActiveDataset();
   const [runs, setRuns] = useState(100);
   const [seed, setSeed] = useState(42);
   const [data, setData] = useState<RandomOrdersResponse | null>(null);
   const [total, setTotal] = useState(100);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const latest = useRef(0);
 
   const runsValid = Number.isInteger(runs) && runs >= 1 && runs <= MAX_RUNS;
   const seedValid = Number.isInteger(seed);
 
   const run = useCallback(async (count: number, seedValue: number) => {
+    if (!datasetReady) return;
+    const request = ++latest.current;
     setBusy(true);
     setError(null);
     try {
-      setData(await fetchRandomOrders(dataset.id, count, seedValue));
-      setTotal(count);
+      const result = await fetchRandomOrders(dataset.id, count, seedValue);
+      if (request === latest.current) {
+        setData(result);
+        setTotal(count);
+      }
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Không chạy được thử nghiệm.');
+      if (request === latest.current) setError(reason instanceof Error ? reason.message : 'Không chạy được thử nghiệm.');
     } finally {
-      setBusy(false);
+      if (request === latest.current) setBusy(false);
     }
-  }, [dataset.id]);
+  }, [dataset.id, datasetReady]);
 
   // Chạy với giá trị mặc định khi mở tab và khi đổi bộ dữ liệu.
   useEffect(() => { void run(100, 42); }, [run]);
@@ -67,7 +73,7 @@ export default function RandomOrdersTab() {
             aria-invalid={!seedValid || undefined} onChange={event => setSeed(event.target.valueAsNumber)} />}</FormField>
         </div>
         {!runsValid && <Alert tone="danger">Số lượt phải là số nguyên từ 1 đến {MAX_RUNS}.</Alert>}
-        <div><Button variant="primary" type="submit" disabled={busy || !runsValid || !seedValid}><Play size={14} aria-hidden="true" />{busy ? 'Đang chạy…' : 'Chạy lại'}</Button></div>
+        <div><Button variant="primary" type="submit" disabled={busy || !datasetReady || !runsValid || !seedValid}><Play size={14} aria-hidden="true" />{busy ? 'Đang chạy…' : 'Chạy lại'}</Button></div>
       </form>
       {data && <div className="mt-4"><KeyValueList items={[
         { label: 'Ít ca nhất', value: data.best },

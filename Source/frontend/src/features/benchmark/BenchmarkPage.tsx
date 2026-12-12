@@ -1,5 +1,5 @@
 import { Play } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import PageHeader from '../../components/layout/PageHeader';
 import { useActiveDataset } from '../../components/layout/ActiveDatasetContext';
 import Alert from '../../components/ui/Alert';
@@ -13,23 +13,27 @@ import type { BenchmarkResponse } from './types';
 const tabs = [{ id: 'results', label: 'Kết quả thuật toán' }, { id: 'orders', label: 'Thứ tự ngẫu nhiên' }];
 
 export default function BenchmarkPage() {
-  const { dataset } = useActiveDataset();
+  const { dataset, ready: datasetReady } = useActiveDataset();
   const [tab, setTab] = useState('results');
   const [data, setData] = useState<BenchmarkResponse | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const latest = useRef(0);
 
   const run = useCallback(async () => {
+    if (!datasetReady) return;
+    const request = ++latest.current;
     setBusy(true);
     setError(null);
     try {
-      setData(await runBenchmark(dataset.id));
+      const result = await runBenchmark(dataset.id);
+      if (request === latest.current) setData(result);
     } catch (reason) {
-      setError(reason instanceof Error ? reason.message : 'Không chạy được so sánh.');
+      if (request === latest.current) setError(reason instanceof Error ? reason.message : 'Không chạy được so sánh.');
     } finally {
-      setBusy(false);
+      if (request === latest.current) setBusy(false);
     }
-  }, [dataset.id]);
+  }, [dataset.id, datasetReady]);
 
   // Chạy ngay khi mở trang và mỗi khi đổi bộ dữ liệu.
   useEffect(() => { void run(); }, [run]);
@@ -42,7 +46,7 @@ export default function BenchmarkPage() {
     <PageHeader title="So sánh thuật toán" description={description}
       actions={tab === 'orders'
         ? <ButtonLink to="/datasets">Chọn bộ dữ liệu</ButtonLink>
-        : <Button variant="primary" onClick={run} disabled={busy}><Play size={14} aria-hidden="true" />{busy ? 'Đang chạy…' : 'Chạy so sánh'}</Button>} />
+        : <Button variant="primary" onClick={run} disabled={busy || !datasetReady}><Play size={14} aria-hidden="true" />{busy ? 'Đang chạy…' : 'Chạy so sánh'}</Button>} />
     <Tabs label="Nội dung so sánh" tabs={tabs} value={tab} onChange={setTab} />
     <div id="panel-results" role="tabpanel" aria-labelledby="tab-results" hidden={tab !== 'results'}>
       {error && <Alert tone="danger">{error}</Alert>}

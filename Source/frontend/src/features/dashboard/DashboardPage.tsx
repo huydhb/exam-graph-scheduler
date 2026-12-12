@@ -31,11 +31,12 @@ function StatCard({ icon: Icon, value, label }: { icon: LucideIcon; value: strin
 }
 
 export default function DashboardPage() {
-  const { dataset } = useActiveDataset();
+  const { dataset, ready: datasetReady } = useActiveDataset();
   const [overview, setOverview] = useState<Overview | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!datasetReady) return;
     let cancelled = false;
     setOverview(null);
     setError(null);
@@ -43,7 +44,7 @@ export default function DashboardPage() {
       .then(data => { if (!cancelled) setOverview(data); })
       .catch(reason => { if (!cancelled) setError(reason instanceof Error ? reason.message : 'Không tải được số liệu tổng quan.'); });
     return () => { cancelled = true; };
-  }, [dataset.id]);
+  }, [dataset.id, datasetReady]);
 
   return <>
     <PageHeader title="Tổng quan kỳ thi" description="Xếp lịch thi tập trung bằng thuật toán tô màu đồ thị." />
