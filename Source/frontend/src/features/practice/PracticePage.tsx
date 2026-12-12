@@ -20,7 +20,7 @@ export default function PracticePage() {
     : panel.kind === 'result' ? `Kiểm tra bộ dữ liệu với giới hạn K = ${k}.`
     : 'Kéo thả môn vào từng ca để thử giải bài toán xếp lịch.';
 
-  const maxOption = Math.max(MAX_K, k);
+  const maxOption = Math.max(MAX_K, k, practice.minK);
   const kOptions = Array.from({ length: maxOption - practice.minK + 1 }, (_, i) => practice.minK + i);
 
   return <>

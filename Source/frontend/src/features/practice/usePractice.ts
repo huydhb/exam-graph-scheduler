@@ -37,11 +37,11 @@ export function usePractice() {
       .then(([data, settings]) => {
         if (cancelled) return;
         const locks = Object.fromEntries(settings.fixed_assignments.map(item => [item.subject_id, item.color_id]));
-        const lockMinK = Object.values(locks).map(c => c + 1);
+        const computedMinK = Math.max(MIN_K, ...Object.values(locks).map(c => c + 1));
         setGraph(data);
         setFixedMap(locks);
         setAssignment(locks);
-        setK(Math.min(Math.max(settings.max_slots, ...lockMinK, MIN_K), MAX_K));
+        setK(Math.max(computedMinK, Math.min(Math.max(settings.max_slots, MIN_K), MAX_K)));
       })
       .catch(reason => { if (!cancelled) setLoadError(reason instanceof Error ? reason.message : 'Không tải được đồ thị.'); });
     return () => { cancelled = true; };
@@ -53,7 +53,8 @@ export function usePractice() {
   const byId = useMemo(() => new Map(nodes.map(node => [node.id, node])), [nodes]);
   const unassigned = nodes.filter(node => assignment[node.id] === undefined);
   const conflictIds = useMemo(() => new Set((validation?.conflicts ?? []).flatMap(item => [item.a, item.b])), [validation]);
-  const canSave = nodes.length > 0 && unassigned.length === 0 && conflictIds.size === 0;
+  const canSave = nodes.length > 0 && unassigned.length === 0 && conflictIds.size === 0
+    && Object.values(assignment).every(color => color < k);
 
   /** Áp dụng lịch mới: lưu bước cũ để hoàn tác, rồi kiểm tra xung đột ngay (đánh dấu ngay khi thả). */
   async function commit(next: Assignment, placed: string | null, overrideK?: number) {
@@ -90,12 +91,14 @@ export function usePractice() {
   function undo() {
     const previous = history[history.length - 1];
     if (!previous) return;
+    const neededK = Math.max(k, minK, ...Object.values(previous).map(color => color + 1));
     setHistory(list => list.slice(0, -1));
     setAssignment(previous);
+    if (neededK > k) setK(neededK);
     setLastPlaced(null);
     setSavedRun(null);
     setPanel(HELP);
-    void validateAssignment(previous, k).then(setValidation).catch(() => setValidation(null));
+    void validateAssignment(previous, neededK).then(setValidation).catch(() => setValidation(null));
   }
 
   function reset() {
@@ -135,7 +138,7 @@ export function usePractice() {
         return;
       }
       if (result.unassigned.length === 0) {
-        const used = Math.max(...Object.values(assignment)) + 1;
+        const used = new Set(Object.values(assignment)).size;
         setPanel({ kind: 'result', tone: 'success', title: `Được · Xếp được trong ${used} ca`, text: `Đã xếp đủ ${nodes.length} môn. Số cạnh xung đột cùng ca bằng 0.` });
         return;
       }
@@ -184,17 +187,20 @@ export function usePractice() {
     try {
       const res = await autoCompletePractice(assignment);
       const maxSlot = Math.max(k, minK, ...Object.values(res.assignment).map(color => color + 1));
+      const exceeded = maxSlot > k;
       setHistory(list => [...list, assignment]);
       setAssignment(res.assignment);
       setLastPlaced(null);
-      if (maxSlot > k) setK(maxSlot);
+      if (exceeded) setK(maxSlot);
       const result = await validateAssignment(res.assignment, maxSlot);
       setValidation(result);
       setPanel({
         kind: 'result',
-        tone: 'success',
+        tone: exceeded ? 'warning' : 'success',
         title: `Đã xếp tự động (${res.colors_used} ca)`,
-        text: `DSATUR đã điền đủ ${nodes.length} môn với ${result.conflicts.length} xung đột.`,
+        text: exceeded
+          ? `DSATUR cần tới ${maxSlot} ca, vượt giới hạn ${k} ca đang chọn.`
+          : `DSATUR đã điền đủ ${nodes.length} môn với ${result.conflicts.length} xung đột.`,
       });
     } catch (reason) {
       setPanel({ kind: 'result', tone: 'danger', title: 'Không thể xếp tự động', text: reason instanceof Error ? reason.message : 'Lỗi không xác định.' });
@@ -211,11 +217,11 @@ export function usePractice() {
       setSavedRun(saved);
       setPanel({
         kind: 'result',
-        tone: 'success',
+        tone: saved.metrics.is_valid ? 'success' : 'warning',
         title: `Đã lưu lịch tự xếp (${saved.metrics.colors_used} ca)`,
         text: saved.metrics.is_valid
           ? 'Lịch đã được phân phòng và đặt làm lịch thi hiện hành.'
-          : 'Lịch đã được lưu làm lịch hiện hành, nhưng vượt giới hạn số ca K.',
+          : 'Lịch đã được lưu làm lịch hiện hành, nhưng vượt giới hạn số ca tối đa trong Thiết lập kỳ thi.',
       });
     } catch (reason) {
       setPanel({ kind: 'result', tone: 'danger', title: 'Không thể lưu lịch thi', text: reason instanceof Error ? reason.message : 'Lỗi không xác định.' });

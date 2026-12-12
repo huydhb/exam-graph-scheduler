@@ -18,7 +18,7 @@ export default function ResultPanel({ practice }: { practice: Practice }) {
   if (panel.kind === 'result') {
     return <Panel title="Kết quả kiểm tra">
       <Alert tone={panel.tone}><strong className="block text-sm">{panel.title}</strong>{panel.text}</Alert>
-      {practice.savedRun && panel.tone === 'success' && (
+      {practice.savedRun && panel.tone !== 'danger' && (
         <div className="mt-3">
           <ButtonLink to="/timetable" compact>Xem trên Lịch thi</ButtonLink>
         </div>
