@@ -17,6 +17,8 @@ Tài liệu này hướng dẫn triển khai **Backend (FastAPI)** lên **Render
 
 *(Lưu ý: gói Free của Render tự ngủ sau 15 phút không có truy cập; trước buổi thuyết trình nên mở link trước 2 phút để hệ thống khởi động sẵn.)*
 
+*(Mẹo giữ thức — Keep-Alive miễn phí):* Tạo 1 cronjob trên [cron-job.org](https://cron-job.org) gọi `GET https://<ten-render-backend>.onrender.com/api/health` mỗi **10 phút** (chỉnh Request timeout lên **30 giây** để tránh báo lỗi ở lần đánh thức đầu tiên). Lưu ý gói Render Free cấp **750 giờ chạy/tháng** dùng chung cho toàn bộ Web Service Free trong workspace (1 tháng tối đa 744 giờ, đủ giữ thức 24/7 cho 1 service duy nhất; nếu tài khoản có nhiều service thì chỉ nên bật cron ban ngày hoặc tắt sau khi nộp bài).
+
 ---
 
 ## 2. Deploy Frontend lên Vercel (React + Vite)
@@ -33,6 +35,11 @@ Tài liệu này hướng dẫn triển khai **Backend (FastAPI)** lên **Render
    | `VITE_USE_MOCK` | `false` | Gọi Backend API thật thay vì dữ liệu mẫu cục bộ |
    | `VITE_API_BASE_URL` | `https://<ten-render-backend>.onrender.com` | Địa chỉ Backend Render (không có dấu `/` ở cuối) |
    | `VITE_PUBLIC_URL` | `https://<ten-vercel-frontend>.vercel.app` | Đường dẫn công khai để sinh mã QR ở F15 |
+
+   > **Lưu ý quan trọng khi nhập biến `VITE_*` trên Vercel:**
+   > - Cả 3 biến có tiền tố `VITE_` đều nhúng công khai vào bundle trình duyệt lúc build, nên ở mục **Type** bắt buộc chọn **`Config`** (không chọn `Secret`). Nếu lỡ lưu ở kiểu `Secret`, Vercel sẽ không cho đổi trực tiếp sang `Config` mà phải **xóa biến đó đi và tạo lại** với Type `Config`.
+   > - `VITE_PUBLIC_URL` phải có đầy đủ `https://` và không có dấu `/` cuối để điện thoại quét mã QR (F15) mở thẳng trang tra cứu.
+   > - Nếu sửa biến môi trường sau lần deploy đầu tiên, phải vào tab **Deployments → `...` → Redeploy** (bỏ chọn cache nếu cần) thì bản build mới mới nhận giá trị mới.
 4. Bấm **Deploy** và lấy đường dẫn chính thức của Frontend (`https://<ten-vercel-frontend>.vercel.app`).
 
 ---
