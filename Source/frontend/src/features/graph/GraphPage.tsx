@@ -47,7 +47,7 @@ const EMPTY_EDGES: ConflictEdge[] = [];
  * phát lại thuật toán tô màu từng bước (F07) và chứng minh cận dưới clique (F13) trên cùng một `<GraphCanvas />`.
  */
 export default function GraphPage() {
-  const { dataset } = useActiveDataset();
+  const { dataset, ready: datasetReady } = useActiveDataset();
   const canvasRef = useRef<GraphCanvasHandle>(null);
 
   const [graph, setGraph] = useState<GraphResponse | null>(null);
@@ -67,6 +67,7 @@ export default function GraphPage() {
   }, [dataset.id]);
 
   useEffect(() => {
+    if (!datasetReady) return;
     let cancelled = false;
     setGraph(null);
     setError(null);
@@ -85,7 +86,7 @@ export default function GraphPage() {
     return () => {
       cancelled = true;
     };
-  }, [dataset.id, reloadTick]);
+  }, [dataset.id, datasetReady, reloadTick]);
 
   const isSimulating = mode === 'simulate';
   const isF04Active = isSimulating && USE_MOCK && useF04Example;
@@ -94,12 +95,12 @@ export default function GraphPage() {
 
   const sim = useSimulation({
     datasetId: activeDatasetId,
-    enabled: isSimulating,
+    enabled: datasetReady && isSimulating,
   });
 
   const lowerBound = useLowerBound({
     datasetId: activeDatasetId,
-    enabled: hasGraphData,
+    enabled: datasetReady && hasGraphData,
   });
 
   const handleSelectNode = useCallback((nodeId: string) => {
