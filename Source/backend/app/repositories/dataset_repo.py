@@ -141,6 +141,18 @@ def list_sample_rows(conn: sqlite3.Connection) -> list[sqlite3.Row]:
     ).fetchall()
 
 
+def get_dataset_summary_row(conn: sqlite3.Connection, dataset_id: str) -> sqlite3.Row | None:
+    """Trả về thông tin tóm tắt (môn, SV, phòng) của một dataset bất kỳ (mẫu hoặc upload)."""
+    return conn.execute(
+        "SELECT d.dataset_id, d.name, d.source, "
+        "  (SELECT COUNT(*) FROM subjects s WHERE s.dataset_id = d.dataset_id) AS subjects, "
+        "  (SELECT COUNT(*) FROM students st WHERE st.dataset_id = d.dataset_id) AS students, "
+        "  (SELECT COUNT(*) FROM rooms r WHERE r.dataset_id = d.dataset_id) AS rooms "
+        "FROM datasets d WHERE d.dataset_id = ?",
+        (dataset_id,),
+    ).fetchone()
+
+
 def prune_inactive_uploads(conn: sqlite3.Connection, *, keep_latest: int = 5) -> int:
     """Giữ lại `keep_latest` bản upload gần nhất và bộ đang kích hoạt; xóa các bản upload mồ côi cũ hơn."""
     active_ds, _ = get_active_state(conn)

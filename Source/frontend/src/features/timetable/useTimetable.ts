@@ -32,6 +32,7 @@ export function useTimetable() {
         setSettings(nextSettings);
         setSchedule(nextSchedule);
         setSubjects(nextSubjects);
+        setHeavy(nextSchedule.heavy_students ?? []);
       })
       .catch(reason => { if (!cancelled) setLoadError(reason instanceof Error ? reason.message : 'Không tải được lịch thi.'); });
     return () => { cancelled = true; };
@@ -69,8 +70,9 @@ export function useTimetable() {
         return;
       }
       const applied = await moveSubject({ subject_id: subjectId, to_color: toColor, dry_run: false, force: false });
-      setSchedule(await fetchSchedule());
-      setHeavy(applied.heavy_students ?? []);
+      const refreshed = await fetchSchedule();
+      setSchedule(refreshed);
+      setHeavy(applied.heavy_students ?? refreshed.heavy_students ?? []);
       setNotice({ kind: 'moved', subject_id: subjectId, to_color: toColor });
     } catch (reason) {
       setNotice({ kind: 'error', message: reason instanceof Error ? reason.message : 'Không thể đổi ca.' });
@@ -82,7 +84,9 @@ export function useTimetable() {
   async function autoAllocateRooms() {
     setBusy(true);
     try {
-      setSchedule(await allocateRooms());
+      const next = await allocateRooms();
+      setSchedule(next);
+      setHeavy(next.heavy_students ?? []);
       setNotice({ kind: 'idle' });
     } catch (reason) {
       setNotice({ kind: 'error', message: reason instanceof Error ? reason.message : 'Không thể phân phòng.' });

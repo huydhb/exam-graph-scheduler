@@ -38,3 +38,13 @@ export interface SampleDataset {
   rooms?: number;
   description?: string;
 }
+
+export interface ActiveDatasetInfo {
+  dataset_id: string;
+  name: string;
+  source: 'sample' | 'upload';
+  subjects: number;
+  students: number;
+  edges: number;
+  rooms: number;
+}

@@ -1,4 +1,4 @@
-import type { Assignment, FeasibilityResult, GraphData, HintResult, ValidationResult } from './types';
+import type { Assignment, AutoCompleteResult, FeasibilityResult, GraphData, HintResult, SavePracticeResult, ValidationResult } from './types';
 
 /**
  * Bản giả lập các API của F12 (`/api/validate`, `/api/hint`, `/api/feasibility`) để dựng giao diện khi chưa có backend.
@@ -110,4 +110,31 @@ export function mockLargeFeasibility(k: number): FeasibilityResult {
     return { result: 'no', reason: `Đã tìm được ${clique.length} môn đôi một trùng sinh viên, nên cần ít nhất ${clique.length} ca.`, clique, sample_assignment: null };
   }
   return { result: 'unknown', reason: 'Đã hết thời gian tìm kiếm trước khi tìm được lịch hợp lệ hoặc chứng minh vô nghiệm. Clique 9 môn mới xác lập cận dưới.', clique, sample_assignment: null };
+}
+
+/** Giả lập `POST /api/practice/auto-complete`: điền tiếp phần còn lại bằng DSATUR (không giới hạn K). */
+export function mockAutoComplete(graph: GraphData, start: Assignment): AutoCompleteResult {
+  const conflicts = mockValidate(graph, start).conflicts;
+  if (conflicts.length > 0) {
+    throw new Error(`Lịch đang xếp có xung đột (${conflicts[0].a} và ${conflicts[0].b}), hãy gỡ xung đột trước.`);
+  }
+  const adj = adjacency(graph);
+  const assignment = { ...start };
+  for (;;) {
+    const next = candidatesOf(graph, assignment).sort((x, y) => y.dsat - x.dsat || y.degree - x.degree)[0];
+    if (!next) break;
+    const used = new Set([...(adj.get(next.subject_id)?.keys() ?? [])].filter(n => assignment[n] !== undefined).map(n => assignment[n]));
+    let color = 0;
+    while (used.has(color)) color++;
+    assignment[next.subject_id] = color;
+  }
+  return { assignment, colors_used: new Set(Object.values(assignment)).size };
+}
+
+export function mockSavePractice(assignment: Assignment): SavePracticeResult {
+  return {
+    run_id: `manual-mock-${Date.now()}`,
+    algorithm: 'manual',
+    metrics: { colors_used: new Set(Object.values(assignment)).size, total_conflicts: 0, is_valid: true },
+  };
 }

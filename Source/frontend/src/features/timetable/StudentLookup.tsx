@@ -61,7 +61,7 @@ export default function StudentLookup({ initialMssv = '' }: { initialMssv?: stri
     <Panel title="Tra cứu theo mã số sinh viên">
       <form onSubmit={search} className="flex flex-wrap items-end gap-3">
         <div className="w-full max-w-[220px]">
-          <FormField label="MSSV">{id => <TextInput id={id} value={mssv} inputMode="numeric" autoComplete="off" placeholder="Ví dụ: 5210100001"
+          <FormField label="MSSV">{id => <TextInput id={id} value={mssv} autoComplete="off" placeholder="Ví dụ: SV0001"
             onChange={event => setMssv(event.target.value)} />}</FormField>
         </div>
         <Button variant="primary" type="submit" disabled={busy}><Search size={15} aria-hidden="true" />{busy ? 'Đang tra…' : 'Tra cứu'}</Button>

@@ -19,6 +19,10 @@ export default function SampleTab() {
   const [message, setMessage] = useState<{ tone: 'success' | 'danger'; text: string } | null>(null);
 
   useEffect(() => {
+    setSelectedId(dataset.id);
+  }, [dataset.id]);
+
+  useEffect(() => {
     let cancelled = false;
     fetchSamples()
       .then(list => { if (!cancelled) setSamples(list); })

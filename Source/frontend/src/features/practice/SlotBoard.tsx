@@ -23,11 +23,14 @@ export default function SlotBoard({ practice }: { practice: Practice }) {
           <span className="rounded-md px-2 py-0.5 text-[11px] font-semibold" style={{ color: accent, backgroundColor: `color-mix(in srgb, ${accent} 12%, white)` }}>{members.length} môn</span>
         </div>
         <div className="grid gap-2">
-          {members.map(id => <div key={id} className="relative">
-            <PracticeCard id={id} name={byId.get(id)?.name ?? id} students={byId.get(id)?.student_count} color={accent} danger={conflictIds.has(id)}
-              onDragStart={event => { event.dataTransfer.setData('text/plain', id); event.dataTransfer.effectAllowed = 'move'; }} />
-            <div className="absolute right-1 top-1"><SubjectMenu subjectId={id} currentColor={color} k={k} onPlace={target => practice.place(id, target)} /></div>
-          </div>)}
+          {members.map(id => {
+            const isLocked = practice.fixedIds.has(id);
+            return <div key={id} className="relative">
+              <PracticeCard id={id} name={byId.get(id)?.name ?? id} students={byId.get(id)?.student_count} color={accent} danger={conflictIds.has(id)} locked={isLocked}
+                onDragStart={isLocked ? undefined : event => { event.dataTransfer.setData('text/plain', id); event.dataTransfer.effectAllowed = 'move'; }} />
+              {!isLocked && <div className="absolute right-1 top-1"><SubjectMenu subjectId={id} currentColor={color} k={k} onPlace={target => practice.place(id, target)} /></div>}
+            </div>;
+          })}
           {ghost && ghost.to_color === color && <PracticeCard id={ghost.subject_id} name={byId.get(ghost.subject_id)?.name ?? ''} color={accent} suggestion />}
         </div>
       </section>;

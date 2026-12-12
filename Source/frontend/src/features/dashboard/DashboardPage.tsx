@@ -11,7 +11,7 @@ import { fetchOverview } from './api';
 import MiniGraph from './MiniGraph';
 import type { Overview } from './types';
 
-const algorithmNames = { dsatur: 'DSATUR', welsh_powell: 'Welsh–Powell' } as const;
+const algorithmNames = { dsatur: 'DSATUR', welsh_powell: 'Welsh–Powell', manual: 'Tự xếp lịch' } as const;
 
 const steps = [
   { title: 'Chuẩn bị dữ liệu', text: 'Nhập danh sách đăng ký thi và phòng thi.' },
@@ -31,11 +31,12 @@ function StatCard({ icon: Icon, value, label }: { icon: LucideIcon; value: strin
 }
 
 export default function DashboardPage() {
-  const { dataset } = useActiveDataset();
+  const { dataset, ready: datasetReady } = useActiveDataset();
   const [overview, setOverview] = useState<Overview | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!datasetReady) return;
     let cancelled = false;
     setOverview(null);
     setError(null);
@@ -43,7 +44,7 @@ export default function DashboardPage() {
       .then(data => { if (!cancelled) setOverview(data); })
       .catch(reason => { if (!cancelled) setError(reason instanceof Error ? reason.message : 'Không tải được số liệu tổng quan.'); });
     return () => { cancelled = true; };
-  }, [dataset.id]);
+  }, [dataset.id, datasetReady]);
 
   return <>
     <PageHeader title="Tổng quan kỳ thi" description="Xếp lịch thi tập trung bằng thuật toán tô màu đồ thị." />

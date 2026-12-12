@@ -9,7 +9,7 @@ from starlette.concurrency import run_in_threadpool
 
 from app.api.deps import get_db
 from app.io.excel_reader import MAX_IMPORT_FILE_BYTES
-from app.schemas.dataset import ImportResult, SampleDataset
+from app.schemas.dataset import ActiveDatasetInfo, ImportResult, SampleDataset
 from app.services import dataset_service
 
 router = APIRouter(tags=["Datasets"])
@@ -18,6 +18,11 @@ router = APIRouter(tags=["Datasets"])
 @router.get("/datasets/samples", response_model=list[SampleDataset])
 def get_sample_datasets(conn: sqlite3.Connection = Depends(get_db)) -> list[SampleDataset]:
     return dataset_service.list_samples(conn)
+
+
+@router.get("/datasets/active", response_model=ActiveDatasetInfo)
+def get_active_dataset(conn: sqlite3.Connection = Depends(get_db)) -> ActiveDatasetInfo:
+    return dataset_service.get_active_dataset(conn)
 
 
 @router.post("/datasets/import", response_model=ImportResult)

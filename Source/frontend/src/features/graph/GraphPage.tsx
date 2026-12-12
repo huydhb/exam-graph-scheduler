@@ -47,7 +47,7 @@ const EMPTY_EDGES: ConflictEdge[] = [];
  * phát lại thuật toán tô màu từng bước (F07) và chứng minh cận dưới clique (F13) trên cùng một `<GraphCanvas />`.
  */
 export default function GraphPage() {
-  const { dataset } = useActiveDataset();
+  const { dataset, ready: datasetReady } = useActiveDataset();
   const canvasRef = useRef<GraphCanvasHandle>(null);
 
   const [graph, setGraph] = useState<GraphResponse | null>(null);
@@ -56,6 +56,7 @@ export default function GraphPage() {
 
   const [mode, setMode] = useState<GraphMode>('explore');
   const [useF04Example, setUseF04Example] = useState(false);
+  const lastSyncedRunIdRef = useRef<string | null>(null);
 
   const [layout, setLayout] = useState<GraphLayout>('cose');
   const [groupByComponent, setGroupByComponent] = useState(false);
@@ -64,9 +65,11 @@ export default function GraphPage() {
 
   useEffect(() => {
     setUseF04Example(false);
+    lastSyncedRunIdRef.current = null;
   }, [dataset.id]);
 
   useEffect(() => {
+    if (!datasetReady) return;
     let cancelled = false;
     setGraph(null);
     setError(null);
@@ -85,7 +88,7 @@ export default function GraphPage() {
     return () => {
       cancelled = true;
     };
-  }, [dataset.id, reloadTick]);
+  }, [dataset.id, datasetReady, reloadTick]);
 
   const isSimulating = mode === 'simulate';
   const isF04Active = isSimulating && USE_MOCK && useF04Example;
@@ -94,13 +97,20 @@ export default function GraphPage() {
 
   const sim = useSimulation({
     datasetId: activeDatasetId,
-    enabled: isSimulating,
+    enabled: datasetReady && isSimulating,
   });
 
   const lowerBound = useLowerBound({
     datasetId: activeDatasetId,
-    enabled: hasGraphData,
+    enabled: datasetReady && hasGraphData,
   });
+
+  useEffect(() => {
+    if (mode === 'explore' && sim.run?.run_id && sim.run.run_id !== lastSyncedRunIdRef.current) {
+      lastSyncedRunIdRef.current = sim.run.run_id;
+      setReloadTick(t => t + 1);
+    }
+  }, [mode, sim.run?.run_id]);
 
   const handleSelectNode = useCallback((nodeId: string) => {
     setSelection({ kind: 'node', id: nodeId });

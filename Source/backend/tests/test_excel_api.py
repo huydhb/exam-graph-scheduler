@@ -237,6 +237,60 @@ class ExcelApiAndOfficialSeedTests(unittest.TestCase):
             self.client.post(f"/api/datasets/{uploaded_ids[1]}/activate").status_code, 404
         )
 
+    def test_active_dataset_endpoint_tracks_sample_and_uploaded_datasets(self) -> None:
+        # Mặc định ban đầu là bộ Nhỏ (small).
+        initial = self.client.get("/api/datasets/active")
+        self.assertEqual(initial.status_code, 200)
+        self.assertEqual(
+            initial.json(),
+            {
+                "dataset_id": "small",
+                "name": "Bộ Nhỏ",
+                "source": "sample",
+                "subjects": 10,
+                "students": 100,
+                "edges": 18,
+                "rooms": 6,
+            },
+        )
+
+        # Chuyển sang Bộ Bẫy (counterexample).
+        self.assertEqual(
+            self.client.post("/api/datasets/counterexample/activate").status_code, 200
+        )
+        trap = self.client.get("/api/datasets/active")
+        self.assertEqual(trap.status_code, 200)
+        self.assertEqual(
+            (
+                trap.json()["dataset_id"],
+                trap.json()["source"],
+                trap.json()["subjects"],
+                trap.json()["students"],
+                trap.json()["edges"],
+            ),
+            ("counterexample", "sample", 8, 80, 12),
+        )
+
+        # Nhập và kích hoạt file Excel mẫu -> source='upload' với số liệu tương ứng.
+        template_bytes = (DATASETS_DIR / "templates" / "mau_nhap_lieu.xlsx").read_bytes()
+        imp = self.client.post(
+            "/api/datasets/import",
+            files={"file": ("mau_nhap_lieu.xlsx", template_bytes, XLSX_MEDIA_TYPE)},
+        )
+        self.assertEqual(imp.status_code, 200)
+        imp_body = imp.json()
+        self.assertTrue(imp_body["can_use"])
+        ds_id = imp_body["dataset_id"]
+
+        self.assertEqual(self.client.post(f"/api/datasets/{ds_id}/activate").status_code, 200)
+        uploaded = self.client.get("/api/datasets/active")
+        self.assertEqual(uploaded.status_code, 200)
+        self.assertEqual(uploaded.json()["dataset_id"], ds_id)
+        self.assertEqual(uploaded.json()["source"], "upload")
+        self.assertEqual(uploaded.json()["subjects"], imp_body["summary"]["subjects"])
+        self.assertEqual(uploaded.json()["students"], imp_body["summary"]["students"])
+        self.assertEqual(uploaded.json()["rooms"], imp_body["summary"]["rooms"])
+
 
 if __name__ == "__main__":
     unittest.main()
