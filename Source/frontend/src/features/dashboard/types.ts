@@ -1,4 +1,4 @@
-export type AlgorithmName = 'dsatur' | 'welsh_powell';
+export type AlgorithmName = 'dsatur' | 'welsh_powell' | 'manual';
 
 /** Dữ liệu trang Tổng quan, gom từ `GET /api/graph` (đỉnh, cạnh, số thành phần liên thông) và lần chạy hiện hành. */
 export interface Overview {

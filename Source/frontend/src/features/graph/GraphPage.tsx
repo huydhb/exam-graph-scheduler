@@ -56,6 +56,7 @@ export default function GraphPage() {
 
   const [mode, setMode] = useState<GraphMode>('explore');
   const [useF04Example, setUseF04Example] = useState(false);
+  const lastSyncedRunIdRef = useRef<string | null>(null);
 
   const [layout, setLayout] = useState<GraphLayout>('cose');
   const [groupByComponent, setGroupByComponent] = useState(false);
@@ -64,6 +65,7 @@ export default function GraphPage() {
 
   useEffect(() => {
     setUseF04Example(false);
+    lastSyncedRunIdRef.current = null;
   }, [dataset.id]);
 
   useEffect(() => {
@@ -102,6 +104,13 @@ export default function GraphPage() {
     datasetId: activeDatasetId,
     enabled: datasetReady && hasGraphData,
   });
+
+  useEffect(() => {
+    if (mode === 'explore' && sim.run?.run_id && sim.run.run_id !== lastSyncedRunIdRef.current) {
+      lastSyncedRunIdRef.current = sim.run.run_id;
+      setReloadTick(t => t + 1);
+    }
+  }, [mode, sim.run?.run_id]);
 
   const handleSelectNode = useCallback((nodeId: string) => {
     setSelection({ kind: 'node', id: nodeId });

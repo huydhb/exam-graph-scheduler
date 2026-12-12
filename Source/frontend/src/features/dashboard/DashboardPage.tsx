@@ -11,7 +11,7 @@ import { fetchOverview } from './api';
 import MiniGraph from './MiniGraph';
 import type { Overview } from './types';
 
-const algorithmNames = { dsatur: 'DSATUR', welsh_powell: 'Welsh–Powell' } as const;
+const algorithmNames = { dsatur: 'DSATUR', welsh_powell: 'Welsh–Powell', manual: 'Tự xếp lịch' } as const;
 
 const steps = [
   { title: 'Chuẩn bị dữ liệu', text: 'Nhập danh sách đăng ký thi và phòng thi.' },
