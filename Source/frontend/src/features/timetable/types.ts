@@ -15,8 +15,10 @@ export interface ScheduleSlot {
 }
 
 export interface Schedule {
+  run_id?: string | null;
   slots: ScheduleSlot[];
-  warnings: { color_id: number; message: string }[];
+  warnings: { color_id: number; message: string; shortage?: number | null }[];
+  heavy_students?: HeavyStudent[];
 }
 
 export interface Conflict { with: string; student_ids: string[] }

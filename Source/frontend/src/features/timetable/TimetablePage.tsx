@@ -31,12 +31,13 @@ export default function TimetablePage() {
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
   const weeks = useMemo(() => {
-    if (!settings || !schedule) return [];
+    if (!settings || !schedule || schedule.slots.length === 0) return [];
     const lastColor = schedule.slots.reduce((max, slot) => Math.max(max, slot.color_id), 0);
     return buildWeeks(settings.start_date, settings.days_off, settings.slots_per_day, lastColor);
   }, [settings, schedule]);
   const week = weeks[Math.min(weekIndex, Math.max(weeks.length - 1, 0))];
 
+  const hasSchedule = Boolean(schedule && schedule.slots.length > 0);
   const subjectCount = new Set(schedule?.slots.flatMap(slot => slot.allocations.map(item => item.subject_id))).size;
   const hasShortage = schedule?.slots.some(slot => slot.allocations.some(item => item.room_id === null)) ?? false;
   const activeRooms = settings?.rooms.filter(room => room.active !== false).length ?? 0;
@@ -50,10 +51,10 @@ export default function TimetablePage() {
   return <>
     <PageHeader title="Lịch thi" description={description} actions={tab === 'rooms' ? <>
       {hasShortage && <ButtonLink to="/settings">Cập nhật thiết lập</ButtonLink>}
-      <Button variant="primary" onClick={timetable.autoAllocateRooms} disabled={timetable.busy || !schedule}><Play size={14} aria-hidden="true" />Phân phòng tự động</Button>
+      <Button variant="primary" onClick={timetable.autoAllocateRooms} disabled={timetable.busy || !hasSchedule}><Play size={14} aria-hidden="true" />Phân phòng tự động</Button>
     </> : <>
       <Button onClick={() => setTab('student')}><Search size={15} aria-hidden="true" />Tra cứu MSSV</Button>
-      <Button variant="primary" onClick={timetable.exportExcel} disabled={timetable.busy || !schedule}><Download size={15} aria-hidden="true" />Xuất Excel</Button>
+      <Button variant="primary" onClick={timetable.exportExcel} disabled={timetable.busy || !hasSchedule}><Download size={15} aria-hidden="true" />Xuất Excel</Button>
     </>} />
     <Tabs label="Chế độ xem lịch thi" tabs={tabs} value={tab} onChange={setTab} />
 
@@ -61,8 +62,18 @@ export default function TimetablePage() {
       {timetable.loadError && <Alert tone="danger">{timetable.loadError}</Alert>}
       {!timetable.loadError && !schedule && <p role="status" className="text-sm text-ink-muted">Đang tải lịch thi…</p>}
       {schedule && settings && <>
-        <MoveBanner timetable={timetable} />
-        {week
+        {hasSchedule && <MoveBanner timetable={timetable} />}
+        {hasSchedule && schedule.warnings.length > 0 && (
+          <Alert tone="warning">
+            <strong className="block text-sm">Cảnh báo lịch thi</strong>
+            <ul className="mt-1 list-disc pl-5">
+              {schedule.warnings.map((warning, index) => (
+                <li key={`${warning.color_id}-${index}`}>{warning.message}</li>
+              ))}
+            </ul>
+          </Alert>
+        )}
+        {hasSchedule && week
           ? <Panel title={week.label} actions={<div className="flex items-center gap-2">
             {weeks.length > 1 && <>
               <Button compact aria-label="Tuần trước" disabled={weekIndex === 0} onClick={() => setWeekIndex(weekIndex - 1)}><ChevronLeft size={14} aria-hidden="true" /></Button>
@@ -74,7 +85,12 @@ export default function TimetablePage() {
               selectedId={selectedId} attempt={timetable.attempt} disabled={timetable.busy} onSelect={setSelectedId} onMove={timetable.move} />
             {selectedId && <p className="mt-3 text-[13px] text-ink-muted">Đã chọn {selectedId}. Bấm vào ô ngày và ca muốn chuyển tới, hoặc bấm lại thẻ để bỏ chọn.</p>}
           </Panel>
-          : <Alert tone="info">Chưa có lịch thi. Hãy chạy thuật toán tô màu rồi quay lại trang này.</Alert>}
+          : <Alert tone="info">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span>Chưa có lịch thi. Hãy chạy thuật toán tô màu rồi quay lại trang này.</span>
+              <ButtonLink to="/graph" variant="primary" compact>Sang trang Đồ thị</ButtonLink>
+            </div>
+          </Alert>}
         <HeavyStudentsPanel heavy={heavy} schedule={schedule} subjectNames={timetable.subjectNames} />
       </>}
     </div>
