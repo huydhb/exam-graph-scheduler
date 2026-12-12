@@ -2,6 +2,8 @@
 
 Các quyết định kỹ thuật và lý do nằm trong [`ke_hoach_trien_khai.md`](ke_hoach_trien_khai.md). File này theo dõi **ai làm gì, tuần nào, tới đâu rồi**.
 
+*Cập nhật trạng thái: 12/12/2026 (sau PR #32 và deploy Vercel/Render).*
+
 ## 1. Vai trò
 
 | Thành viên | Vai trò | Chức năng chính | Phần báo cáo |
@@ -29,47 +31,47 @@ Ký hiệu trạng thái: `XONG` · `ĐANG LÀM` · `CHƯA`
 
 | Thành viên | Việc | Chức năng | Trạng thái |
 | :--- | :--- | :---: | :---: |
-| Quân | Chốt schema và tên trường API (file 04); xác nhận cách phá hòa DSATUR và quy định phòng (đã xác nhận 02/12/2026; schema đang chờ review ở PR `feat/quan-schema`) | — | `ĐANG LÀM` |
-| Hiếu | Chốt mẫu file Excel; viết script sinh 4 bộ dữ liệu | F01, F10 | `CHƯA` |
-| Nhật | Thêm trang Tự xếp lịch vào menu; dựng khung 8 trang; file màu ca dùng chung | — | `CHƯA` |
-| Huy | Đồ thị đọc dữ liệu từ API thay cho dữ liệu minh họa | F06 | `CHƯA` |
+| Quân | Chốt schema và tên trường API (file 04); xác nhận cách phá hòa DSATUR và quy định phòng | — | `XONG` |
+| Hiếu | Chốt mẫu file Excel; viết script sinh 4 bộ dữ liệu | F01, F10 | `XONG` |
+| Nhật | Thêm trang Tự xếp lịch vào menu; dựng khung 8 trang; file màu ca dùng chung | — | `XONG` |
+| Huy | Đồ thị đọc dữ liệu từ API thay cho dữ liệu minh họa | F06 | `XONG` |
 | Vinh | Khung file Word; viết Mở đầu, Chương 1 | — | `CHƯA` |
 
 ### Tuần 2 — Thuật toán & Dữ liệu
 
 | Thành viên | Việc | Chức năng | Trạng thái |
 | :--- | :--- | :---: | :---: |
-| Quân | Dựng đồ thị, BFS, Welsh–Powell, DSATUR có nhật ký; phân phòng | F02–F05 | `CHƯA` |
-| Hiếu | Đọc Excel, làm sạch dữ liệu; test Zero-Conflict, Completeness, bộ Bẫy | F01 | `CHƯA` |
-| Huy | Trình mô phỏng từng bước với nhật ký mẫu | F07 | `CHƯA` |
-| Nhật | Trang Dữ liệu, Thiết lập | F01, F10, F11 | `CHƯA` |
+| Quân | Dựng đồ thị, BFS, Welsh–Powell, DSATUR có nhật ký; phân phòng | F02–F05 | `XONG` |
+| Hiếu | Đọc Excel, làm sạch dữ liệu; test Zero-Conflict, Completeness, bộ Bẫy | F01 | `XONG` |
+| Huy | Trình mô phỏng từng bước với nhật ký mẫu | F07 | `XONG` |
+| Nhật | Trang Dữ liệu, Thiết lập | F01, F10, F11 | `XONG` |
 | Vinh | Chương 2; lưu đồ thuật toán (Draw.io) | — | `CHƯA` |
 
 ### Tuần 3 — Ghép hoàn chỉnh
 
 | Thành viên | Việc | Chức năng | Trạng thái |
 | :--- | :--- | :---: | :---: |
-| Quân | API kiểm tra, gợi ý, khả thi; API lịch theo MSSV, quy đổi ca → ngày giờ | F12, F09 | `CHƯA` |
-| Huy | Hoàn thiện mô phỏng: bảng $d_{sat}$, khung bước hiện tại, phím tắt | F07 | `CHƯA` |
-| Nhật | Trang Tự xếp lịch, Lịch thi, Tổng quan | F12, F09 | `CHƯA` |
-| Hiếu | Xuất Excel; test Room Capacity | F09 | `CHƯA` |
+| Quân | API kiểm tra, gợi ý, khả thi; API lịch theo MSSV, quy đổi ca → ngày giờ | F12, F09 | `XONG` |
+| Huy | Hoàn thiện mô phỏng: bảng $d_{sat}$, khung bước hiện tại, phím tắt | F07 | `XONG` |
+| Nhật | Trang Tự xếp lịch, Lịch thi, Tổng quan | F12, F09 | `XONG` |
+| Hiếu | Xuất Excel; test Room Capacity | F09 | `XONG` |
 | Vinh | Chương 3 (cùng Quân); file HDSD | — | `CHƯA` |
 
 ### Tuần 4 — Chức năng bổ sung & Thực nghiệm
 
 | Thành viên | Việc | Chức năng | Trạng thái |
 | :--- | :--- | :---: | :---: |
-| Quân + Huy | Clique "Vì sao không thể ít ca hơn?" | F13 | `CHƯA` |
-| Quân + Nhật | So sánh thuật toán, thử thứ tự ngẫu nhiên | F08, F14 | `CHƯA` |
-| Nhật | Xuất `.ics` + mã QR; chụp ảnh giao diện cho mục 4.2 | F15 | `CHƯA` |
-| Hiếu | Chạy benchmark 4 bộ, lập Bảng 4.2; đóng gói `Release/` | — | `CHƯA` |
+| Quân + Huy | Clique "Vì sao không thể ít ca hơn?" | F13 | `XONG` |
+| Quân + Nhật | So sánh thuật toán, thử thứ tự ngẫu nhiên | F08, F14 | `XONG` |
+| Nhật | Xuất `.ics` + mã QR (F15); chụp ảnh giao diện cho mục 4.2 | F15 | `ĐANG LÀM` (đã xong F15; chưa chụp ảnh mục 4.2) |
+| Hiếu | Chạy benchmark 4 bộ, lập Bảng 4.2; đóng gói `Release/` | — | `XONG` |
 | Vinh | Chương 4, 5; hoàn thiện Word | — | `CHƯA` |
 
 ### Tuần 5 — Deploy, Video, Vấn đáp
 
 | Thành viên | Việc | Trạng thái |
 | :--- | :--- | :---: |
-| Huy + Hiếu | Deploy Vercel/Render, ghi `Release/web-link.txt`, kiểm tra QR | `CHƯA` |
+| Huy + Hiếu | Deploy Vercel/Render, gắn cronjob `/api/health`, ghi `Release/web-link.txt` | `XONG` |
 | Vinh | Quay, dựng video; gắn link/QR vào báo cáo | `CHƯA` |
 | Cả nhóm | Giải thích chéo từng dòng code thuật toán; rà soát Word theo checklist | `CHƯA` |
 | Cả nhóm | Nộp bài trước buổi thuyết trình **3 ngày** | `CHƯA` |
@@ -78,21 +80,21 @@ Ký hiệu trạng thái: `XONG` · `ĐANG LÀM` · `CHƯA`
 
 | Mã | Chức năng | Backend | Frontend | Trạng thái |
 | :---: | :--- | :--- | :--- | :---: |
-| F01 | Nhập dữ liệu | Hiếu | Nhật | `CHƯA` |
-| F02 | Dựng đồ thị | Quân | Huy | `CHƯA` |
-| F03 | Thành phần liên thông | Quân | Huy | `CHƯA` |
-| F04 | Tô màu WP & DSATUR | Quân | Huy | `CHƯA` |
-| F05 | Phân phòng | Quân | Nhật | `CHƯA` |
-| F06 | Đồ thị tương tác | — | Huy | `ĐANG LÀM` (khung có sẵn) |
-| F07 | Mô phỏng từng bước | Quân (nhật ký) | Huy | `CHƯA` |
-| F08 | So sánh thuật toán | Quân | Nhật | `CHƯA` |
-| F09 | Thời khóa biểu | Quân, Hiếu | Nhật | `CHƯA` |
-| F10 | Tạo bài toán | Hiếu | Nhật | `ĐANG LÀM` (có dữ liệu minh họa) |
-| F11 | Thiết lập kỳ thi | Quân | Nhật | `CHƯA` |
-| F12 | Tự xếp lịch | Quân | Nhật | `ĐANG LÀM` (có bản demo) |
-| F13 | Cận dưới clique | Quân | Huy | `CHƯA` |
-| F14 | Thứ tự ngẫu nhiên | Quân | Nhật | `CHƯA` |
-| F15 | Xuất `.ics` + QR | Quân (API) | Nhật | `CHƯA` |
+| F01 | Nhập dữ liệu | Hiếu | Nhật | `XONG` |
+| F02 | Dựng đồ thị | Quân | Huy | `XONG` |
+| F03 | Thành phần liên thông | Quân | Huy | `XONG` |
+| F04 | Tô màu WP & DSATUR | Quân | Huy | `XONG` |
+| F05 | Phân phòng | Quân | Nhật | `XONG` |
+| F06 | Đồ thị tương tác | — | Huy | `XONG` |
+| F07 | Mô phỏng từng bước | Quân (nhật ký) | Huy | `XONG` |
+| F08 | So sánh thuật toán | Quân | Nhật | `XONG` |
+| F09 | Thời khóa biểu | Quân, Hiếu | Nhật | `XONG` |
+| F10 | Tạo bài toán | Hiếu | Nhật | `XONG` |
+| F11 | Thiết lập kỳ thi | Quân | Nhật | `XONG` |
+| F12 | Tự xếp lịch | Quân | Nhật | `XONG` |
+| F13 | Cận dưới clique | Quân | Huy | `XONG` |
+| F14 | Thứ tự ngẫu nhiên | Quân | Nhật | `XONG` |
+| F15 | Xuất `.ics` + QR | Quân (API) | Nhật | `XONG` |
 
 ## 4. Cách làm việc
 
