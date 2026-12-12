@@ -1,4 +1,5 @@
 import Alert from '../../components/ui/Alert';
+import { Button } from '../../components/ui/Button';
 import Panel from '../../components/ui/Panel';
 import type { Practice } from './usePractice';
 
@@ -27,6 +28,11 @@ export default function ResultPanel({ practice }: { practice: Practice }) {
       <Alert tone="warning">
         <strong className="block text-sm">{title}</strong>{panel.hint.explanation}
       </Alert>
+      {panel.hint.actions.length > 0 && (
+        <div className="mt-3">
+          <Button variant="primary" compact onClick={practice.applyHint} disabled={practice.busy}>Áp dụng gợi ý</Button>
+        </div>
+      )}
     </Panel>;
   }
 

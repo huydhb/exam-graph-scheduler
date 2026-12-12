@@ -22,6 +22,7 @@ export function usePractice() {
   const [graph, setGraph] = useState<GraphData | null>(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [k, setK] = useState(3);
+  const [fixedMap, setFixedMap] = useState<Record<string, number>>({});
   const [assignment, setAssignment] = useState<Assignment>({});
   const [history, setHistory] = useState<Assignment[]>([]);
   const [validation, setValidation] = useState<ValidationResult | null>(null);
@@ -34,26 +35,33 @@ export function usePractice() {
     Promise.all([fetchGraph(), fetchSettings()])
       .then(([data, settings]) => {
         if (cancelled) return;
+        const locks = Object.fromEntries(settings.fixed_assignments.map(item => [item.subject_id, item.color_id]));
+        const lockMinK = Object.values(locks).map(c => c + 1);
         setGraph(data);
-        setK(Math.min(Math.max(settings.max_slots, MIN_K), MAX_K));
+        setFixedMap(locks);
+        setAssignment(locks);
+        setK(Math.min(Math.max(settings.max_slots, ...lockMinK, MIN_K), MAX_K));
       })
       .catch(reason => { if (!cancelled) setLoadError(reason instanceof Error ? reason.message : 'Không tải được đồ thị.'); });
     return () => { cancelled = true; };
   }, []);
 
+  const fixedIds = useMemo(() => new Set(Object.keys(fixedMap)), [fixedMap]);
+  const minK = useMemo(() => Math.max(MIN_K, ...Object.values(fixedMap).map(c => c + 1)), [fixedMap]);
   const nodes = graph?.nodes ?? [];
   const byId = useMemo(() => new Map(nodes.map(node => [node.id, node])), [nodes]);
   const unassigned = nodes.filter(node => assignment[node.id] === undefined);
   const conflictIds = useMemo(() => new Set((validation?.conflicts ?? []).flatMap(item => [item.a, item.b])), [validation]);
 
   /** Áp dụng lịch mới: lưu bước cũ để hoàn tác, rồi kiểm tra xung đột ngay (đánh dấu ngay khi thả). */
-  async function commit(next: Assignment, placed: string | null) {
+  async function commit(next: Assignment, placed: string | null, overrideK?: number) {
+    const activeK = overrideK ?? k;
     setHistory(list => [...list, assignment]);
     setAssignment(next);
     setLastPlaced(placed);
     setBusy(true);
     try {
-      const result = await validateAssignment(next, k);
+      const result = await validateAssignment(next, activeK);
       setValidation(result);
       const first = result.conflicts[0];
       if (!first) { setPanel(HELP); return; }
@@ -69,6 +77,7 @@ export function usePractice() {
 
   /** `color = null` đưa môn về danh sách chưa xếp. */
   function place(subjectId: string, color: number | null) {
+    if (fixedIds.has(subjectId)) return;
     if (assignment[subjectId] === (color ?? undefined)) return;
     const next = { ...assignment };
     if (color === null) delete next[subjectId]; else next[subjectId] = color;
@@ -86,20 +95,24 @@ export function usePractice() {
   }
 
   function reset() {
-    setHistory(list => (Object.keys(assignment).length > 0 ? [...list, assignment] : list));
-    setAssignment({});
+    const changed = JSON.stringify(assignment) !== JSON.stringify(fixedMap);
+    if (changed) setHistory(list => [...list, assignment]);
+    setAssignment({ ...fixedMap });
     setValidation(null);
     setLastPlaced(null);
     setPanel(HELP);
   }
 
   function changeK(next: number) {
-    setK(next);
-    const kept = Object.fromEntries(Object.entries(assignment).filter(([, color]) => color < next));
+    const clamped = Math.max(next, minK);
+    setK(clamped);
+    const kept = Object.fromEntries(
+      Object.entries(assignment).filter(([id, color]) => fixedIds.has(id) || color < clamped),
+    );
     if (Object.keys(kept).length !== Object.keys(assignment).length) {
       setHistory(list => [...list, assignment]);
       setAssignment(kept);
-      void validateAssignment(kept, next).then(setValidation).catch(() => setValidation(null));
+      void validateAssignment(kept, clamped).then(setValidation).catch(() => setValidation(null));
     }
     setPanel(HELP);
   }
@@ -120,7 +133,8 @@ export function usePractice() {
         setPanel({ kind: 'result', tone: 'success', title: `Được · Xếp được trong ${used} ca`, text: `Đã xếp đủ ${nodes.length} môn. Số cạnh xung đột cùng ca bằng 0.` });
         return;
       }
-      const feasibility = await checkFeasibility(assignment, k, Object.keys(assignment).length > 0, dataset.id);
+      const hasUserPlacements = Object.keys(assignment).some(id => !fixedIds.has(id));
+      const feasibility = await checkFeasibility(assignment, k, hasUserPlacements, dataset.id);
       if (feasibility.result === 'yes') {
         setPanel({ kind: 'result', tone: 'success', title: `Được · Xếp được trong ${k} ca`, text: `Còn ${result.unassigned.length} môn chưa xếp. ${feasibility.reason}` });
       } else if (feasibility.result === 'no') {
@@ -146,9 +160,21 @@ export function usePractice() {
     }
   }
 
+  function applyHint() {
+    if (panel.kind !== 'hint' || panel.hint.actions.length === 0) return;
+    const next = { ...assignment };
+    for (const action of panel.hint.actions) {
+      next[action.subject_id] = action.to_color;
+    }
+    const neededK = Math.max(k, ...panel.hint.actions.map(action => action.to_color + 1));
+    if (neededK > k) setK(neededK);
+    const lastAction = panel.hint.actions[panel.hint.actions.length - 1];
+    void commit(next, lastAction.subject_id, neededK);
+  }
+
   return {
-    graph, loadError, k, assignment, unassigned, byId, conflictIds, validation, panel, lastPlaced, busy,
-    canUndo: history.length > 0, closePanel: () => setPanel(HELP), place, undo, reset, changeK, check, hint,
+    graph, loadError, k, minK, assignment, fixedIds, unassigned, byId, conflictIds, validation, panel, lastPlaced, busy,
+    canUndo: history.length > 0, closePanel: () => setPanel(HELP), place, undo, reset, changeK, check, hint, applyHint,
   };
 }
 
